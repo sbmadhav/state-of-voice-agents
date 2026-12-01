@@ -1,0 +1,51 @@
+Section 2: Insurance.
+
+Insurers put voice agents on claim reports and service calls, and every figure comes from the insurer or its vendor.
+
+This is the first review of insurers. None of the results is independent, and most measure adoption rather than accuracy.
+
+Insurers are using voice agents on two kinds of call: routine service, and the first notice of loss, a customer's first report of a claim. A claim report is often a stressed customer describing an accident, a leak or a theft, so an error costs more than on a status call. All of these results predate November 15, and each row names who reported its figure.
+
+Published insurer results run from claim reports to routing, and all are reported by the insurer or its vendor.
+
+Travelers (US). A claims assistant built with OpenAI takes claim reports by voice. It started in eight states and is now live countrywide. By OpenAI's account, 85 percent to 90 percent of customers who use the assistant finish filing through it (June 2). On its earnings call in January 2026, Travelers said its claim call-center staff fell by a third, and it credited automation in general rather than the assistant.
+
+Hippo (US). An agent named Hannah triages every inbound service call. The agent had taken more than 28,000 calls by late May 2026. Hippo reports that it resolves 5 percent of them and aims to resolve at least half by early 2027 (May 28).
+
+Allstate (US). Its AI system, ALLIE, supports customer service. Allstate's third-quarter filing says ALLIE expanded to handle millions of service calls (November 4). It names neither the channel nor an outcome.
+
+Frontline Insurance (US). A Liberate agent takes claim-report calls, and it has been live since late 2025. Liberate reports that 70 percent of these calls finish without a person and that call length fell from 8.14 to 3.5 minutes. The case study is dated only 2026.
+
+Württembergische (Germany). A Parloa agent answers and routes inbound calls. Parloa reports that wait times fell 33 percent in the first four weeks (August 2025).
+
+Swiss Life (Germany). A Parloa agent routes inbound calls. Parloa reports 96 percent routing accuracy and service 60 percent faster for callers (June 2025).
+
+Aviva (UK). Aviva is building a voice-enabled AI claims agent. Its half-year results (August 14) describe the work and give no figures.
+
+None of these figures shows whether a claim was recorded correctly. A share of callers who finish filing measures adoption, and a resolution rate measures containment, the share of calls finished without a person. I would judge a claim-report pilot on the share of claim reports an adjuster has to correct and on complaints per thousand calls.
+
+Status calls are ready, claim reports without injury need a pilot and injury claims stay with people.
+
+I sort an insurer's calls by the evidence behind each and by what an error would cost, as November did for banks. Calls that start a regulated process stay with people, whatever the evidence.
+
+Five groups of insurance calls fall into three readiness tiers. They are a starting point for claims, service and compliance teams.
+
+Claim status, billing questions and ID cards are ready to deploy. These calls look up a known answer, like the bank status calls in November. The agent verifies the caller before giving policy data, and the caller has a fast route to a person.
+
+Claim reports without injury are ready for a pilot. Travelers and Frontline report results, but only through their vendors. The agent reads back the date, place and details of the loss, and it hands off at once when the caller mentions an injury.
+
+Premium payments by phone are ready for a pilot. Money moves, so errors cost. The agent reads back the amount, and card numbers stay out of the voice path, as in November's bank controls.
+
+Coverage questions and policy changes are ready for a pilot, with care. A wrong answer about coverage can become a dispute, and a change alters what the policy covers. The agent answers only from the policy document, confirms each change in writing and hands off when a caller asks whether a loss is covered.
+
+Injury, total loss, complaints, cancellations and suspected fraud stay with people. The outcomes are high-stakes, and many of these calls start regulated processes. The agent detects these calls and transfers them by rule, never by a confidence threshold.
+
+Insurance regulators already expect a written AI program, and California is asking questions now.
+
+The model bulletin on insurers' use of AI from the National Association of Insurance Commissioners (NAIC) dates from December 2023. It asks an insurer to keep a written program for AI systems that support decisions in regulated practices, and claims handling is one of them. The NAIC's map, dated November 13, shows the bulletin adopted in 30 jurisdictions. On November 17, an NAIC committee adopted an AI systems evaluation tool that regulators can use to ask insurers about their AI.
+
+Two state rules are narrower than they sound. New York's Circular Letter 7 (July 2024) covers underwriting and pricing only, so it does not reach claim or service calls. Colorado's regulation 10-1-1 covers AI governance at life, private auto and health insurers, which owed a compliance report by July 1, 2026. Colorado's automated-decision law also reaches insurance decisions that an automated tool materially influences, from January 1 (section 5).
+
+California's Department of Insurance sent an AI survey to insurers with at least 250 million dollars in California premium (November 13). Answers are due December 30. Written comments are due December 12, and a public workshop follows on December 15.
+
+An insurer's voice agent therefore belongs in its written AI program from the first pilot. The claim-report correction rate is a natural measure to report under it. A claim report with a tow, a second vehicle and a rental car is a call with several requests, which is where the next section finds agents fail.

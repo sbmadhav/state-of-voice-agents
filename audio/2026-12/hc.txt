@@ -1,0 +1,23 @@
+Section 9: Health care and banking notes.
+
+Vendors report more health care and banking calls, and no provider or bank published its own figures.
+
+October's health care analysis and November's bank results stand. This section adds vendor reports, one rule date and a correction.
+
+Between November 15 and December 1, I found no health system, bank or credit union that published its own voice-agent figures. The new evidence comes from vendors, and it reports volume rather than outcomes. October's health care results and readiness by call type still apply, as do November's bank and credit union results.
+
+Innovaccer reports that patient voice interactions on its platform grew from 250,000 to more than 5 million in six months (November 23). It does not define an interaction. AWS expanded Amazon Connect Health on November 17. An AWS post quotes Temple Health as saying its agent verifies callers on thousands of calls each week.
+
+The HIPAA Security Rule update is not final. The federal regulatory agenda targets final action in July 2027. A team can plan for the proposed rule's encryption and asset-inventory duties without treating them as law yet.
+
+This update corrects the signing date of California's AB 1979.
+
+November said the health care AI law was signed in October 2026. It was signed on September 30, 2026, as Chapter 854. Its start date of January 1, 2027, and the duties November described are unchanged.
+
+A vendor reports high opt-in at a bank, and another vendor's failed call shows why read-back matters.
+
+Genesys reports that 95 percent of customers at DNB, Norway's largest bank, opt in to AI-supported conversations, without defining the opt-in. It adds that staff accept 80 percent of AI call summaries without edits (November 12).
+
+FPT AI, which says it has handled more than 20 million banking calls, described a call in which its agent heard one two eight four for one two three four. After a timeout, the same call ran a card lock twice (November 2). The post does not say whether the call was real or reconstructed. A read-back before any write would catch the first error, and a check that an action has not already run would catch the second, as in November's controls.
+
+Customers may accept more automation than banks assume. In a PolyAI survey of 1,087 US consumers, 69.4 percent said they would talk to an AI if it meant no wait, as Tom's Guide reported on November 25. That survey does not change November's finding, also from a vendor survey, that 55 percent want a person for suspected fraud and debt collection.

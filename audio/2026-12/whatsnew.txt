@@ -1,0 +1,31 @@
+Section 8: New releases.
+
+Ten releases to know about, led by GPT-Live-1.1.
+
+These are the ten releases since November 15 that I judge most relevant to teams building voice agents for regulated contact centers. This is a link list, not an endorsement.
+
+The releases that change a recommendation are analyzed in section 6 and section 7. An entry here says so where a maker has published no tests or compliance terms. All dates are in 2026.
+
+The figures in these ten entries are the makers' own claims, except row 10's, which is Scale's.
+
+Number 1 is GPT-Live-1.1 from OpenAI, on November 19. The update lets a team write its hand-off rule in plain language. It also adds a standby mode for WebRTC sessions at 2 cents a minute, and section 6 covers what it changes.
+
+Number 2 is Scribe v3 Live Medical from ElevenLabs, on November 17. It is a live speech-to-text model for medical terms, offered under a business associate agreement (BAA). On November 23, ElevenLabs made it available in every workspace of its agent platform. A health system should test it on its own clinicians' and patients' audio.
+
+Number 3 is Amazon Connect Health from AWS, on November 17. AWS made appointment management generally available in its health care contact-center agents. It also added prescription management, password reset and information assistance.
+
+Number 4 is Voice agents in Microsoft Foundry, on November 18. Microsoft made voice agents generally available in Foundry, its platform for building AI agents. The release matters most to teams whose data and contracts already sit with Microsoft.
+
+Number 5 is Genesys' standalone AI agents, on November 17. Genesys made its AI agents generally available as a standalone product. A contact center on another platform can now assess them, and Genesys published no accuracy figures with the release.
+
+Number 6 is LiveKit's turn detector 1.1, on November 20. The open model judges when a caller has finished speaking. LiveKit says it now responds 15 percent to 34 percent sooner, in English only.
+
+Number 7 is Retell Dialer from Retell AI, on November 18. The outbound tool screens numbers against do-not-call lists, reassigned numbers, known litigators and calling hours, and it replaces Batch Calls. It does not check consent, which stays the caller's duty under the TCPA.
+
+Number 8 is Deepgram's US-only endpoint, on November 23. The endpoint keeps speech processing in the US and fails rather than reroutes, as section 7 describes.
+
+Number 9 is Pipecat 1.17, the open-source framework, on November 22. The release adds a native SIP transport, so a team that runs its own pipeline can connect to business phone systems directly.
+
+Number 10 is Gemini 4 Neon from Google, on November 18. Google's newest model leads Scale's audio benchmark at 72.57, within error of Gemini 4 Carbon. It is not a Live model, so it is not yet a real-time voice option.
+
+None of those figures was tested for this report. Each link opens the maker's own announcement in a new tab.

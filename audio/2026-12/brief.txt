@@ -1,0 +1,41 @@
+State of conversational voice agents. Monthly update. Insurance focus, with reliability, banking and health care notes.
+
+Insurers reach the front door, and calls with several requests still trip agents up.
+
+This update reviews insurers for the first time, starting with Travelers' claims line, where every figure comes from the insurer or its vendor. Veris reports that completion falls as a call's requests add up, to 19 percent for PolyAI and 53 percent for Phonic at four requests. On Cekura's benchmark, Retell scores 90.2 percent repeat reliability on its own model, within error of PolyAI.
+
+By Madhav Srinivasan. Published December 10, 2026.
+
+This update builds on the November 2026 update and the October 2026 baseline. It covers only what changed since November, or is reviewed for the first time.
+
+Insurers are putting voice agents on the first call after a loss, the claim report, and every figure published so far comes from the insurer or its vendor. By OpenAI's account, 85 percent to 90 percent of Travelers customers who use its claims assistant finish filing through it (June 2). Hippo, a home insurer, reports that its agent takes every inbound service call for triage but resolves 5 percent of them, and it aims for at least half by early 2027 (May 28).
+
+The reliability news is about calls that carry several requests. Veris, a testing vendor, reports that completion falls as the requests add up. PolyAI's agent completed 81 percent of calls with two requests and 19 percent with four, and Phonic's fell from 82 percent to 53 percent (results as of November 3). On Cekura's benchmark, Retell's own Tell-1 model took first place at 90.2 percent repeat reliability (pass three), the share of test scenarios an agent passes on all three tries. PolyAI, which led in November, is second at 87.8 percent.
+
+The third change is a date. From January 1, 2027, California's AB 1609 requires large businesses to make a good-faith effort to connect a caller who asks for a person within 15 minutes, or to offer a specific appointment within one business day. Colorado's attorney general adopted the rules for the state's automated-decision law on November 19, so that law's duties also start on January 1. A court-approved agreement in a lawsuit by xAI pauses the law's enforcement for now. Seventeen findings moved in all, and section 1 sets each one beside what November said.
+
+Four figures summarize the month. The first three are reported by vendors, and the date comes from independent sources.
+
+Claim filings finished by the assistant: 85 to 90 percent. November did not review insurers. OpenAI reports this for Travelers customers who use its claims assistant, which is live countrywide. It measures adoption, not accuracy.
+
+Best repeat reliability: 90.2 percent. November's best was 87.8 percent, from PolyAI. Cekura reports that Retell leads on its own Tell-1 model, and its range (about 82 percent to 95 percent) overlaps PolyAI's.
+
+Completion with four requests in one call: 19 percent. With two requests, the same agent completed 81 percent. Veris reports this for PolyAI's agent on simulated calls. Phonic's agent fell from 82 percent to 53 percent.
+
+California's right to a person starts: January 1. November reported the law as signed. AB 1609 applies by phone and online at businesses with more than 500 million dollars in revenue. A bot may not pose as human, and holds should be kept within 15 minutes each.
+
+Unchanged since November.
+
+November's findings on bank and credit union results, a second voice in the room and voice as a risk signal stand. So do October's three theses: reliability is the gap, an agent should think silently, then respond, and a team should invest in governed memory. Everything else is indexed at the end, with a link to the section where it was last stated.
+
+How to read this update: method, labels and disclosure.
+
+Findings published between November 15 and December 1, 2026 carry a "new" tag. Older material appears only where November did not cover it, as with the insurance results, and is described as reviewed for the first time. Where a figure changed, the November value is shown next to it.
+
+Four labels say where a claim comes from: independent, vendor-reported, company-reported and author's view. Every figure links to its source. The labels are not read aloud, so each sentence names who reported its figure.
+
+The method is a review of public sources up to the research cutoff, December 1, 2026. I did not run my own tests.
+
+Besides repeat reliability, four terms recur. First notice of loss is an insurance customer's first report of a claim. Word error rate is the share of words transcribed wrongly. Containment is the share of calls an agent finishes without a person. A System-1 model makes fast typed decisions (route, risk, done talking) without writing prose.
+
+I wrote this update in a personal capacity, with no commercial relationship with any vendor named and no sponsorship. The regulatory summaries are not legal advice.
