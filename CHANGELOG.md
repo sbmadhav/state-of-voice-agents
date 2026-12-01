@@ -39,7 +39,7 @@ The first monthly update. From this edition on, the root page carries only what 
 - Health care notes: California AB 1979, clinic results, clinical speech recognition.
 - Claim check: 16 new or revised claims only.
 - "Unchanged since October" index linking to each October section; the interactive tools stay in the October edition.
-- Bolt answers from the November update plus the October baseline. New comments thread name.
+- Bolt answers from the November update plus the October baseline. New Open Graph image and comments thread name.
 
 ### Voice-overs and read time, November 10, 2026
 
