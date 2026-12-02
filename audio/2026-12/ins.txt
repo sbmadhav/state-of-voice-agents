@@ -10,7 +10,7 @@ Published insurer results run from claim reports to routing, and all are reporte
 
 Travelers (US). A claims assistant built with OpenAI takes claim reports by voice. It started in eight states and is now live countrywide. By OpenAI's account, 85 percent to 90 percent of customers who use the assistant finish filing through it (June 2). On its earnings call in January 2026, Travelers said its claim call-center staff fell by a third, and it credited automation in general rather than the assistant.
 
-Hippo (US). An agent named Hannah triages every inbound service call. The agent had taken more than 28,000 calls by late May 2026. Hippo reports that it resolves 5 percent of them and aims to resolve at least half by early 2027 (May 28).
+Hippo (US). An agent named Hannah triages every inbound service call. The agent had taken more than 28,000 calls by late May 2026. Hippo reports that it resolves 5 percent of them and aims to resolve at least half of all customer interactions by early 2027 (May 28).
 
 Allstate (US). Its AI system, ALLIE, supports customer service. Allstate's third-quarter filing says ALLIE expanded to handle millions of service calls (November 4). It names neither the channel nor an outcome.
 
@@ -20,7 +20,7 @@ Württembergische (Germany). A Parloa agent answers and routes inbound calls. Pa
 
 Swiss Life (Germany). A Parloa agent routes inbound calls. Parloa reports 96 percent routing accuracy and service 60 percent faster for callers (June 2025).
 
-Aviva (UK). Aviva is building a voice-enabled AI claims agent. Its half-year results (August 14) describe the work and give no figures.
+Aviva (UK). Aviva is rolling out an AI-enabled claims agent and plans to launch a virtual assistant. Its half-year results (August 14) describe the work and give no figures. Insurance Times reports that the virtual agent can handle claims phone calls.
 
 None of these figures shows whether a claim was recorded correctly. A share of callers who finish filing measures adoption, and a resolution rate measures containment, the share of calls finished without a person. I would judge a claim-report pilot on the share of claim reports an adjuster has to correct and on complaints per thousand calls.
 
@@ -42,9 +42,9 @@ Injury, total loss, complaints, cancellations and suspected fraud stay with peop
 
 Insurance regulators already expect a written AI program, and California is asking questions now.
 
-The model bulletin on insurers' use of AI from the National Association of Insurance Commissioners (NAIC) dates from December 2023. It asks an insurer to keep a written program for AI systems that support decisions in regulated practices, and claims handling is one of them. The NAIC's map, dated November 13, shows the bulletin adopted in 30 jurisdictions. On November 17, an NAIC committee adopted an AI systems evaluation tool that regulators can use to ask insurers about their AI.
+The model bulletin on insurers' use of AI from the National Association of Insurance Commissioners (NAIC) dates from December 2023. It asks an insurer to keep a written program for AI systems that support decisions in regulated practices, and claims handling is one of them. The NAIC's map, dated November 13, shows the bulletin adopted in 30 jurisdictions. On November 17, an NAIC committee adopted the AI Risk Evaluation Supplement, a tool that regulators can use to ask insurers about their AI.
 
-Two state rules are narrower than they sound. New York's Circular Letter 7 (July 2024) covers underwriting and pricing only, so it does not reach claim or service calls. Colorado's regulation 10-1-1 covers AI governance at life, private auto and health insurers, which owed a compliance report by July 1, 2026. Colorado's automated-decision law also reaches insurance decisions that an automated tool materially influences, from January 1 (section 5).
+Two state rules are narrower than they sound. New York's Circular Letter 7 (July 2024) covers underwriting and pricing only, so it does not reach claim or service calls. Colorado's regulation 10-1-1 covers AI governance at life, private auto and health insurers, and auto and health insurers owed their first compliance report on July 1, 2026. Colorado's automated-decision law also reaches insurance decisions that an automated tool materially influences, from January 1 (section 5).
 
 California's Department of Insurance sent an AI survey to insurers with at least 250 million dollars in California premium (November 13). Answers are due December 30. Written comments are due December 12, and a public workshop follows on December 15.
 

@@ -30,7 +30,7 @@ The verdicts on these 14 claims are mine, and each row cites a source.
 
 "New York City has banned AI doom loops." The verdict is unverified or wrong. The city has only proposed rules, and it lists the hearing and the comment deadline as December 18.
 
-"The FCC proposed a 7-day opt-out window." The verdict is unverified or wrong. The FCC asks whether to shorten the 10-business-day window and cites 7 days as an example. It does not propose a set number.
+"The FCC proposed a 7-day opt-out window." The verdict is unverified or wrong. The FCC asks whether to shorten the 10-business-day window and cites a suggestion of seven business days as an example. It does not propose a set number.
 
 "The HIPAA Security Rule was delayed to July 2027." The verdict is unverified or wrong. The rule is not final. July 2027 is the target date for final action in the federal regulatory agenda, not a delay of a final rule.
 

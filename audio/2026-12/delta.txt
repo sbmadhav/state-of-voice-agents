@@ -18,11 +18,11 @@ Calls with several requests. Veris's TV test cut completion from 38.7 percent to
 
 Names, numbers and pressure. November did not cover these tests. Hume reports 58 percent to 82 percent accuracy on names and numbers among accurate speech systems, and Hamming reports that every model was fooled at least once. A low word error rate and a high completion rate can both hide the errors that cost most.
 
-Model retirements. November did not cover model retirements. Anthropic retired a Claude Sonnet 4.5 snapshot on November 30, and Retell had moved its agents to another model in September. A platform can change the model under a live agent, and each change needs a re-test.
+Model retirements. November did not cover model retirements. Anthropic retired a Claude Sonnet 4.5 snapshot on November 30, and Retell had already replaced it on its platform on October 29. A platform can change the model under a live agent, and each change needs a re-test.
 
 Agent callers. November did not cover AI agents that call for customers. Proof reports consumers' AI agents calling bank contact centers, and two Canadian banks block such agents online. A contact center needs a policy on what an agent caller may do.
 
-Laws that start January 1. Colorado's automated-decision law would start on January 1, 2027, if rulemaking was done. The attorney general adopted the rules on November 19, so its duties start with California's AB 1609. An agreement in a pending lawsuit pauses enforcement for now. Both laws apply in a month, and AB 1609 makes a request for a person a timed duty.
+Laws that start January 1. Colorado's automated-decision law would start on January 1, 2027, if rulemaking was done. The attorney general adopted the rules on November 19, and its duties start with California's AB 1609. An agreement in a pending lawsuit pauses enforcement for now. Both laws apply in a month, and AB 1609 makes a request for a person a timed duty.
 
 New York City rules. November did not cover them. The city proposed AI disclosure at the start of a call and a route to a person, and it lists comments as due December 18. The proposal is not final, but it would apply to businesses that serve city residents.
 

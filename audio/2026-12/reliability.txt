@@ -36,7 +36,7 @@ Hamming, which sells agent testing, scored language models as the reasoning laye
 
 A platform can change the model under a live agent, and each change needs a re-test.
 
-Anthropic retired its Claude Sonnet 4.5 model, the September 2025 version, on November 30 and named Claude Sonnet 5.5 as the replacement. It also lists Claude Opus 4.5, the November 2025 version, for retirement on January 22, 2027. Retell had already moved agents on that Sonnet model to Sonnet 4.6 on September 29.
+Anthropic retired its Claude Sonnet 4.5 model, the September 2025 version, on November 30 and named Claude Sonnet 5.5 as the replacement. It also lists Claude Opus 4.5, the November 2025 version, for retirement on January 22, 2027. Retell had already replaced that Sonnet model on its platform with Claude Sonnet 5.5 on October 29.
 
 A new model can change how an agent sounds, reasons and calls tools. A team should therefore ask its platform who picks the replacement, and rerun its golden test set, its own call scenarios with known right answers, before each retirement date.
 

@@ -8,9 +8,9 @@ November reported ElevenLabs' transcript redaction and Telnyx's card payments th
 
 ElevenLabs says its zero-retention mode now holds when a call is transferred (November 23). It also made workspaces set up for card payments reject webhooks that are not on an allowlist, and it added redaction of criminal-record details (November 17).
 
-Deepgram's US-only endpoint is generally available. By Deepgram's account, a request it cannot serve in the US fails rather than moving to another region (November 23).
+Deepgram's US-only endpoint is generally available. By Deepgram's account, a request it cannot serve in the US fails rather than moving to another region (November 23). Deepgram asks customers that need US-only processing to move to that endpoint by January 31, 2027, and it says data kept to improve its models can still be processed outside the US unless the customer opts out.
 
-Telnyx added real-time redaction of card, personal and health data, in English only (November 13).
+Telnyx added redaction of card, personal and health data from call recordings before they are stored, in English only (November 13).
 
 A failed request is the price of keeping data in one region, so the call flow needs a plan for it. Redaction that works only in English leaves a bilingual line exposed.
 
