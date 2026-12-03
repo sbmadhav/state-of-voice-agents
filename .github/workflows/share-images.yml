@@ -71,7 +71,7 @@ jobs:
           for i in $(seq 1 50); do curl -fs "$BASE_URL/state-of-voice-agents/" >/dev/null && break; sleep 0.2; done
           (while sleep 0.5; do ps -eo pid=,rss=,comm= | awk '$2>2500000{print $1, int($2/1024), $3}' | while read pid mb comm; do kill -9 "$pid" 2>/dev/null && echo "[watchdog] $(date +%T.%N | cut -c1-12) killed $comm at ${mb}MB"; done; done) &
           (while sleep 2; do echo "[mem] $(date +%T) used=$(free -m | awk '/Mem/{print $3}')MB top: $(ps -eo rss=,comm= --sort=-rss | head -2 | awk '{printf "%s %dMB; ", $2, $1/1024}')"; done) &
-          for g in "diag G" "diag H" "diag I"; do
+          for g in "diag J" "diag K" "diag L"; do
             echo "[$g] start $(date +%T)"
             timeout -k 5 40 npx playwright test tests/zz-diag.spec.ts --project=webkit --workers=1 --retries=0 -g "$g" || echo "[$g] exit $?"
             echo "[$g] end $(date +%T)"

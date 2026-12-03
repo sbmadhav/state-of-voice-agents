@@ -4,13 +4,13 @@ import { test, expect } from './fixtures';
 
 const URL = '/state-of-voice-agents/editions/2026-10/';
 // [name, click the sources filter, edit made to the page's script]
-const CASES: [string, boolean, (html: string) => string][] = [
-  ['G dark players nofilter', false, h => h],
-  ['H dark players nosrc', true, h => h.replace('au.src=srcOf(f);', '').replace('au.src=srcOf(files[sec.id]);', '')],
-  ['I dark players nocontrols', true, h => h.replace('<audio controls preload="none"></audio>', '<audio preload="none"></audio>').replace('<audio id="listen-all-audio" controls', '<audio id="listen-all-audio"')],
+const CASES: [string, boolean, (html: string) => string, boolean?][] = [
+  ['J dark players noglass', false, h => h.replace('.listen .md-btn,.listen-all .md-btn{box-shadow:none}', '.listen .md-btn,.listen-all .md-btn{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}')],
+  ['K dark players nomotion', false, h => h, true],
+  ['L dark players noglass filter', true, h => h.replace('.listen .md-btn,.listen-all .md-btn{box-shadow:none}', '.listen .md-btn,.listen-all .md-btn{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}')],
 ];
 
-for (const [name, filter, edit] of CASES) {
+for (const [name, filter, edit, still] of CASES) {
   test(`diag ${name}`, async ({ page }) => {
     test.setTimeout(25_000);
     await page.route('**/editions/2026-10/', async route => {
@@ -21,12 +21,12 @@ for (const [name, filter, edit] of CASES) {
       await route.fulfill({ response: r, body });
     });
     page.on('console', m => console.log(`[console] ${name} ${m.type()} ${m.text().slice(0, 200)}`));
-    await page.emulateMedia({ colorScheme: 'light' });
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: still ? 'reduce' : 'no-preference' });
     await page.goto(URL, { waitUntil: 'load' });
-    console.log(`[diag] ${name} listen=${await page.locator('.listen button').count()} srcs=${await page.evaluate(() => [...document.querySelectorAll('audio')].filter(a => a.getAttribute('src')).length)} controls=${await page.locator('audio[controls]').count()}`);
+    console.log(`[diag] ${name} listen=${await page.locator('.listen button').count()} srcs=${await page.evaluate(() => [...document.querySelectorAll('audio')].filter(a => a.getAttribute('src')).length)} controls=${await page.locator('audio[controls]').count()} glass=${await page.evaluate(() => [...document.querySelectorAll('*')].filter(e => getComputedStyle(e).backdropFilter && getComputedStyle(e).backdropFilter !== 'none').length)}`);
     await page.locator('.md-header #themeBtn').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    console.log(`[diag] ${name} dark`);
+    console.log(`[diag] ${name} dark glass=${await page.evaluate(() => [...document.querySelectorAll('*')].filter(e => getComputedStyle(e).backdropFilter && getComputedStyle(e).backdropFilter !== 'none').length)}`);
     if (filter) { await page.locator('#sf button[data-f="ind"]').click(); console.log(`[diag] ${name} filtered`); }
     for (let i = 0; i < 8; i++) {
       const t = Date.now();
