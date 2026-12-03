@@ -59,26 +59,6 @@ jobs:
             editions/*/og.png
           retention-days: 7
 
-      # TEMPORARY (pull request 5): on the October edition, WebKit's page process grows by gigabytes after the
-      # sources filter is used, and the runner dies with no logs. A watchdog kills any process past 2.5 GB, so the
-      # runner survives and each case reports whether it ran away. Remove before merging.
-      - name: Diagnose the WebKit CSP stall (temporary)
-        working-directory: e2e
-        env:
-          BASE_URL: http://127.0.0.1:8126
-        run: |
-          node local-server.mjs 8126 &
-          for i in $(seq 1 50); do curl -fs "$BASE_URL/state-of-voice-agents/" >/dev/null && break; sleep 0.2; done
-          (while sleep 0.5; do ps -eo pid=,rss=,comm= | awk '$2>2500000{print $1, int($2/1024), $3}' | while read pid mb comm; do kill -9 "$pid" 2>/dev/null && echo "[watchdog] $(date +%T.%N | cut -c1-12) killed $comm at ${mb}MB"; done; done) &
-          (while sleep 2; do echo "[mem] $(date +%T) used=$(free -m | awk '/Mem/{print $3}')MB top: $(ps -eo rss=,comm= --sort=-rss | head -2 | awk '{printf "%s %dMB; ", $2, $1/1024}')"; done) &
-          for g in "diag J" "diag K" "diag L"; do
-            echo "[$g] start $(date +%T)"
-            timeout -k 5 40 npx playwright test tests/zz-diag.spec.ts --project=webkit --workers=1 --retries=0 -g "$g" || echo "[$g] exit $?"
-            echo "[$g] end $(date +%T)"
-            pkill -9 -f WPEWebProcess || true; pkill -9 -f WebKitWebProcess || true; pkill -9 -f MiniBrowser || true; sleep 3
-          done
-          exit 1
-
       - name: Playwright tests against this branch
         working-directory: e2e
         env:

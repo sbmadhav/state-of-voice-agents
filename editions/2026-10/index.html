@@ -357,7 +357,10 @@ table.t-router td.n .chip{white-space:normal;margin-top:var(--space-1)}
 .readtime{font-family:var(--font-mono);font-size:var(--text-kicker-size);letter-spacing:var(--text-kicker-tracking);color:var(--ink-muted)}
 .listen-all{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
 .listen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
-.listen .md-btn,.listen-all .md-btn{box-shadow:none}
+/* No glass blur on the Listen buttons: in the dark theme the design system blurs behind every button, and with one
+   Listen button per section WebKit (Safari's engine) grew its memory by gigabytes in seconds. They sit on the page
+   background, so the blur showed nothing. */
+.listen .md-btn,.listen-all .md-btn{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .listen .md-btn svg,.listen-all .md-btn svg{width:14px;height:14px}
 .listen-dur{font-family:var(--font-mono);font-size:var(--text-kicker-size);color:var(--ink-muted);font-weight:var(--text-body-weight)}
 .listen-panel{flex:1 0 100%;display:grid;gap:var(--space-1-5)}
