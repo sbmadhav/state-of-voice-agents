@@ -1,0 +1,41 @@
+Section 10: Claim check.
+
+A new benchmark leader and Gemini's new score change two November verdicts.
+
+Two November verdicts change, and one November statement is corrected. Of the 12 claims checked for the first time, one is verified, four are partly true or vendor-only and seven are unverified or wrong.
+
+Most of the new failures share a pattern: a true figure is stretched past what it measured. The other verdicts stand, and are in November, section 10 and October, T10.
+
+The verdicts on these 15 claims are mine, and each row cites a source.
+
+"PolyAI leads Cekura Bench at 87.8 percent pass three." The verdict is unverified or wrong. November rated this partly true. Cekura's November 18 update puts Retell first at 90.2 percent on its own Tell-1 model, so the claim is out of date.
+
+"Salesforce Launa-Omni matches the leading voice models." The verdict is unverified or wrong. November rated this partly true, because it was second within error. Gemini 4 Neon now leads Scale's board at 72.57, against 59.69 for Launa-Omni.
+
+"California's AB 1979 was signed in October 2026." The verdict is unverified or wrong. This corrects November. The law was signed on September 30, 2026, as Chapter 854, and it still starts on January 1, 2027.
+
+"Voice agents now pass 90 percent repeat reliability." The verdict is partial or vendor. One platform does, on one vendor's benchmark: Retell scores 90.2 percent on Cekura's 82 scenarios. On Veris's calls with several requests, the best score is 57.5 percent.
+
+"Phonic is the best voice model." The verdict is partial or vendor. Phonic 1.1 leads the Artificial Analysis index at 89.1 and ties for first on tau-voice. No leaderboard measures a team's own calls.
+
+"A low word error rate means accurate account numbers." The verdict is unverified or wrong. In Hume's test, systems under 10 percent word error rate got 58 percent to 82 percent of names and numbers right.
+
+"Today's models resist social engineering." The verdict is unverified or wrong. Hamming reports that every model it tested was fooled at least once by scripted attacks.
+
+"Travelers cut claim staff because of its voice agent." The verdict is unverified or wrong. Travelers said its claim call-center staff fell by a third, and it credited automation in general rather than the voice assistant.
+
+"Allstate's AI answers millions of phone calls." The verdict is partial or vendor. Allstate's filing says its AI system expanded to handle millions of service calls. It does not say the calls are by phone or how many the AI resolves.
+
+"The EU requires voice agents to tell callers they are talking to an AI." The verdict is verified. Article 50 of the AI Act has applied since August 2, 2026, and the Commission's guidelines of November 12 say the caller should be told at the first interaction.
+
+"California's chatbot law lets callers sue." The verdict is unverified or wrong. Public prosecutors enforce AB 1609, with up to 5,000 dollars per first violation and 10,000 dollars after. The law gives callers no right to sue.
+
+"New York City has banned AI doom loops." The verdict is unverified or wrong. The city has only proposed rules, and it lists the hearing and the comment deadline as December 18.
+
+"The FCC proposed a 7-day opt-out window." The verdict is unverified or wrong. The FCC asks whether to shorten the 10-business-day window and cites a suggestion of seven business days as an example. It does not propose a set number.
+
+"The HIPAA Security Rule was delayed to July 2027." The verdict is unverified or wrong. The rule is not final. July 2027 is the target date for final action in the federal regulatory agenda, not a delay of a final rule.
+
+"Meta's Muse can phone businesses for you." The verdict is partial or vendor. Meta's AI chief announced it for paid US subscribers on November 12, according to a secondary report. Meta has published no newsroom page or developer API for it.
+
+These verdicts describe the evidence as of December 1.

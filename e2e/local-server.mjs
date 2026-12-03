@@ -61,7 +61,18 @@ http.createServer(async (req, res) => {
     // and inode), so a file swapped in between the check and the read is refused rather than served.
     const body = await readChecked(p).catch(() => null);
     if (!body) { res.writeHead(404); return res.end('Not found'); }
-    res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-cache' });
+    const headers = { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-cache', 'accept-ranges': 'bytes' };
+    // Byte ranges, as GitHub Pages serves them: WebKit fetches and seeks audio with Range requests
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (range && (range[1] || range[2])) {
+      const size = body.length;
+      const start = range[1] ? +range[1] : Math.max(0, size - +range[2]);
+      const end = range[1] && range[2] ? Math.min(+range[2], size - 1) : size - 1;
+      if (start > end || start >= size) { res.writeHead(416, { 'content-range': `bytes */${size}` }); return res.end(); }
+      res.writeHead(206, { ...headers, 'content-range': `bytes ${start}-${end}/${size}`, 'content-length': end - start + 1 });
+      return res.end(body.subarray(start, end + 1));
+    }
+    res.writeHead(200, { ...headers, 'content-length': body.length });
     res.end(body);
   } catch (e) { res.writeHead(500); res.end(String(e)); }
 }).listen(port, '127.0.0.1', () => console.log(`State of Voice Agents (this checkout) on http://127.0.0.1:${port}/state-of-voice-agents/ (localhost only)`));

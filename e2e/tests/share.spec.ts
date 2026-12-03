@@ -241,8 +241,12 @@ for (const url of PAGES) {
       await expect(page.locator('figure.exhibit button.share')).toHaveCount(list.length);
       await expect(page.locator('figure.exhibit a.share')).toHaveCount(0);
       await expect(page.locator('.share-menu > *')).toHaveCount(0);
-      const external = () => page.locator('a[href]').evaluateAll(as => as.map(a => (a as HTMLAnchorElement).host).filter(h => /(^|\.)(linkedin|x|twitter)\.com$/.test(h)).length);
-      const before = await external();
+      // Links that share to LinkedIn or X, anywhere in the page, each named by the menu it sits in. Profile links
+      // are not counted: in WebKit a second link to the author's LinkedIn can appear after the page loads.
+      const shareLinks = () => page.locator('a[href]').evaluateAll(as => (as as HTMLAnchorElement[])
+        .filter(a => /^https:\/\/(www\.)?linkedin\.com\/sharing\/|^https:\/\/(www\.)?(x|twitter)\.com\/intent\//.test(a.href))
+        .map(a => `${a.closest('.share-menu')?.id ?? 'page'} ${a.host}`));
+      expect(await shareLinks()).toEqual([]);
       await expect(btn).toHaveText('Share');
       await expect(btn).toHaveAttribute('aria-expanded', 'false');
       await expect(btn).toHaveAttribute('aria-controls', `share-${x.id}`);
@@ -260,7 +264,7 @@ for (const url of PAGES) {
       const names = ['Copy link', 'Share on LinkedIn (opens in a new tab)', 'Share on X (opens in a new tab)', 'Download image', ...(more ? ['More options'] : [])];
       expect(await menu.locator('> *').evaluateAll(els => els.map(e => (e.textContent || '').replace(/\s+/g, ' ').trim()))).toEqual(names);
       await expect(menu.getByRole('button', { name: 'Copy link' })).toBeFocused();
-      expect(await external()).toBe(before + 2);
+      expect(await shareLinks()).toEqual([`share-${x.id} www.linkedin.com`, `share-${x.id} x.com`]);
 
       // The links share the share page, so a preview shows the exhibit; X also gets the claim as its text
       const linkedin = menu.getByRole('link', { name: /^Share on LinkedIn/ });

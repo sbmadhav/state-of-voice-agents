@@ -1,0 +1,31 @@
+Section 7: Data controls.
+
+Vendors added data controls this month, and a buyer has to choose each one.
+
+Three vendors shipped controls over where call data goes and what it keeps, and six contract terms follow from them.
+
+November reported ElevenLabs' transcript redaction and Telnyx's card payments that keep the number away from the agent (November, section 2). This month's controls go further, and a buyer can now ask for each of them by name.
+
+ElevenLabs says its zero-retention mode now holds when a call is transferred (November 23). It also made workspaces set up for card payments reject webhooks that are not on an allowlist, and it added redaction of criminal-record details (November 17).
+
+Deepgram's US-only endpoint is generally available. By Deepgram's account, a request it cannot serve in the US fails rather than moving to another region (November 23). Deepgram asks customers that need US-only processing to move to that endpoint by January 31, 2027, and it says data kept to improve its models can still be processed outside the US unless the customer opts out.
+
+Telnyx added redaction of card, personal and health data from call recordings before they are stored, in English only (November 13).
+
+A failed request is the price of keeping data in one region, so the call flow needs a plan for it. Redaction that works only in English leaves a bilingual line exposed.
+
+I recommend six terms for any voice-agent contract this quarter.
+
+First, keep zero retention for audio and transcripts, including after a transfer.
+
+Second, redact card, personal and health data before storage, in every language the agent speaks.
+
+Third, lock the endpoint to a region, and handle its failures in the call flow.
+
+Fourth, list the webhooks and tools that may receive call data.
+
+Fifth, give notice before any change to the model under the agent, with time to re-test.
+
+Sixth, export and delete the data on exit, by a set date.
+
+Several of these controls arrived in this month's releases, which the next section lists.

@@ -1,0 +1,53 @@
+Section 3: Reliability.
+
+Retell's own model leads one benchmark, and completion falls as a call's requests add up.
+
+Cekura's benchmark has a new leader. A Veris test shows how far completion drops when one call carries several tasks.
+
+Cekura, a testing vendor, runs each platform through 82 appointment and Medicare scenarios three times. It updated its frozen release on November 18, and three rows changed. Retell now runs on its own model, Tell-1, and ElevenLabs and Smallest AI rose on a new model and a modified tool check. The page also calls its second score task completion, the full-score success rate for calls with an expected outcome. November called the same figure the single-run score.
+
+Retell now leads on repeat reliability, scored on its own model. Cekura reports all of the scores.
+
+Retell (Tell-1), new this month, passed 90.2 percent of scenarios on all three tries, with task completion of 97.6 percent. Retell moved from GPT-5.5 (75.6 percent) to its own model and took first place. The GPT-5.5 result now appears only in a side experiment.
+
+PolyAI passed 87.8 percent of scenarios on all three tries, with task completion of 98.8 percent. Its scores are unchanged, but Retell's result moves it from first place to second.
+
+ElevenLabs passed 81.7 percent of scenarios on all three tries, with task completion of 97.6 percent. It switched its language model to DeepSeek V4.1 Flash and rose from 69.5 percent, the score October reported.
+
+Smallest AI passed 56.1 percent of scenarios on all three tries, with task completion of 94.3 percent. Cekura now lists the score with the modified tool check first, where November listed it second. The standard score is still 45.1 percent.
+
+The other six configurations are unchanged. LiveKit scores 70.7 percent, Telnyx 68.3 percent, GPT Realtime 64.6 percent, Pipecat 63.4 percent, Vapi 59.8 percent and Gemini Live 30.5 percent. With 82 scenarios, Retell's range is about 82 percent to 95 percent and PolyAI's about 79 percent to 93 percent, so the top two still overlap. The benchmark is a vendor's, and the leader now runs a model that Retell itself sells, so a team should rerun the leaders on its own scenarios.
+
+Completion falls with each request a call adds, even for the leaders.
+
+Veris, the testing vendor behind November's TV test, ran calls that each chained two, three or four requests. PolyAI's agent (Dialog-RSN-1) completed 81 percent of calls with two requests, 29 percent with three and 19 percent with four. Phonic's agent fell from 82 percent to 62 percent and 53 percent, and Grok Voice 2.0 fell from 81 percent to 46 percent and 41 percent (results as of November 3).
+
+In Veris's test, completion fell for every agent between two requests and four.
+
+Veris's undated leaderboard ranks 22 agents on 100 such calls, each run three times. Phonic leads at 57.5 percent, GPT-Live 1.1 scores 52.4 percent and PolyAI scores 25.3 percent. The calls were simulated, so the levels are directional. PolyAI ranks second on Cekura's single-task scenarios and far lower here, so a single-task benchmark says little about a call that bundles several tasks.
+
+A stricter test ties Tell-1 with Haiku, and two tests find errors that completion hides.
+
+Bluejay, a testing vendor, counts a scenario only when an agent passes all five tries (pass five). On its benchmark, updated November 11, Tell-1 and Claude Haiku 5.5 tie at 66.1 percent. Tell-1 starts its answer in 352 milliseconds, against 963 milliseconds for Haiku.
+
+Hume, which sells voice AI, tested 45 speech-to-text systems on names, numbers and similar details. Of the 37 systems with a word error rate under 10 percent, the share of those details transcribed correctly ran from 58 percent to 82 percent (November 20).
+
+Hamming, which sells agent testing, scored language models as the reasoning layer of a voice agent (November 13). Every model was fooled at least once by scripted attacks such as impersonation, false authority, instructions planted in records and pressure to skip a required step. On a separate rule-following score, models ranged from 89 to 100, while response times varied 15-fold and prices 40-fold. A low error rate and a high completion rate can therefore hide the errors that cost most, such as a wrong account number or a skipped verification step.
+
+A platform can change the model under a live agent, and each change needs a re-test.
+
+Anthropic retired its Claude Sonnet 4.5 model, the September 2025 version, on November 30 and named Claude Sonnet 5.5 as the replacement. It also lists Claude Opus 4.5, the November 2025 version, for retirement on January 22, 2027. Retell had already replaced that Sonnet model on its platform with Claude Sonnet 5.5 on October 29.
+
+A new model can change how an agent sounds, reasons and calls tools. A team should therefore ask its platform who picks the replacement, and rerun its golden test set, its own call scenarios with known right answers, before each retirement date.
+
+I recommend four additions to a golden test set this month.
+
+First, add calls that chain two to four requests, and score the whole call.
+
+Second, score names, account numbers and amounts apart from the word error rate.
+
+Third, script impersonation, false authority and pressure to skip a step, and set the failure rate that blocks a release.
+
+Fourth, rerun the set before every model retirement date, and agree with the platform who picks the replacement.
+
+The scripted attacks in that list assume a person on the line. The next section turns to a different caller, an AI agent phoning on a customer's behalf.
