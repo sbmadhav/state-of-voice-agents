@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Content-Security-Policy: only the origins this page uses (Google Fonts, utterances comments, GoatCounter beacons; sbmadhav.com for the absolute icon URL;
+     audio.sbmadhav.com, the planned voice-over host in docs/audio-hosting.md). A new origin (for example the Ask Bolt worker in BOLT_ENDPOINT,
+     or an r2.dev audio URL) must be added here, in every edition, or the browser blocks it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://utteranc.es; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://sbmadhav.com https://sbmadhav.goatcounter.com; media-src 'self' https://audio.sbmadhav.com; connect-src 'self' https://sbmadhav.goatcounter.com; frame-src https://utteranc.es; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="State of conversational voice agents, December 2026 update: first insurer results, calls with several requests, and the rules that start January 1.">
 <meta name="author" content="Madhav Srinivasan">
@@ -535,7 +540,10 @@ ol.src li:target{background:var(--accent-soft)}
 .readtime{font-family:var(--font-mono);font-size:var(--text-kicker-size);letter-spacing:var(--text-kicker-tracking);color:var(--ink-muted)}
 .listen-all{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
 .listen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
-.listen .md-btn,.listen-all .md-btn{box-shadow:none}
+/* No glass blur on the Listen buttons: in the dark theme the design system blurs behind every button, and with one
+   Listen button per section WebKit (Safari's engine) grew its memory by gigabytes in seconds. They sit on the page
+   background, so the blur showed nothing. */
+.listen .md-btn,.listen-all .md-btn{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .listen .md-btn svg,.listen-all .md-btn svg{width:14px;height:14px}
 .listen-dur{font-family:var(--font-mono);font-size:var(--text-kicker-size);color:var(--ink-muted);font-weight:var(--text-body-weight)}
 .listen-panel{flex:1 0 100%;display:grid;gap:var(--space-1-5)}
@@ -1293,7 +1301,7 @@ document.querySelectorAll('.tbl tbody').forEach(tb=>_labelObs.observe(tb,{childL
 (function(){
  const BOLT_ENABLED = false; // Paused until the thinker-responder version is ready; see worker/README.md
  if(!BOLT_ENABLED){$('bolt-open').hidden=true;$('bolt-panel').hidden=true;return;}
- const BOLT_ENDPOINT = ''; // Set to the deployed Cloudflare Worker URL, e.g. https://bolt-voice.<you>.workers.dev
+ const BOLT_ENDPOINT = ''; // Set to the deployed Cloudflare Worker URL, e.g. https://bolt-voice.<you>.workers.dev, and add its origin to connect-src in the Content-Security-Policy <meta> at the top
  const PAGE_URL = 'https://sbmadhav.com/state-of-voice-agents/';
  const panel=$('bolt-panel'),log=$('bolt-log'),q=$('bolt-q'),launch=$('bolt-open');
  const SUGG=['What should an insurer pilot first?', 'What changed since November?', 'Which rules start on January 1?', 'How do I test calls with several requests?'];
