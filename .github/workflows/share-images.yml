@@ -70,7 +70,10 @@ jobs:
           node local-server.mjs 8126 &
           for i in $(seq 1 50); do curl -fs "$BASE_URL/state-of-voice-agents/" >/dev/null && break; sleep 0.2; done
           (while sleep 5; do echo "[mem] $(date +%T) used=$(free -m | awk '/Mem/{print $3}')MB top: $(ps -eo rss=,pcpu=,comm= --sort=-rss | head -3 | awk '{printf "%s %dMB %s%%; ", $3, $1/1024, $2}')"; done) &
-          timeout 240 npx playwright test tests/csp.spec.ts --project=webkit --workers=1 --retries=0 -g "2026-1[01]" ; echo "playwright exit $?"
+          for g in "diag A" "diag B" "diag C"; do
+            timeout 35 npx playwright test tests/zz-diag.spec.ts --project=webkit --workers=1 --retries=0 -g "$g"; echo "[$g] exit $?"
+            pkill -9 -f WPEWebProcess || true; pkill -9 -f MiniBrowser || true; sleep 3
+          done
           exit 1
 
       - name: Playwright tests against this branch
