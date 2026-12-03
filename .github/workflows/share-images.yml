@@ -59,6 +59,20 @@ jobs:
             editions/*/og.png
           retention-days: 7
 
+      # TEMPORARY (pull request 5): the WebKit CSP checks on the October and November editions have stalled
+      # the runner three times with no logs. Run only those two, one at a time, with a hard time limit and a
+      # memory log, then stop the job so the full suite does not run. Remove before merging.
+      - name: Diagnose the WebKit CSP stall (temporary)
+        working-directory: e2e
+        env:
+          BASE_URL: http://127.0.0.1:8126
+        run: |
+          node local-server.mjs 8126 &
+          for i in $(seq 1 50); do curl -fs "$BASE_URL/state-of-voice-agents/" >/dev/null && break; sleep 0.2; done
+          (while sleep 5; do echo "[mem] $(date +%T) used=$(free -m | awk '/Mem/{print $3}')MB top: $(ps -eo rss=,pcpu=,comm= --sort=-rss | head -3 | awk '{printf "%s %dMB %s%%; ", $3, $1/1024, $2}')"; done) &
+          timeout 240 npx playwright test tests/csp.spec.ts --project=webkit --workers=1 --retries=0 -g "2026-1[01]" ; echo "playwright exit $?"
+          exit 1
+
       - name: Playwright tests against this branch
         working-directory: e2e
         env:
