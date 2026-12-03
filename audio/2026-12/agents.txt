@@ -1,0 +1,31 @@
+Section 4: Agent callers.
+
+Vendors and an insurers' group report customers' AI agents reaching banks and insurers.
+
+This is a first look at the other side of the line: an AI agent that phones a contact center on a customer's behalf.
+
+A contact center's voice agent was built to talk with people. Some callers are now AI agents themselves, sent to check a balance, dispute a charge or wait on hold. Proof, which sells identity verification, reports that consumers' AI agents are calling bank contact centers (November 18). The volume is unknown, and the evidence so far is anecdotal. The question for a contact center is what such a caller may do.
+
+Insurers report something similar. In a member survey presented to state insurance regulators in August, 38 percent of responses from APCIA, an insurers' trade group, named encounters with AI voice agents. The survey gave no sample size and did not say whose agents these were. In October, Axios reported, citing unnamed sources, that major US banks were finding unauthorized third-party AI agents inside customer accounts.
+
+Consumer tools that place such calls are arriving. Alexandr Wang, who leads Meta's AI lab, said on November 12 that Meta's Muse app can now place calls to US businesses for paid subscribers. That report reached me secondhand, and Meta offers no developer API for it.
+
+Banks are setting limits, and the UK regulator has published good practice.
+
+Royal Bank of Canada (RBC) and Bank of Montreal (BMO) block personal AI agents from their websites and apps, Global News reported in October. BMO's US deposit agreement, updated November 7, bars customers from sharing their phone passcode with an AI agent. The UK's Financial Conduct Authority (FCA) published good practice on personal AI agents on November 30.
+
+The fraud risk is the one November described. In a case announced in New York on November 5, federal prosecutors charged three people over a scheme alleged to exceed 129 million dollars. Prosecutors say it used what they call super intelligence to mimic a chief executive's voice, and the charges are allegations, not findings. November's advice holds: a voice is a risk signal, never the factor that approves a payment (November, section 6).
+
+A contact center should answer five questions before agent callers arrive in volume.
+
+First, does the voice agent ask whether the caller is an AI, and does it log the answer?
+
+Second, which requests may an agent caller make: information only, or changes and payments too?
+
+Third, how does an agent caller show that it acts for the customer, and does the customer still pass verification?
+
+Fourth, do the account terms let a customer share a passcode with an AI agent?
+
+Fifth, can a later dispute trace what an agent caller asked for and what it was told?
+
+Some of these answers will soon be set by law, and the next section covers the rules that start on January 1.

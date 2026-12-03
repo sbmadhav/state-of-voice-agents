@@ -1,5 +1,74 @@
 # Changelog
 
+## December 2026 update, research cutoff December 1, 2026
+
+The second monthly update. It carries only what changed since November and links back to the November update and the October baseline for everything else.
+
+- Focus: insurance, with reliability, banking and health care notes. Publication date December 10, 2026.
+- Headline and four comparison tiles (November value next to the new one): claim filings finished by Travelers' assistant (not reviewed to 85% to 90%), best repeat reliability (87.8% to 90.2%, Retell on its own Tell-1 model), completion with four requests in one call (19% for PolyAI's agent, against 81% with two) and California's AB 1609 starting January 1.
+- Items published between November 15 and December 1 are tagged "new"; older insurance material is labeled as reviewed for the first time.
+- November versus December table: 17 findings that moved (seven first reviews, one correction, nine updates).
+- Insurance (section 2): published insurer results (Travelers, Hippo, Allstate, Frontline, Württembergische, Swiss Life, Aviva), all reported by the insurer or its vendor; a readiness map for insurance call types; the NAIC bulletin, New York Circular Letter 7, Colorado regulation 10-1-1 and California's AI survey.
+- Reliability (section 3): Cekura's November 18 release (Retell first at 90.2% on Tell-1, PolyAI second, ElevenLabs up to 81.7%), Veris's calls with several requests, Bluejay pass^5, Hume on names and numbers, Hamming on scripted attacks, model retirements and four additions to a golden test set.
+- Agent callers (section 4, new): customers' AI agents calling banks and insurers, bank limits, the UK FCA's good practice on personal AI agents and five questions for a contact center.
+- Regulation (section 5): Colorado's automated-decision rules adopted (duties from January 1, enforcement paused by agreement in a pending suit), AB 1609 detail, New York City's proposed rules, FCC 26-67 in force, CIPA, the EU's Article 50 guidelines and the FCA notes.
+- Models and routing (section 6): GPT-Live-1.1 plain-language hand-off and standby mode, Gemini 4 Neon, four leaderboards, four System-1 preprints, Five9's close of Level AI and Sierra's raise.
+- Data controls (section 7, new): ElevenLabs, Deepgram and Telnyx controls and six contract terms.
+- New releases (section 8): ten releases since November 15.
+- Health care and banking notes (section 9): vendor volume reports, the HIPAA Security Rule timeline and a correction to the signing date of California's AB 1979 (September 30, 2026, not October).
+- Claim check (section 10): two November verdicts changed, one correction and 12 new claims, one of them verified.
+- Reviewed by an independent critical pass before publishing.
+- All 78 cited sources link to the page they cite, each opened and checked against its claim on December 2, 2026.
+- Narration scripts in `audio/2026-12/`; read time about 37 minutes. Bolt answers from the December update, then the November update, then the October baseline. New comments thread name.
+
+## November 2026 update, research cutoff November 14, 2026
+
+The first monthly update. From this edition on, the root page carries only what changed since the previous edition and links back for everything else; the October 2026 edition is the full baseline report.
+
+- Focus: financial services, with health care notes.
+- Headline and four comparison tiles (October value next to the new one): best repeat reliability 75.6% to 87.8%, credit union calls handled by AI (not reviewed to 37% to 90%), task completion with a TV on (38.7% to 8.6%), and the FCC opt-out rules taking effect Nov 25.
+- Items published after October 12 are tagged "new"; older financial services material is labeled as reviewed for the first time.
+- October versus November table: eight findings that moved.
+- Financial services: published bank and credit union voice-agent results (all vendor- or company-reported), a readiness map for financial call types, and customer acceptance data.
+- New failure mode: the TV in the room (Veris vendor research), with VoxLock caller-voice isolation results and controls.
+- Reliability: only the three new Cekura configurations and status changes; October's seven results are unchanged.
+- Regulation: financial services rules mapped (Regulation E and Z, UDAAP, FDCPA and Regulation F, fair lending, accessibility, GLBA, bank incident notification, PCI DSS 3.3.1, model risk and third-party guidance, FFIEC and NYDFS, FinCEN, FCC 26-67, FCC 24-84, Colorado, Utah).
+- Fraud: a correction to October (voice is a signal, not a factor, per 2024 NYDFS guidance), a revised high-risk tier and financial fraud data.
+- Models and routing: Decisions API GA, Zoom and LiveKit decision models, Jev latency and edge limits, ElevenLabs (Eleven Realtime, transcript redaction, contact center integrations), Deepgram Think-Live and Flux TTS, GPT-Live SIP, Regal's Oct 15 run, open speech models, and market consolidation (Salesforce and Cresta, Five9 and Level AI). Also shipped: Claude Fable 5.2, Phonic-1, NVIDIA NemotronLabs VoiceChat, Meta Muse voice, Pipecat, ConvFill, Dessa.
+- What's new in the voice AI world (added November 14, section 8): a ranked link list of ten releases since October 12, each with its date, one line on why it matters for regulated contact centers, an evidence label and a link to the maker's announcement: ElevenLabs Scribe v3 and Scribe v3 Live, Retell LLM, Cartesia Managed Agents, Soniox STT v6, Bland Tofu-1, Rime Prism, Pipecat 1.16, Mistral Voxtral 3, xAI Grok Voice 3.0 and the Hume Audio Decision API. Health care notes and the claim check become sections 9 and 10; the research cutoff moves from November 10 to November 14; the read time is now about 26 minutes.
+- Reviewed by an independent critical pass before publishing; fixes include the direction of the FCC opt-out change, credit union figures, evidence labels and the regulation map.
+- Health care notes: California AB 1979, clinic results, clinical speech recognition.
+- Claim check: 16 new or revised claims only.
+- "Unchanged since October" index linking to each October section; the interactive tools stay in the October edition.
+- Bolt answers from the November update plus the October baseline. New Open Graph image and comments thread name.
+
+### Voice-overs and read time, November 10, 2026
+
+- "About 23 min read" in the hero, pre-rendered from the visible text (Sources list excluded, 230 words a minute).
+- AI narration of every section (ElevenLabs), with a Listen control by each heading and "Listen to the whole update" in the hero, which plays the sections in order. Disclosed as "AI voice by ElevenLabs". Each player links to its transcript; no autoplay; hidden in print.
+- Narration scripts and transcripts in `audio/2026-11/` (34,443 characters), generated by `tools/narration.py`; the Voice-over workflow produces the audio once the `ELEVENLABS_API_KEY` secret is set, and the controls appear when it does.
+- Voice-over audio can be hosted on Cloudflare R2: each section is recorded once, uploaded to the bucket and streamed from its public address; the repository keeps only the scripts and the manifest.
+- Regulation: added New York's RAISE Act for frontier AI developers (registration opened Nov 10, 2026; effective at the start of 2027) and what it means for vendor due diligence.
+- The October 2026 baseline also gets voice-overs and a read time (about 46 minutes): 27 narration scripts under `audio/2026-10/`. No report content changed.
+
+### Editorial rewrite, November 15, 2026
+
+- Both editions were rewritten as articles after an editorial review against technical publications (IEEE Spectrum, MIT Technology Review, The Economist's style guide, InfoQ trend reports, Stanford's AI Index, Thoughtworks Technology Radar). The standard each edition is now edited against is in `docs/editorial-style.md`.
+- Every section has a heading that states its finding, a short deck, a narrative opening, a caption on each exhibit and a close. Table cells, tiles and cards are complete sentences, and terms are defined where they first appear.
+- No finding, figure, source or evidence label changed. A second, independent copy-desk pass compared the new text with the old, sentence by sentence, and corrected 69 places where the rewrite had said more than the original did.
+- Section headings are now claims; for example "The TV in the room" became "A second voice in the room breaks most voice agents". Section ids and numbers are unchanged, so existing links still work.
+- Edition navigation on every edition: a breadcrumb, an edition switcher, and a byline with the publication date (November 15, 2026 for this update).
+- Read time is about 34 minutes (was 26), because fragments became sentences.
+- Bolt's context was regenerated from the rewritten text and now includes the method and disclosure notes.
+
+### Links, sharing and read-along, November 16, 2026
+
+- Every section is linkable: a "#" by each heading copies a permanent link to that section in the archived edition.
+- Every chart and table has a Share button: copy link, LinkedIn, X, or download the image. A shared link previews as a picture of the exhibit and opens the report at that exhibit (53 exhibits across both editions).
+- Read-along: while a section's narration plays, the paragraph, table row or tile being read is tinted. The page never scrolls on its own. Timings come from a speech recognizer run over the recordings, which matched 98% of the script words; that also served as a check of the recordings.
+- Voice-overs: from the December 2026 edition on, evidence chips are not read aloud. The two recorded editions keep them, so transcripts still match the audio.
+- The byline gives one date: published November 15, 2026. The hero narration was re-recorded to match.
+
 ## October 2026 (first edition), published October 12, 2026
 
 - Theses: reliability gap, thinker-responder agents, and investing in limited-memory model training.
@@ -125,3 +194,8 @@ Changes after outside reviews of the page:
   - Phone-network audio and integrations as practical limits.
   - What counts as a failed benchmark scenario.
 - The October edition is now frozen; further changes go to the November edition (see UPDATING.md).
+
+### Edited for readability, November 15, 2026
+- The text was rewritten as an article, to the standard in `docs/editorial-style.md`: claim headings, narrative openings, captioned exhibits, complete sentences in tables, cards and the interactive tools. The findings and figures are as first published on October 12, 2026; the edit is noted under the byline.
+- The headline now carries the finding: "Voice agents at the front door: ready for routine calls, not for unsupervised high-risk ones". Section ids and numbers are unchanged.
+- A breadcrumb, an edition switcher and a dated byline were added. Read time is about 69 minutes (was 47), including the technical appendix.

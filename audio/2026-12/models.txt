@@ -1,0 +1,41 @@
+Section 6: Models, platforms and routing.
+
+GPT-Live-1.1 lets a team write its hand-off rule in plain language, and Phonic tops the speech-to-speech index.
+
+The release that changes a recommendation comes first, then the leaderboards, the System-1 research and two deals. The architecture analysis is in October, T1 and T5.
+
+OpenAI released GPT-Live-1.1 on November 19. A team can now write the rules for when the voice model hands a turn to a back-end model in plain language. The release also fixes pronunciation and transcription in several languages. A standby mode for GPT-Live-1 and 1.1 pauses the model while nobody speaks, and OpenAI documents it for browser and app sessions over WebRTC only. Standby costs 2 cents a minute against 5 cents when active, both billed by the second, and the changelog does not mention SIP, the standard that connects business phone lines.
+
+Delegation itself is older. GPT-Live could hand turns to a back end from September, and to the Decisions API from October 15. What is new is that the hand-off rule can be written in plain language, which makes October's thinker-responder pattern easier to adopt. In that pattern, one model decides silently while another talks. A team should still log every hand-off and test the rule like any other prompt.
+
+The leaderboards moved more than the models did. Google released Gemini 4 Neon on November 18, but no new Live model.
+
+Phonic 1.1 leads one leaderboard and ties for first on another, and Gemini 4 Neon leads Scale's within error of Gemini 4 Carbon. Artificial Analysis and Scale run their boards independently of the models they rank.
+
+On the Artificial Analysis speech-to-speech index, Phonic 1.1 High leads at 89.1, with 0.80 seconds to first audio. Phonic 1 is second at 87.1. Phonic 1.1 is new. November cited Grok Voice 3.0 at 86.9, which is now third.
+
+On Scale Audio MultiChallenge, Gemini 4 Neon leads at 72.57, plus or minus 4.10. Gemini 4 Carbon is second at 71.46, within error. Launa-Omni, listed as salesforce sov omni one, scores 59.69. November's top score was 60.40, from Gemini 3.8 Flash.
+
+On tau-voice (customer-service tasks), Ava Zero, from Avartha, and Phonic 1.1 tie at 87.3 percent. Phonic claimed 83.2 for Phonic 1 in November, and the board confirms it. Sierra runs the benchmark.
+
+On Regal's voice-agent LLM benchmark, GPT-6 Sol still leads at 786 of 1,000. GPT-6.1 Terra enters in fourth place (November 16).
+
+A leaderboard rank still says little about a team's own calls. Section 3 showed that a high single-task score can fall apart on a call that carries several requests.
+
+Four papers test System-1 routing, and the best System-1 model ranks only seventh on reliability.
+
+A System-1 model makes fast typed decisions, such as where to route a call, and leaves the talking to another model. Four papers tested the idea this month. All four are preprints, and each reports its own results.
+
+A paper on System-1 agents reports 97.0 percent against 95.2 percent for its comparison system. It invented no values, while the comparison models invented them in 5.5 percent to 19.7 percent of cases (November 17).
+
+AnyS1 trains a System-1 model with 4 billion parameters and reports that it cut the cost of each episode, one full run of an agent workflow, by 75 percent to 91 percent (November 19).
+
+SO-Arena ranks 21 models, and its best System-1 model is seventh on reliability. The open Laya model scores 30.9 on capability, the lowest of the 21 (November 12).
+
+A controlled study of small decision heads on a language model reports 81.3 percent to 82.0 percent accuracy on its own test data with a 0.6-billion-parameter model (November 12).
+
+TypeSafe's Jev 1.14 (October 14) is still the newest commercial System-1 model, and the Decisions API still costs 10 cents per million input tokens. I found no new work on limited-memory models. The router thesis stands, and the SO-Arena result says a team should test the router's reliability as closely as the voice model's.
+
+One acquisition closed and one platform is raising money.
+
+Five9 completed its purchase of Level AI on November 24. November reported the deal, at about 325 million dollars, when it was agreed on November 5 (November, section 7). Sierra said on November 23 that it is raising 1.75 billion dollars at a valuation of 30 billion dollars. It says its annual recurring revenue exceeds 400 million dollars, and it published no customer outcomes. November's advice holds: any new contract should settle data-export and exit terms.

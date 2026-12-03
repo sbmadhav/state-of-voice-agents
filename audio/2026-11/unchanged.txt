@@ -1,0 +1,31 @@
+Unchanged since October.
+
+What did not change, and where to read it.
+
+No new evidence moved the October sections listed here, so this update does not repeat them.
+
+Each link opens an October section that this update leaves as it stands.
+
+Executive summary. Its nine-point argument is still current, except where this update says otherwise.
+
+Published health care results, pace of change. These cover health system outcomes and the 2026 timeline to October.
+
+The economics model. It works out cost per resolved call, with break-even near 40 percent resolution under default assumptions.
+
+The thinker-responder model. A System-1 model decides silently beside a conversational LLM, and the section has a live demo.
+
+What separates a good agent. It covers the golden test set, hearing the right caller, emotion and persona.
+
+Readiness by call type, health care. This is the health care version of the readiness map above.
+
+Governed memory. It argues for fact stores now and limited-memory models later, and no new research appeared this month.
+
+Options, 90-day pilot, debate. These set out the strategic paths, the pilot gates and the seven-seat debate.
+
+Latency budget, pass k, LMLM detail. These technical appendix sections have no new data.
+
+Deployment and data posture. It describes private endpoints under contract, and the open speech models above add options.
+
+Tooling and implementation. It says what to borrow and what to avoid.
+
+Five technical sections were updated in part above: T1 on architecture, T4 on failure modes, T5 on routing, T8 on fraud and T9 on regulation. They still hold wherever this update does not change them.

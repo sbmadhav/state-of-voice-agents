@@ -45,8 +45,77 @@ test('title, description, canonical and Open Graph tags', async ({ page, request
 
 test('edition badge and research cutoff are shown', async ({ page }) => {
   await page.goto('/state-of-voice-agents/');
-  await expect(page.locator('footer')).toContainText(/October 2026 edition/);
+  await expect(page.locator('footer')).toContainText(/December 2026 edition/);
   await expect(page.locator('footer')).toContainText(/Research cutoff/);
+});
+
+test('December update: delta-only, insurance focus, links back to the November update and the October baseline', async ({ page }) => {
+  await page.goto('/state-of-voice-agents/');
+  await expect(page.locator('h1')).toContainText('Insurers reach the front door');
+  // Every changed headline figure shows its November value
+  await expect(page.locator('.delta-stats .stat')).toHaveCount(4);
+  await expect(page.locator('.delta-stats .stat .was')).toHaveCount(4);
+  await expect(page.locator('#delta tbody tr')).toHaveCount(17);
+  await expect(page.locator('#fig-ins-1 tbody tr')).toHaveCount(7);
+  await expect(page.locator('#claims tr', { hasText: 'The EU requires voice agents to tell callers they are talking to an AI' })).toHaveAttribute('data-v', 'v');
+  await expect(page.locator('#claims tr', { hasText: 'PolyAI leads Cekura Bench at 87.8% pass^3' })).toHaveAttribute('data-v', 'u');
+  // Unchanged material is not repeated: it links to November and October sections that exist
+  for (const id of ['fs', 'tv', 'fraud', 'calc', 'router', 'gap', 'pilot']) await expect(page.locator(`#${id}`)).toHaveCount(0);
+  for (const [ed, min] of [['2026-11', 5], ['2026-10', 10]] as const) {
+    const back = await page.locator(`main a[href^="/state-of-voice-agents/editions/${ed}/#"]`).evaluateAll(as => [...new Set(as.map(a => (a as HTMLAnchorElement).hash.slice(1)))]);
+    expect(back.length, `links back to ${ed}`).toBeGreaterThan(min);
+    const archived = await page.context().newPage();
+    await archived.goto(`/state-of-voice-agents/editions/${ed}/`);
+    for (const id of back) await expect(archived.locator(`[id="${id}"]`), `${ed} has #${id}`).toHaveCount(1);
+    await archived.close();
+  }
+});
+
+test("What's new: ten ranked releases, each with an external source link, reachable from the section nav", async ({ page }) => {
+  await page.goto('/state-of-voice-agents/');
+  const section = page.locator('section#whatsnew');
+  await expect(section.locator('h2')).toHaveText('Ten releases to know about, led by GPT-Live-1.1');
+  await expect(section.locator('.eyebrow')).toHaveText(/^8 · /);
+  // It sits between Data controls and Health care notes, and the eyebrow numbers run 1 to 10 in order
+  const ids = await page.locator('main > section').evaluateAll(ss => ss.map(s => s.id));
+  expect(ids.slice(ids.indexOf('privacy'), ids.indexOf('privacy') + 3)).toEqual(['privacy', 'whatsnew', 'hc']);
+  const numbers = await page.locator('main > section .head .eyebrow').evaluateAll(es => es.map(e => /^(\d+) · /.exec(e.textContent || '')?.[1]).filter(Boolean).map(Number));
+  expect(numbers).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  const rows = section.locator('tbody tr');
+  await expect(rows).toHaveCount(10);
+  const hrefs: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const row = rows.nth(i);
+    await expect(row.locator('td').first()).toHaveText(String(i + 1));
+    const link = row.locator('a[target="_blank"][href^="https://"]');
+    await expect(link, `row ${i + 1} has one external source link`).toHaveCount(1);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('rel', /noopener/);
+    await expect(link).not.toHaveText('');
+    const href = (await link.getAttribute('href'))!;
+    expect(new URL(href).hostname).not.toMatch(/(^|\.)sbmadhav\.com$/);
+    hrefs.push(href);
+  }
+  expect(new Set(hrefs).size).toBe(10);
+  // The section nav links to it, right after Data controls
+  const nav = await page.locator('nav.jump a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  expect(nav.indexOf('#whatsnew')).toBe(nav.indexOf('#privacy') + 1);
+  await page.locator('nav.jump a[href="#whatsnew"]').click();
+  await expect(page).toHaveURL(/#whatsnew$/);
+  await expect(section.locator('h2')).toBeInViewport();
+});
+
+test('citations resolve to numbered sources, also without JavaScript', async ({ page, browser }) => {
+  await page.goto('/state-of-voice-agents/');
+  const keys = await page.locator('a.c').evaluateAll(as => [...new Set(as.map(a => (a as HTMLElement).dataset.s))]);
+  for (const k of keys) await expect(page.locator(`#src-${k}`)).toHaveCount(1);
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const nojs = await ctx.newPage();
+  await nojs.goto('/state-of-voice-agents/');
+  await expect(nojs.locator('#src li').first()).toBeAttached();
+  await expect(nojs.locator('#claims tr', { hasText: 'Hamming' })).toHaveCount(1);
+  await expect(nojs.locator('#fig-ins-1 a.c').first()).toHaveText(/^\[\d+\]$/);
+  await ctx.close();
 });
 
 for (const ed of EDITIONS) {
@@ -61,3 +130,29 @@ for (const ed of EDITIONS) {
     expect((await request.get(`/state-of-voice-agents/editions/${ed}/og.png`)).status()).toBe(200);
   });
 }
+
+test('every edition has a breadcrumb, an edition switcher and its publication date', async ({ page }) => {
+  for (const [url, label, published] of [
+    ['/state-of-voice-agents/', 'December 2026', '2026-12-10'],
+    ['/state-of-voice-agents/editions/2026-12/', 'December 2026', '2026-12-10'],
+    ['/state-of-voice-agents/editions/2026-11/', 'November 2026', '2026-11-15'],
+    ['/state-of-voice-agents/editions/2026-10/', 'October 2026', '2026-10-12'],
+  ]) {
+    await page.goto(url);
+    const crumbs = page.locator('nav.crumbs li');
+    await expect(crumbs).toHaveCount(3);
+    await expect(page.locator('nav.crumbs [aria-current="page"]')).toHaveText(label);
+    await expect(page.locator('nav.editions a')).toHaveCount(3);
+    await expect(page.locator('nav.editions a[aria-current="page"]')).toContainText(label);
+    await expect(page.locator('.byline').first()).toContainText('By Madhav Srinivasan');
+    await expect(page.locator('.byline time').first()).toHaveAttribute('datetime', published);
+    expect(await page.locator('meta[property="article:published_time"]').getAttribute('content')).toBe(published);
+  }
+  // Switching editions from the latest page lands on the October baseline, dated to its first publication
+  await page.goto('/state-of-voice-agents/');
+  await page.locator('nav.editions a', { hasText: 'October 2026' }).click();
+  await expect(page).toHaveURL(/\/editions\/2026-10\/$/);
+  await expect(page.locator('.byline').first()).toContainText('Published October 12, 2026');
+  await page.locator('nav.editions a', { hasText: 'December 2026' }).click();
+  await expect(page).toHaveURL(/\/state-of-voice-agents\/$/);
+});

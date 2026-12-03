@@ -1,42 +1,44 @@
 import { test, expect, type Page } from './fixtures';
 
-/* The report's interactive pieces: theme switch, source and claim filters, citations, the
+/* The report's interactive pieces: the header theme button, source and claim filters, citations, the
    Download PDF dialog, the charts and tools tagged "Interactive", Ask Bolt and comments. */
 
 const PAGE = '/state-of-voice-agents/';
+// The interactive tools (charts, calculator, demos) live in the full October 2026 baseline;
+// monthly updates since then carry only what changed and link back to it.
+const BASE = '/state-of-voice-agents/editions/2026-10/';
 
 const vis = (page: Page, sel: string) =>
   page.locator(sel).evaluateAll(els => els.filter(e => !(e as HTMLElement).hidden).map(e => (e as HTMLElement).dataset.v ?? (e as HTMLElement).dataset.t));
 
-test('theme switch sets data-theme, recolors the page and persists across reload', async ({ page }) => {
+test('the header theme button switches scheme, saves only a choice that differs from the system, and persists', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(PAGE);
-  const html = page.locator('html');
+  const html = page.locator('html'), btn = page.locator('.md-header #themeBtn');
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await expect(page.locator('#theme button[aria-pressed="true"]')).toHaveAttribute('data-t', 'system');
+  await expect(html).not.toHaveAttribute('data-theme', /.+/);
   expect(await bg()).toBe('rgb(246, 247, 249)');
+  await expect(btn).toHaveAttribute('aria-label', 'Switch to Deep Space (dark) scheme');
 
-  await page.locator('#theme button[data-t="dark"]').click();
+  await btn.click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
   expect(await bg()).toBe('rgb(15, 18, 24)');
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', /#0F1218/i);
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('#theme button[aria-pressed="true"]')).toHaveAttribute('data-t', 'dark');
+  await expect(btn).toHaveAttribute('aria-label', 'Switch to Daybreak (light) scheme');
 
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.locator('#theme button[data-t="light"]').click();
-  await expect(html).toHaveAttribute('data-theme', 'light');
+  // Back to the system scheme: nothing saved, the page follows the system again
+  await btn.click();
+  await expect(html).not.toHaveAttribute('data-theme', /.+/);
   expect(await bg()).toBe('rgb(246, 247, 249)');
-
-  await page.locator('#theme button[data-t="system"]').click();
-  await expect(html).not.toHaveAttribute('data-theme', /.+/);
-  expect(await bg()).toBe('rgb(15, 18, 24)');
-  await page.reload();
-  await expect(html).not.toHaveAttribute('data-theme', /.+/);
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await bg()).toBe('rgb(15, 18, 24)');
 });
 
-test('sources filter shows independent or vendor sources only', async ({ page }) => {
+test('sources filter shows independent, or vendor and company, sources only', async ({ page }) => {
   await page.goto(PAGE);
   const total = await page.locator('#src li').count();
   expect(total).toBeGreaterThan(50);
@@ -46,7 +48,8 @@ test('sources filter shows independent or vendor sources only', async ({ page })
     const shown = await vis(page, '#src li');
     expect(shown.length).toBeGreaterThan(0);
     expect(shown.length).toBeLessThan(total);
-    expect(new Set(shown)).toEqual(new Set([f]));
+    // The vendor filter also shows company-reported sources (data-t="co")
+    for (const t of shown) expect(f === 'ind' ? [t] : [['ven', 'co'].includes(t!) ? 'ven' : t]).toEqual([f]);
   }
   await page.locator('#sf button[data-f="all"]').click();
   expect((await vis(page, '#src li')).length).toBe(total);
@@ -60,7 +63,8 @@ test('claim check filter shows one verdict at a time', async ({ page }) => {
     await page.locator(`#vf button[data-f="${f}"]`).click();
     const shown = await vis(page, '#claims tr');
     expect(shown.length, `verdict ${f}`).toBeGreaterThan(0);
-    expect(new Set(shown)).toEqual(new Set([f]));
+    // The vendor filter also shows company-reported sources (data-t="co")
+    for (const t of shown) expect(f === 'ind' ? [t] : [['ven', 'co'].includes(t!) ? 'ven' : t]).toEqual([f]);
     await expect(page.locator('#claims tr:not([hidden])').first()).toBeVisible();
   }
   await page.locator('#vf button[data-f="all"]').click();
@@ -138,7 +142,7 @@ test('Download PDF: dialog opens, closes (Cancel, Esc, backdrop) and prints in t
 });
 
 test('reliability chart: sort and select a platform', async ({ page }) => {
-  await page.goto(PAGE);
+  await page.goto(BASE);
   const rows = page.locator('#db .db-row');
   await expect(rows).toHaveCount(7);
   await expect(rows.first()).toContainText('Retell'); // highest pass^3
@@ -146,11 +150,11 @@ test('reliability chart: sort and select a platform', async ({ page }) => {
   await expect(rows.first()).toContainText('ElevenLabs'); // fastest turn time
   await page.locator('#db .db-row', { hasText: 'Gemini Live' }).click();
   await expect(page.locator('#db .db-row', { hasText: 'Gemini Live' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#db-detail')).toContainText('Gemini Live: of 82 scenarios');
+  await expect(page.locator('#db-detail')).toContainText('Gemini Live passed about 25 of 82 scenarios');
 });
 
 test('economics calculator: presets and sliders update the outputs', async ({ page }) => {
-  await page.goto(PAGE);
+  await page.goto(BASE);
   const save = page.locator('#t-save');
   const base = await save.textContent();
   await page.locator('#calc-ctrls [data-preset="cons"]').click();
@@ -164,7 +168,7 @@ test('economics calculator: presets and sliders update the outputs', async ({ pa
 });
 
 test('router demo: utterances and threshold change the verdict', async ({ page }) => {
-  await page.goto(PAGE);
+  await page.goto(BASE);
   const verdict = page.locator('#rverdict .verdict');
   // Default: the multi-intent example at threshold 0.75; neither intent clears it, so hand off
   await expect(page.locator('#o-th')).toHaveText('0.75');
@@ -184,7 +188,7 @@ test('router demo: utterances and threshold change the verdict', async ({ page }
 });
 
 test('thinker-responder, memory, options, personas, use cases, pilot and latency tools respond', async ({ page }) => {
-  await page.goto(PAGE);
+  await page.goto(BASE);
   // Thinker-responder vs one LLM
   const other = page.locator('#tr-mode button:not([aria-pressed="true"])').first();
   await other.click();
@@ -196,7 +200,7 @@ test('thinker-responder, memory, options, personas, use cases, pilot and latency
   // Options
   await page.locator('#opts .opt').first().click();
   await expect(page.locator('#opts .opt').first()).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#opt-detail')).toContainText('Strong for the pilot itself.');
+  await expect(page.locator('#opt-detail')).toContainText('It is strong for the pilot itself.');
   // Personas
   await page.locator('#personas .persona', { hasText: 'CFO' }).click();
   await expect(page.locator('#pdetail')).toContainText('Fund a pilot, not a platform.');

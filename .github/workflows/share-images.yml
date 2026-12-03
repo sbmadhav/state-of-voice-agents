@@ -1,0 +1,76 @@
+name: Share images
+
+# Builds the share pages and images (e2e/share-images.mjs) and the link-preview image og.png
+# (e2e/og-image.mjs) on GitHub's machines, so an edition can get them without a local browser.
+# It never pushes: the files are uploaded as the "share-images" artifact, to download and commit
+# to the branch. It then runs the Playwright tests against this branch, served by e2e/local-server.mjs.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - index.html
+      - editions/*/index.html
+      - e2e/**
+      - .github/workflows/share-images.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: share-images-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+
+      - run: npm ci
+        working-directory: e2e
+
+      - run: npx playwright install --with-deps chromium webkit
+        working-directory: e2e
+
+      - name: Share pages and images
+        run: node e2e/share-images.mjs
+
+      - name: Link-preview image
+        run: node e2e/og-image.mjs
+
+      - name: Check every edition's share files
+        run: node e2e/share-images.mjs --check --all
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: share-images
+          path: |
+            share/
+            og.png
+            editions/*/og.png
+          retention-days: 7
+
+      - name: Playwright tests against this branch
+        working-directory: e2e
+        env:
+          BASE_URL: http://127.0.0.1:8126
+        run: |
+          node local-server.mjs 8126 &
+          for i in $(seq 1 50); do curl -fs "$BASE_URL/state-of-voice-agents/" >/dev/null && break; sleep 0.2; done
+          npx playwright test
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 14

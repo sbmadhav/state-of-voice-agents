@@ -1,0 +1,43 @@
+Section 10: The decision.
+
+Buy now, but own the router and the tests.
+
+Of four ways to play the next 12 months, I recommend the hybrid: buy a vendor's agent now, and build the tests, the router, the logs and the fact store in parallel.
+
+The choice is less about which vendor wins than about what the organization ends up owning. Each card gives the case for an option, the case against it and the source of its return.
+
+Each of the four options earns a different verdict, and only the hybrid is recommended. The verdicts are mine, and the build option's cost figures are the published ones behind the economics model.
+
+Buy a platform or vertical vendor.
+
+A vendor such as Sierra, Hyro or Hippocratic AI is the fastest route to value. Integrations and compliance contracts come as standard, and the vendor carries the tuning, the safety layers and the operations.
+
+The costs are opaque pricing, less control over evaluation, routing and data, and lock-in at the integration layer.
+
+The return comes from abandonment and scheduling gains, which convert to revenue, and from labor avoided on in-scope queues. It is strong for the pilot itself.
+
+Build on a platform.
+
+Building on a platform such as Retell, LiveKit or Pipecat gives full transparency and a free choice of model, at the lowest per-minute cost. The organization owns every trace and the router.
+
+It needs a dedicated team, which then owns integration and safety, and the first launch comes later.
+
+The agent costs about 8 cents to 14 cents a minute against roughly 6 dollars for a call handled by a person, and the break-even depends on the resolution rate. It is the right choice later, not first.
+
+Hybrid (recommended).
+
+In the hybrid, a vertical vendor delivers the quick wins while the organization builds its own test suite, routing layer, logs and governed fact store in parallel. The fact store brings the option to trial limited-memory models, and the arrangement keeps the exit door open.
+
+The price is two workstreams to govern, and a contract that must include terms for exporting logs and evaluation data.
+
+The hybrid captures near-term savings while building leverage for the next contract cycle. I recommend it.
+
+Wait.
+
+Waiting until 2027 carries no execution risk, and models and benchmarks keep improving in the meantime.
+
+Waiting has costs. Peers compound their gains, callers stay frustrated with the phone menu (IVR), and the organization builds no evaluation skill of its own.
+
+The return is negative, because the abandonment and scheduling gains are forgone. I do not recommend it.
+
+A bought platform is strong for the pilot itself, so the hybrid starts there. The next section sets out that pilot, with its gates fixed before launch.
