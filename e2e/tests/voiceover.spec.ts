@@ -180,14 +180,15 @@ test('Listen controls have no serious or critical axe violations', async ({ page
 });
 
 test('audio hosted on Cloudflare R2: the player streams the https URL from the manifest', async ({ page, issues }) => {
-  const R2 = 'https://audio.example.test/2026-11/fs-0a1b2c3d.mp3';
+  // The planned host (docs/audio-hosting.md), which the pages' Content-Security-Policy allows in media-src
+  const R2 = 'https://audio.sbmadhav.com/2026-11/fs-0a1b2c3d.mp3';
   let hits = 0;
-  await page.route('https://audio.example.test/**', route => { hits++; return route.fulfill({ status: 200, contentType: 'audio/mpeg', body: SILENT_MP3 }); });
+  await page.route('https://audio.sbmadhav.com/**', route => { hits++; return route.fulfill({ status: 200, contentType: 'audio/mpeg', body: SILENT_MP3 }); });
   // One section on R2 (url, no file), one beside the manifest (file), one with a non-https url that must be ignored
   await stubAudio(page, {
     fs: { url: R2, sha256: '0'.repeat(64), duration: 12, bytes: SILENT_MP3.length },
     tv: entry('tv', 61),
-    hc: { url: 'http://audio.example.test/hc.mp3', file: 'hc.mp3', sha256: '0'.repeat(64), duration: 5, bytes: SILENT_MP3.length },
+    hc: { url: 'http://audio.sbmadhav.com/hc.mp3', file: 'hc.mp3', sha256: '0'.repeat(64), duration: 5, bytes: SILENT_MP3.length },
   });
   await page.goto(PAGE);
   await expect(page.locator('#fs .listen button')).toBeVisible();

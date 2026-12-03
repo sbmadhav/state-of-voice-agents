@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Content-Security-Policy: only the origins this page uses (Google Fonts, utterances comments, GoatCounter beacons; sbmadhav.com for the absolute icon URL).
-     A new origin (for example the Ask Bolt worker in BOLT_ENDPOINT) must be added here, in every edition, or the browser blocks it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://utteranc.es; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://sbmadhav.com https://sbmadhav.goatcounter.com; connect-src 'self' https://sbmadhav.goatcounter.com; frame-src https://utteranc.es; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- Content-Security-Policy: only the origins this page uses (Google Fonts, utterances comments, GoatCounter beacons; sbmadhav.com for the absolute icon URL;
+     audio.sbmadhav.com, the planned voice-over host in docs/audio-hosting.md). A new origin (for example the Ask Bolt worker in BOLT_ENDPOINT,
+     or an r2.dev audio URL) must be added here, in every edition, or the browser blocks it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://utteranc.es; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://sbmadhav.com https://sbmadhav.goatcounter.com; media-src 'self' https://audio.sbmadhav.com; connect-src 'self' https://sbmadhav.goatcounter.com; frame-src https://utteranc.es; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="State of conversational voice agents, December 2026 update: first insurer results, calls with several requests, and the rules that start January 1.">
