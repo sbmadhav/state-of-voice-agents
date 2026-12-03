@@ -3,9 +3,10 @@
 import { test, expect } from './fixtures';
 
 const URL = '/state-of-voice-agents/editions/2026-10/';
-const CASES = [['A nocsp dark', false, true], ['B csp light', true, false], ['C csp dark', true, true]] as const;
+// [name, keep the policy, dark theme, voice-over manifest answered]
+const CASES = [['B nocsp light', false, false, true], ['D nocsp dark noaudio', false, true, false], ['E nocsp dark', false, true, true]] as const;
 
-for (const [name, csp, dark] of CASES) {
+for (const [name, csp, dark, audio] of CASES) {
   test(`diag ${name}`, async ({ page }) => {
     test.setTimeout(25_000);
     if (!csp) await page.route('**/editions/2026-10/', async route => {
@@ -13,10 +14,11 @@ for (const [name, csp, dark] of CASES) {
       const body = (await r.text()).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '');
       await route.fulfill({ response: r, body });
     });
+    if (!audio) await page.route(/\/audio\/2026-10\/manifest\.json/, route => route.fulfill({ status: 404, body: '' }));
     page.on('console', m => console.log(`[console] ${name} ${m.type()} ${m.text().slice(0, 200)}`));
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto(URL, { waitUntil: 'load' });
-    console.log(`[diag] ${name} policies=${await page.locator('meta[http-equiv="Content-Security-Policy"]').count()}`);
+    console.log(`[diag] ${name} policies=${await page.locator('meta[http-equiv="Content-Security-Policy"]').count()} listen=${await page.locator('.listen button').count()}`);
     if (dark) {
       await page.locator('.md-header #themeBtn').click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
