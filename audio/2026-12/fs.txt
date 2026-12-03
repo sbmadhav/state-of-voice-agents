@@ -1,0 +1,11 @@
+Section 9: Financial services notes.
+
+For banks, November stands, and two credit union results add volume.
+
+November's bank results and readiness map stand. Two results add scale, and both are the vendors' own.
+
+SoundHound reports that American Heritage Credit Union's agent, Gigi, handled 598,000 member conversations in 11 months, from July 2025 to May 2026, and averaged 1,897 phone conversations a day. The release puts containment, the share handled without a person, at 88 percent for fraud and dispute chats and 78 percent for account maintenance chats. November missed this release, which was published on November 12.
+
+The containment figures are for chat, not phone, and they describe intake, not resolved fraud claims. They do not move fraud claims out of November's "people" tier.
+
+Automation Anywhere reports that Jack Henry, a core banking provider, routes about 50,000 calls a month for nearly 100 financial institutions on Boost.ai's platform. I still found no voice-agent metrics from the largest US banks.

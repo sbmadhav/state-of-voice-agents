@@ -6,8 +6,8 @@ import { test, expect } from './fixtures';
    so these tests never depend on generated audio and never call ElevenLabs. */
 
 const PAGE = '/state-of-voice-agents/';
-const MANIFEST = /\/state-of-voice-agents\/audio\/2026-11\/manifest\.json/;
-const MP3 = /\/state-of-voice-agents\/audio\/2026-11\/[a-z0-9-]+\.mp3/;
+const MANIFEST = /\/state-of-voice-agents\/audio\/2026-12\/manifest\.json/;
+const MP3 = /\/state-of-voice-agents\/audio\/2026-12\/[a-z0-9-]+\.mp3/;
 
 // A silent MPEG-1 Layer III file, 128 kbps at 44.1 kHz: 120 frames of 417 bytes (about 3.1 seconds)
 const FRAME = Buffer.concat([Buffer.from('fffb9000', 'hex'), Buffer.alloc(413)]);
@@ -19,7 +19,7 @@ const entry = (id: string, duration: number) =>
 async function stubAudio(page: Page, sections: Record<string, ReturnType<typeof entry>>) {
   const mp3s: string[] = [];
   await page.route(MANIFEST, route => route.fulfill({
-    status: 200, contentType: 'application/json', body: JSON.stringify({ edition: '2026-11', sections }),
+    status: 200, contentType: 'application/json', body: JSON.stringify({ edition: '2026-12', sections }),
   }));
   await page.route(MP3, route => {
     mp3s.push(route.request().url());
@@ -59,18 +59,18 @@ test('no Listen controls when the manifest has no audio', async ({ page, issues 
 });
 
 test('a Listen control appears only for sections in the manifest, with its duration and transcript', async ({ page, issues }) => {
-  const mp3s = await stubAudio(page, { fs: entry('fs', 252.4), tv: entry('tv', 61) });
+  const mp3s = await stubAudio(page, { fs: entry('fs', 252.4), billing: entry('billing', 61) });
   await page.goto(PAGE);
   const fs = page.locator('#fs .listen > button');
   await expect(fs).toBeVisible();
-  await expect(page.locator('#tv .listen > button')).toBeVisible();
+  await expect(page.locator('#billing .listen > button')).toBeVisible();
   await expect(page.locator('main .listen')).toHaveCount(2);
   for (const id of ['brief', 'delta', 'rules', 'sources']) await expect(page.locator(`#${id} .listen`)).toHaveCount(0);
 
   // Visible duration from the manifest; the accessible name says what plays and for how long
   await expect(fs).toContainText('Listen');
   await expect(fs.locator('.listen-dur')).toHaveText('4:12');
-  await expect(fs).toHaveAccessibleName(/^Listen to Banks are automating the same routine calls that health systems did, 4 minutes 12 seconds/);
+  await expect(fs).toHaveAccessibleName(/^Listen to For banks, November stands, and two credit union results add volume, 4 minutes 12 seconds/);
   await expect(fs).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#listen-min')).toHaveText(' · 5 min listen');
 
@@ -87,10 +87,10 @@ test('a Listen control appears only for sections in the manifest, with its durat
   const audio = panel.locator('audio');
   await expect(audio).toHaveAttribute('controls', '');
   await expect(audio).toHaveAttribute('preload', 'none');
-  await expect(audio).toHaveAttribute('src', '/state-of-voice-agents/audio/2026-11/fs.mp3');
-  await expect(audio).toHaveAttribute('aria-label', /^Narration: Banks are automating the same routine calls that health systems did/);
-  const tx = panel.getByRole('link', { name: 'Transcript of Banks are automating the same routine calls that health systems did' });
-  await expect(tx).toHaveAttribute('href', '/state-of-voice-agents/audio/2026-11/fs.txt');
+  await expect(audio).toHaveAttribute('src', '/state-of-voice-agents/audio/2026-12/fs.mp3');
+  await expect(audio).toHaveAttribute('aria-label', /^Narration: For banks, November stands, and two credit union results add volume/);
+  const tx = panel.getByRole('link', { name: 'Transcript of For banks, November stands, and two credit union results add volume' });
+  await expect(tx).toHaveAttribute('href', '/state-of-voice-agents/audio/2026-12/fs.txt');
   await expect(panel).toContainText('AI voice by ElevenLabs');
   await page.keyboard.press('Enter');
   await expect(fs).toHaveAttribute('aria-expanded', 'false');
@@ -100,20 +100,20 @@ test('a Listen control appears only for sections in the manifest, with its durat
 });
 
 test('committed transcripts are served as text for every narrated section', async ({ request }) => {
-  for (const id of ['brief', 'delta', 'fs', 'tv', 'reliability', 'rules', 'fraud', 'models', 'hc', 'verify', 'unchanged', 'sources', 'about']) {
-    const r = await request.get(`/state-of-voice-agents/audio/2026-11/${id}.txt`);
+  for (const id of ['brief', 'delta', 'billing', 'reliability', 'price', 'rules', 'fraud', 'models', 'whatsnew', 'fs', 'verify', 'unchanged', 'sources', 'about']) {
+    const r = await request.get(`/state-of-voice-agents/audio/2026-12/${id}.txt`);
     expect(r.status(), id).toBe(200);
     const t = await r.text();
     expect(t.length, id).toBeGreaterThan(50);
     expect(t, id).not.toMatch(/\[\d+\]|%|\$|—/); // no citation markers or unexpanded symbols, no em dashes
   }
-  const m = await request.get('/state-of-voice-agents/audio/2026-11/manifest.json');
+  const m = await request.get('/state-of-voice-agents/audio/2026-12/manifest.json');
   expect(m.status()).toBe(200);
   expect(await m.json()).toHaveProperty('sections');
 });
 
 test('the hero playlist plays the sections in order, with an AI voice disclosure', async ({ page, issues }) => {
-  await stubAudio(page, { brief: entry('brief', 30), fs: entry('fs', 40), tv: entry('tv', 50) });
+  await stubAudio(page, { brief: entry('brief', 30), fs: entry('fs', 40), billing: entry('billing', 50) });
   await page.goto(PAGE);
   const all = page.locator('#listen-all');
   await expect(all).toBeVisible();
@@ -125,25 +125,25 @@ test('the hero playlist plays the sections in order, with an AI voice disclosure
 
   await btn.click();
   await expect(btn).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#listen-now')).toHaveText('Now playing 1 of 3: Banks and credit unions reach the front door');
-  await expect(page.locator('#listen-all-audio')).toHaveAttribute('src', /\/audio\/2026-11\/brief\.mp3$/);
-  await expect(page.locator('#listen-all-tx')).toHaveAttribute('href', '/state-of-voice-agents/audio/2026-11/brief.txt');
+  await expect(page.locator('#listen-now')).toHaveText('Now playing 1 of 3: Voice agents reach the medical bill');
+  await expect(page.locator('#listen-all-audio')).toHaveAttribute('src', /\/audio\/2026-12\/brief\.mp3$/);
+  await expect(page.locator('#listen-all-tx')).toHaveAttribute('href', '/state-of-voice-agents/audio/2026-12/brief.txt');
   await page.locator('#listen-next').click();
-  await expect(page.locator('#listen-now')).toHaveText('Now playing 2 of 3: Banks are automating the same routine calls that health systems did');
+  await expect(page.locator('#listen-now')).toHaveText('Now playing 2 of 3: Billing calls are the next routine work for health care voice agents');
   await page.locator('#listen-next').click();
-  await expect(page.locator('#listen-now')).toHaveText('Now playing 3 of 3: A second voice in the room breaks most voice agents');
+  await expect(page.locator('#listen-now')).toHaveText('Now playing 3 of 3: For banks, November stands, and two credit union results add volume');
   await expect(page.locator('#listen-next')).toBeHidden();
   expect(issues.console, 'console errors').toEqual([]);
 });
 
 test('only one player sounds at a time', async ({ page }) => {
-  await stubAudio(page, { fs: entry('fs', 3), tv: entry('tv', 3) });
+  await stubAudio(page, { fs: entry('fs', 3), billing: entry('billing', 3) });
   await page.goto(PAGE);
   test.skip(!(await page.evaluate(() => document.createElement('audio').canPlayType('audio/mpeg'))), 'this browser build has no MP3 decoder');
   await page.locator('#fs .listen > button').click();
-  const fs = page.locator('#listen-fs-panel audio'), tv = page.locator('#listen-tv-panel audio');
+  const fs = page.locator('#listen-fs-panel audio'), tv = page.locator('#listen-billing-panel audio');
   await expect.poll(() => fs.evaluate(a => !(a as HTMLAudioElement).paused)).toBe(true);
-  await page.locator('#tv .listen > button').click();
+  await page.locator('#billing .listen > button').click();
   await expect.poll(() => tv.evaluate(a => !(a as HTMLAudioElement).paused)).toBe(true);
   expect(await fs.evaluate(a => (a as HTMLAudioElement).paused)).toBe(true);
 });
@@ -178,22 +178,22 @@ test('Listen controls have no serious or critical axe violations', async ({ page
 });
 
 test('audio hosted on Cloudflare R2: the player streams the https URL from the manifest', async ({ page, issues }) => {
-  const R2 = 'https://audio.example.test/2026-11/fs-0a1b2c3d.mp3';
+  const R2 = 'https://audio.example.test/2026-12/fs-0a1b2c3d.mp3';
   let hits = 0;
   await page.route('https://audio.example.test/**', route => { hits++; return route.fulfill({ status: 200, contentType: 'audio/mpeg', body: SILENT_MP3 }); });
   // One section on R2 (url, no file), one beside the manifest (file), one with a non-https url that must be ignored
   await stubAudio(page, {
     fs: { url: R2, sha256: '0'.repeat(64), duration: 12, bytes: SILENT_MP3.length },
-    tv: entry('tv', 61),
-    hc: { url: 'http://audio.example.test/hc.mp3', file: 'hc.mp3', sha256: '0'.repeat(64), duration: 5, bytes: SILENT_MP3.length },
+    billing: entry('billing', 61),
+    price: { url: 'http://audio.example.test/price.mp3', file: 'price.mp3', sha256: '0'.repeat(64), duration: 5, bytes: SILENT_MP3.length },
   });
   await page.goto(PAGE);
   await expect(page.locator('#fs .listen button')).toBeVisible();
   await expect(page.locator('#listen-fs-panel audio')).toHaveAttribute('src', R2);
-  await expect(page.locator('#listen-tv-panel audio')).toHaveAttribute('src', '/state-of-voice-agents/audio/2026-11/tv.mp3');
-  await expect(page.locator('#listen-hc-panel audio')).toHaveAttribute('src', '/state-of-voice-agents/audio/2026-11/hc.mp3');
+  await expect(page.locator('#listen-billing-panel audio')).toHaveAttribute('src', '/state-of-voice-agents/audio/2026-12/billing.mp3');
+  await expect(page.locator('#listen-price-panel audio')).toHaveAttribute('src', '/state-of-voice-agents/audio/2026-12/price.mp3');
   // The transcript stays on this site
-  await expect(page.locator('#listen-fs-panel a', { hasText: 'Transcript' })).toHaveAttribute('href', '/state-of-voice-agents/audio/2026-11/fs.txt');
+  await expect(page.locator('#listen-fs-panel a', { hasText: 'Transcript' })).toHaveAttribute('href', '/state-of-voice-agents/audio/2026-12/fs.txt');
   expect(hits, 'nothing is downloaded before the reader presses Listen').toBe(0);
   expect(issues.console, 'console errors').toEqual([]);
 });

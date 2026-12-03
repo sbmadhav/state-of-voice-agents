@@ -1,0 +1,33 @@
+Unchanged since November.
+
+What did not change, and where to read it.
+
+No new evidence moved the sections listed here, so this update does not repeat them.
+
+Each link opens a November or October section that this update leaves as it stands.
+
+Bank and credit union results, November. It reviews published bank results and sorts financial calls into readiness tiers.
+
+A second voice in the room, November. It reports the television test, caller-voice isolation results and four controls.
+
+Bank regulation map, November. It maps Regulations E, Z and F, UDAAP, GLBA, PCI DSS and bank vendor oversight to a voice agent.
+
+Voice identity checks, November. It corrects October: a voice is a risk signal, not an authentication factor.
+
+Executive summary, October. Its nine-point argument is still current, except where the updates say otherwise.
+
+Published health care results, pace of change, October. These cover health system outcomes and the 2026 timeline to October.
+
+The thinker-responder model, October. A System-1 model decides silently beside a conversational LLM, and the section has a live demo.
+
+What separates a good agent, October. It covers the golden test set, hearing the right caller, emotion and persona.
+
+Governed memory, October. It argues for fact stores now and limited-memory models later, and no new research on limited-memory models appeared this month.
+
+Options, 90-day pilot, debate, October. These set out the strategic paths, the pilot gates and the seven-seat debate.
+
+Latency budget, pass k, LMLM detail, October. These technical appendix sections have no new data.
+
+Deployment and data posture, tooling, October. They describe private endpoints under contract and what to borrow and what to avoid.
+
+Four sections were updated in part above: October's economics model on prices, November's reliability table, November's routing notes on decision models at the edge, and November's regulation map on status and dates. They still hold wherever this update does not change them.

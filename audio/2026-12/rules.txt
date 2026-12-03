@@ -1,0 +1,29 @@
+Section 5: Regulation.
+
+Four state laws start on January 1, and the FCC may shorten the opt-out deadline.
+
+Most items here were in November's regulation map. What changed is their status, and four of them now share a start date.
+
+The FCC's new opt-out rules under the Telephone Consumer Protection Act (TCPA) took effect on November 25. In a further notice, the FCC asks whether to cut the deadline for honoring an opt-out from 10 business days to 7, and reply comments are due December 28. Two new lawsuits allege that Allstate's agents used AI voices on sales calls, and that calls continued after one plaintiff asked them to stop.
+
+The summary has a US focus and is orientation only, not legal advice. The bank-specific rules are in November, section 5, and the health care rules in October, T9.
+
+Four laws start on January 1, and three federal items moved this month.
+
+California AB 1609 (customer service chatbots). At businesses with more than 500 million dollars in revenue, a bot may not pose as human, and a caller who asks for a person gets one within 15 minutes or an appointment within one business day. It takes effect on January 1, 2027.
+
+California AB 1979 (health care AI). A licensed provider must use independent judgment when AI output informs care, and health care chatbot operators fall under the state's medical privacy law. Scheduling and routine messages are exempt. It takes effect on January 1, 2027.
+
+Colorado SB 26-189 (automated decisions and chatbots). A consumer gets notice before automated tools materially influence certain decisions, such as lending, and an explanation and human review after an adverse one. It takes effect on January 1, 2027, and the attorney general must adopt rules by then. A draft was heard on October 26, and I found no final rules as of December 3.
+
+New York RAISE Act (frontier AI developers). The model makers, not their customers, must register and publish safety frameworks. Their filings are new evidence for a buyer's vendor review. Registration is due by January 1, 2027.
+
+TCPA opt-outs, FCC 26-67. A caller may name exclusive opt-out methods and must disclose them, and must honor an opt-out within 10 business days. It took effect on November 25, 2026. A further notice asks about 7 business days, and reply comments are due December 28.
+
+FCC AI call disclosure proposal (FCC 24-84). It would require AI disclosure at consent and on the call. A search of the Federal Register on November 25, by a compliance publisher, found no final rule.
+
+Third-party risk guidance for banks (proposal). The agencies propose a lighter, harm-based approach to overseeing vendors, including a voice-AI vendor. The comment deadline moved from November 16 to December 16, 2026.
+
+AI voice sales calls in court (Baus v. Allstate and Fennessy v. Allstate). One suit alleges an AI voice called "Lisa" and further calls after an opt-out request. Both are TCPA class actions. They were filed on November 9 in Washington and November 17 in Illinois. These are allegations only, and no class is certified.
+
+For a team with a voice agent live on January 1, the checklist is short. The agent says it is an AI and offers a person on request, and at a large California business a person connects within 15 minutes or the caller gets an appointment within one business day. Outbound programs honor an opt-out however the caller says it, well inside 10 business days. In Colorado, anything that shapes a lending or similar decision needs a notice script.

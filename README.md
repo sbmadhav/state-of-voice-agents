@@ -67,6 +67,7 @@ While a section plays, the page tints the paragraph, table row or tile being rea
 
 | Edition | Link | Notes |
 |---|---|---|
+| December 2026 | [editions/2026-12](https://sbmadhav.com/state-of-voice-agents/editions/2026-12/) | Update: what changed since November, health care billing focus, January 1 checklist |
 | November 2026 | [editions/2026-11](https://sbmadhav.com/state-of-voice-agents/editions/2026-11/) | Update: what changed since October, financial services focus |
 | October 2026 | [editions/2026-10](https://sbmadhav.com/state-of-voice-agents/editions/2026-10/) | Full baseline report, with the interactive tools |
 

@@ -1,0 +1,37 @@
+Section 10: Claim check.
+
+One of November's claims is now wrong, and new price claims run ahead of the evidence.
+
+November rated "PolyAI leads Cekura Bench" as partly true. Retell's new run makes it wrong. Of the other 12 claims, all checked for the first time this month, two are verified, five are partly true or vendor-only and five are unverified or wrong.
+
+Several of the newly checked claims fail in the same way: a price or a speed is quoted without its conditions, such as a preview, a starting rate or a separate reasoning charge. The other November verdicts stand, and are in November, section 10. The buttons above the table filter it by verdict.
+
+The verdicts on these 13 claims are mine, and each row cites a source.
+
+"PolyAI leads Cekura Bench at 87.8 percent pass three." The verdict is unverified or wrong. Was partly true in November; now wrong. Cekura's November 13 rerun put Retell first at 90.2 percent on its own Tell-1 model, and PolyAI is second.
+
+"GPT-Live-1.1 costs 5 cents a minute." The verdict is verified. OpenAI lists 5 cents a minute while active and 2 cents while idle. The reasoning model and tools are billed on top.
+
+"Google's Gemini 4 Live is in preview." The verdict is verified. Google lists it in preview in the Gemini Live API and AI Studio, with business access coming soon.
+
+"Live AI voice now costs a cent a minute." The verdict is partial or vendor. Microsoft's MAI Realtime 1 starts at 1 cents per audio minute, but adds reasoning-token charges and is a limited preview with no billing yet.
+
+"Gemini 4 Live answers in 0.39 seconds." The verdict is partial or vendor. This is Google's own initial-latency figure for a preview model. Independent tests have not yet timed it.
+
+"Gemini 4 Live costs about 2 cents a minute." The verdict is unverified or wrong. Google's pricing page lists no Gemini 4 Live price as of December 3. Per-minute figures in circulation come from an older Live preview model's rates.
+
+"Voice agents now resolve most insurer calls." The verdict is partial or vendor. One billing company's pilot resolved 59 percent of piloted calls under a strict definition, by its vendor's account, with no control group.
+
+"AI agents can take card payments without hearing the card number." The verdict is partial or vendor. In Sierra's design with Stripe, the patient types the card on the keypad and the digits go to Stripe. It is the vendor's description, with no independent audit published.
+
+"A credit union's AI contains 88 percent of fraud and dispute contacts." The verdict is partial or vendor. The 88 percent is for chats, not phone calls, and it measures intake handled without a person, not fraud claims resolved.
+
+"The FCC now requires opt-outs to be honored within seven business days." The verdict is unverified or wrong. The rule in force says 10 business days. Seven days is a question in a further notice, with reply comments due December 28.
+
+"The FCC requires AI calls to announce that they are AI." The verdict is unverified or wrong. The FCC's AI disclosure proposal (FCC 24-84) had no final rule as of November 25, and FCC 26-67 does not require an AI announcement.
+
+"Decision models cannot run on Cloudflare." The verdict is unverified or wrong. Cloudflare hosts its own decision model, Clef, on Workers AI. It runs beside a Worker, not inside the Worker's memory.
+
+"Open full-duplex voice models are ready for calls with several speakers." The verdict is unverified or wrong. In mu-Bench, all eight open-weight models completed fewer than 20 percent of shared tasks.
+
+These verdicts describe the evidence as of December 3.

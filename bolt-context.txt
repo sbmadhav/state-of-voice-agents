@@ -1,8 +1,467 @@
-Voice Agents at the Front Door, November 2026 update, by Madhav Srinivasan.
+Voice Agents at the Front Door, December 2026 update, by Madhav Srinivasan.
 URL: https://sbmadhav.com/state-of-voice-agents/
-This file has two parts. Part 1 is the November 2026 update: what changed since October, with a financial services focus. Part 2 is the October 2026 baseline report, which still holds for everything Part 1 does not change. Where they differ, Part 1 is current. Bracketed numbers refer to the Sources list at the end of each part; the numbering restarts in Part 2.
+This file has three parts. Part 1 is the December 2026 update: what changed since November, with a health care billing focus and a January 1 checklist. Part 2 is the November 2026 update (financial services focus), archived at https://sbmadhav.com/state-of-voice-agents/editions/2026-11/. Part 3 is the October 2026 baseline report. Each later part is current where it differs from an earlier one; for example, Part 1 corrects Part 2's report that PolyAI leads Cekura's benchmark (Retell leads at 90.2%). Bracketed numbers refer to the Sources list at the end of each part; the numbering restarts in each part.
 
-=== PART 1: NOVEMBER 2026 UPDATE ===
+=== PART 1: DECEMBER 2026 UPDATE ===
+
+STATE OF CONVERSATIONAL VOICE AGENTS · MONTHLY UPDATE · HEALTH CARE BILLING FOCUS, WITH A JANUARY 1 CHECKLIST
+
+Voice agents reach the medical bill
+
+This month's update reviews the first published results from health care billing calls, corrects November's report of who leads the reliability benchmark and sets out four laws that take effect on January 1. Voice models also got cheaper and faster: the price of a minute of live AI speech now starts at a cent, in preview.
+
+By Madhav Srinivasan. Published December 3, 2026.
+
+This update builds on the November 2026 update and the October 2026 baseline, and covers only what changed since November, or is reviewed for the first time.
+
+Health care's first voice agents answered the phone for scheduling. The newest ones make the calls that billing staff dread: to insurers about denied claims, and to patients who owe a balance. Candid Health, a billing company, reports through its vendor ElevenLabs that its agents resolved 59% of the calls in their pilot, across 12,860 calls to insurers.[1] vendor-reported Sierra reports that, for Cedar's patient-billing agent, 71.3% of calls in which a patient starts a payment end with the payment made.[2] vendor-reported
+
+Neither vendor gives a control group, and Sierra gives no sample size. Both results come from calls where the job is narrow and the answer can be checked, which is the pattern October and November found in scheduling and in banking. author's view
+
+Ten findings moved in all. The largest is a correction: November reported that PolyAI led Cekura's benchmark of repeat reliability (pass^3), the share of test scenarios an agent passes on all three tries. A day before November's research cutoff, Retell retook first place on its own model, and November missed the change.[3] vendor-reported
+
+Four figures summarize the month. Vendors, model makers or a testing vendor reported the first three, and an academic team reported the fourth.
+BEST REPEAT RELIABILITY
+November reported PolyAI's 87.8% as the best
+90.2%
+
+Cekura reports that Retell passed 90.2% of 82 scenarios on all three tries, on Retell's own Tell-1 model.[4]
+
+vendor-reported
+INSURER CALLS RESOLVED, ONE PILOT
+November reviewed no billing results
+59%
+
+ElevenLabs reports that Candid Health's agents resolved 59% of piloted calls to insurers about denied claims and eligibility.[1]
+
+vendor-reported
+STARTING PRICE OF LIVE AI SPEECH
+November listed Grok Voice 3.0 at $0.08
+$0.01/min
+
+Microsoft lists MAI Realtime 1 from a cent per audio minute, plus reasoning tokens, in a limited preview. OpenAI charges $0.05 a minute for GPT-Live-1.1.[5][6]
+
+vendor-reported
+BEST TASK SUCCESS, SEVERAL SPEAKERS
+November's TV test left 9 of 14 systems below 5%
+65.4%
+
+In the mu-Bench study, the best of 13 voice agents completed 65.44% of shared tasks with several simulated speakers, and every open model scored below 20%.[7]
+
+independent
+UNCHANGED SINCE NOVEMBER
+
+October's three theses hold: reliability is the gap, an agent should think silently, then respond, and a team should invest in governed memory. November's bank readiness map, its controls for a second voice and its correction on voice identity checks stand too. Everything else is indexed at the end, with a link to the edition that last stated it.
+
+How to read this update: method, labels and disclosure
+Findings published between November 15 and December 3, 2026 carry a NEW tag. Older material appears where November missed it or did not review it, and the text says so. Where a figure changed, the November value is shown next to it.
+Four labels say where a claim comes from: independent vendor-reported company-reported author's view. Every figure links to its source.
+The method is a review of public sources up to the research cutoff. I did not run my own tests.
+Besides repeat reliability, three terms recur. A payer is the insurer or health plan that pays a claim. Full-duplex models listen and talk at the same time. A System-1 model makes fast typed decisions (route, risk, done talking) without writing prose.
+I wrote this update in a personal capacity, with no commercial relationship with any vendor named and no sponsorship. The regulatory summaries are not legal advice.
+
+1 · AT A GLANCE
+
+Ten findings moved since November
+
+One is a correction, two are first reviews and seven are updates.
+
+This update covers November 15 to December 3, 2026. The correction is to November's reliability leader, and the first reviews are of health care billing results and of a multi-speaker benchmark. The rest update prices, rules and the tools around a voice agent.
+
+Each row sets what November said beside what this update found, then says what follows. Rows link to the sections that carry the sources and evidence labels.
+AREA	NOVEMBER 2026	DECEMBER 2026	WHAT IT MEANS
+Repeat reliability	PolyAI led 10 configurations at 87.8%, and Retell was second at 75.6%.	Retell leads at 90.2% on its own Tell-1 model, a change Cekura made on November 13, and ElevenLabs rose to third at 81.7%.[3]	This is a correction, and it shows again that a platform's own model and settings move its score.
+Health care billing	November noted one health plan administrator's provider-call agent, with no results.	One billing company reports 59% of piloted insurer calls resolved, and one patient-billing agent reports 71.3% of started payments completed.[1][2]	Billing calls follow the pattern of narrow, checkable work that suits a voice agent first.
+Price of live AI speech	November listed xAI's Grok Voice 3.0 at $0.08 a minute.[8]	OpenAI's GPT-Live-1.1 costs $0.05 a minute, or $0.02 while idle, and Microsoft's MAI Realtime 1 starts at a cent, in preview.[6][5]	The speech model is becoming a small line in the cost of a call, beside telephony, the reasoning model and the cost of failures.
+Speed of live AI speech	Independent tests timed Eleven Realtime Max at 0.57 seconds to first audio.	Google reports 0.39 seconds for Gemini 4 Live, in preview, and Phonic 1.1 leads Artificial Analysis's speech-to-speech index.[9][10]	Google's figure is its own until independent tests time it.
+Several speakers	A vendor's simulated TV test broke most voice agents.	An academic benchmark of shared calls with several speakers puts the best agent at 65.44% and every open model below 20%.[7]	November's controls for a second voice now rest on independent evidence too.
+TCPA opt-outs	The FCC's new opt-out rules were due to take effect on November 25.	They are in force, and the FCC is asking whether to cut the deadline for honoring an opt-out from 10 business days to 7, with reply comments due December 28.[11][12]	Outbound programs should be able to meet a shorter deadline if the FCC adopts it.
+State AI laws	November listed California AB 1609, Colorado SB 26-189 and New York's RAISE Act among many rules.	Those three and California's AB 1979 all take effect, or start their duties, on January 1, 2027.[13][14][15][16]	A short checklist for that date follows in section 5.
+Bank vendor oversight	Comments on the proposed third-party risk guidance were due on November 16.	The banking agencies extended the deadline to December 16.[17]	The current guidance still applies to a bank's voice-AI vendor.
+Decision models	November found open Laya too large for a Cloudflare Worker, so decision models belonged in containers.	Cloudflare now hosts its own 27B-parameter decision model, Clef, on Workers AI, and Google launched a decision model at $0.10 per million input tokens.[18][19]	A team can now call a decision model from the edge, though not run one inside a Worker's memory.
+AI fraud losses	November cited Deloitte's projection of US fraud losses reaching $40B by 2027.	The FBI counted 22,364 AI-related fraud complaints and about $893M in losses for 2025.[20]	Reported losses are now counted, not only projected, though the FBI says AI is likely undercounted.
+
+The billing results, this update's focus, come next, and the reliability correction follows them.
+
+2 · HEALTH CARE BILLING
+
+Billing calls are the next routine work for health care voice agents
+
+Three vendors published results from health care billing and patient calls, and every figure is the vendor's own, with no control group.
+
+A hospital's revenue cycle runs on phone calls. Staff call insurers to learn why a claim was denied, and patients call to ask what they owe and to pay it. October's health care results came from scheduling and reminders. The results here are the first I have found from billing. One predates this update's window: Sierra's was published on October 20 and is reviewed here for the first time. I expect these figures to regress at scale, as October's did. author's view
+
+Published billing and patient-call results come from narrow tasks with a checkable answer. Each row is vendor-reported. vendor-reported
+ORGANIZATION	AGENT AND CALLS	REPORTED RESULT
+Candid Health NEW	ElevenLabs agents call insurers to find why a claim was denied and to verify patient eligibility.	ElevenLabs reports 12,860 calls in the initial deployment, 59% of piloted calls resolved and more than 850 staff hours saved a month. A call counts as resolved only if the agent finds the denial reason and the next step.[1]
+Cedar	Cedar's patient-billing agent, Kora, built on Sierra, takes card payments during the call through Stripe.	Sierra reports that 71.3% of calls in which a patient starts a payment end with a successful payment. It gives no sample size or period.[2]
+Innovaccer NEW	Innovaccer's patient voice agents, which now offer xAI's Grok Voice model, handle patient calls in more than 25 languages.	The customer story that xAI published says voice interactions grew from about 250,000 to more than five million in six months, referral intake tripled and documentation time per case fell 90%. It gives no baseline or method.[21]
+
+The definition of success matters more than the number. Candid counts a call as resolved only when the agent comes back with the reason and the fix, and Sierra counts only payments that went through. Both are stricter than counting calls that ended without a transfer. A health system that pilots billing calls should fix its own definition before the pilot and report the share of all calls, not only the piloted ones. author's view
+
+Card numbers stay out of the voice path, and protected health information stays under contract
+
+In the Cedar deployment, the patient types the card number on the phone keypad and the digits go to Stripe, not to the agent.[2] vendor-reported That is the design the card industry's security council expects, because card security codes must not survive in recordings or transcripts.[22] independent Speech models that hear patient details need a business associate agreement (BAA). ElevenLabs' new medical transcription model, Scribe v3 Live Medical, is eligible for HIPAA use only under a BAA with its zero-retention mode on.[23] vendor-reported
+
+Transcripts miss most frustrated patients
+
+Billing calls carry more anger than scheduling calls, so it matters whether an agent can tell when a patient is upset. A study NEW by Ufonia, a clinical voice-agent company, with King's College London and Newcastle University, tested this on calls from a deployed clinical agent. Models that read only the transcript flagged 3 or 4 of 39 frustrated one-word replies, and about 59% of patient turns were one or two words long. Adding the audio helped two models by 3.0 points, within the margin of error.[24] independent
+
+The samples were enriched with frustrated turns, so the rates do not describe a typical day. The finding still argues against routing on detected frustration alone. An agent on billing calls should offer a person plainly and often. author's view
+
+Four groups of billing calls fall into two readiness tiers. They extend the health care map in October, section 7. author's view
+CALL TYPE	READINESS	WHY	MUST-HAVE CONTROLS
+Outbound calls to insurers about claim status, denials and eligibility	PILOT	One vendor pilot reports 59% resolved, and the person on the other end is an insurer's representative or phone menu, not a patient.[1]	A BAA covers every vendor that hears the call, and a person reviews the next step before a claim is resubmitted.
+Patient payment by phone	PILOT	One vendor reports 71.3% of started payments completed, but money moves, so errors cost.[2]	The card number is entered on the keypad and goes straight to the payment processor, and the agent reads back the amount before charging.[25]
+Patient questions about a balance or statement	PILOT	I found no published results, and frustrated callers are hard to detect.[24]	The agent verifies the patient before giving account details and offers a person whenever asked.
+Financial assistance, disputed bills and collections	PEOPLE	These calls are high-stakes for the patient, and I found no published results.	The agent detects these calls and transfers them by rule, never by a confidence threshold.
+
+The readiness tiers rest on reported success rates, and those depend on how a platform is configured. The next section shows how much a configuration can move a benchmark score in a month.
+
+3 · RELIABILITY
+
+Correction: Retell, not PolyAI, leads the reliability benchmark
+
+November reported that PolyAI took first place from Retell. On November 13, a day before November's research cutoff, a new Retell run put Retell back in first place, and November missed it.
+
+Cekura's benchmark, which a testing vendor runs, puts each platform through 82 appointment and Medicare scenarios three times. Cekura replaced Retell's row with a run on Retell's own language model, Tell-1, collected on November 10. Repeat reliability rose from 75.6% to 90.2%, the single-run score from 88.2% to 95.9% and the mean response time fell from 2.21 seconds to 0.95. On November 18 Cekura also replaced ElevenLabs' row with a run on ElevenLabs' own agent platform, which rose from 69.5% to 81.7%.[3][4] vendor-reported
+
+Two platforms that re-ran on their own stacks moved up, and Retell now leads. Cekura reports all of the scores. vendor-reported
+PLATFORM AND MODEL	PASSED ALL 3 TRIES	NOVEMBER	CHANGE SINCE NOVEMBER
+Retell (Tell-1)	90.2%	75.6%	It re-ran on its own model instead of GPT-5.5 and moved from second place to first.
+PolyAI	87.8%	87.8%	Its score is unchanged, but Retell's new run moves it from first place to second.
+ElevenLabs (ElevenLabs Agents)	81.7%	69.5%	It re-ran on its own agent platform and moved from fourth place to third.
+LiveKit	70.7%	70.7%	Its score is unchanged, and it moves from third place to fourth.
+
+The two leaders were scored the same way: Cekura did not score repetition or call ending for either, and tool accuracy covers 237 of 246 calls. With 82 scenarios, each score carries about plus or minus 7 to 10 points, so Retell's and PolyAI's ranges still overlap. vendor-reported Retell sells both the platform and the Tell-1 model, so its row now tests a vendor's best configuration rather than a common model. That is fair to Retell, and it is also what a buyer would deploy. author's view
+
+An academic benchmark confirms that a second speaker breaks most agents
+
+November's television test was a vendor's. A new academic benchmark, mu-Bench NEW, from the Shanghai AI Laboratory, Shanghai Jiao Tong University and other universities, tests voice agents that serve several people at once. It ran 13 agents through 800 cases in 20 domains, with simulated users. The best, OpenAI's GPT-Realtime-2 with tools, completed 65.44% of joint tasks, and xAI's Grok Voice 3.0 led without tools at 62.24%. All eight open-weight models scored below 20%.[7] independent
+
+A contact center call rarely has two customers, but it often has a spouse, a caregiver or an interpreter on the line. The result supports November's controls: isolate the caller's voice, and read back anything the agent will act on. author's view
+
+A new leader on the speech-to-speech index
+
+Phonic 1.1 NEW, released by Phonic on November 23, leads the Artificial Analysis Speech-to-Speech Index at 89.1, ahead of xAI's Grok Voice 3.0 at 86.9. Artificial Analysis measured 99.5% on Big Bench Audio reasoning, 82.8% on the tau-Voice customer-service benchmark and 0.80 seconds to first audio.[10][26] independent
+
+Leaders changed on two benchmarks in a month, so a team's own golden test set, its call scenarios with known right answers, stays the gate. author's view
+
+4 · PRICE AND SPEED
+
+Live AI speech got cheaper and faster, mostly in preview
+
+OpenAI, Microsoft and Google released or priced speech-to-speech models this month. The prices and speeds are the makers' own, and two of the three models are previews.
+
+A speech-to-speech model hears the caller and speaks the reply itself, instead of passing text between separate transcription, language and voice models. In November the only per-minute price in this report was xAI's, at $0.08 a minute for Grok Voice 3.0.[8] vendor-reported The table sets this month's prices beside it.
+
+Per-minute prices for live AI speech now run from one cent to eight, before the reasoning model and telephony. Each row is the maker's own price or claim. vendor-reported
+MODEL	PRICE	SPEED	STATUS
+MAI Realtime 1, Microsoft NEW	It starts at $0.01 per audio minute, plus $1 and $5 per million input and output reasoning tokens.[5]	Microsoft published no speed figure in the coverage I found.	It is in a limited preview in Foundry, with no charges until a public preview.[27]
+GPT-Live-1.1, OpenAI NEW	It costs $0.05 a minute while active and $0.02 while idle, and the reasoning model and tools are billed separately.[6]	OpenAI published no new speed figure.	It is generally available, and idle standby arrived on November 19.[28]
+Gemini 4 Live, Google NEW	Google's pricing page lists no price for it as of December 3.[29]	Google reports an initial latency of 0.39 seconds, down from over a second, and 79.6% on the tau-Voice v2 benchmark, against 65.1% for Gemini 3.8 Live.[9]	It is in preview in the Gemini Live API, and business access is "coming soon".
+Grok Voice 3.0, xAI	It costs $0.08 a minute.[8]	Artificial Analysis lists it at 86.9 on its speech-to-speech index.[10]	November listed it, available in xAI's API.
+
+Two cautions apply. A per-minute speech price is not the cost of a call: the reasoning model, telephony, the platform fee and the people who take transferred calls usually cost more. The cheapest prices are also previews, which a regulated team cannot put into production until data terms are published. author's view
+
+The direction still matters for October's economics model. As the speech model's share of the cost shrinks, the cost of a failed call dominates: a wrong action, a complaint or a transfer that starts over. A team should update the model's platform price, and judge vendors on resolved calls rather than on minutes. author's view
+
+Google stamps every Gemini 4 Live audio stream with SynthID, its inaudible watermark, so audio from its model can be traced.[9] vendor-reported The rules a voice agent must follow did not get cheaper, and four of them start on January 1.
+
+5 · REGULATION
+
+Four state laws start on January 1, and the FCC may shorten the opt-out deadline
+
+Most items here were in November's regulation map. What changed is their status, and four of them now share a start date.
+
+The FCC's new opt-out rules under the Telephone Consumer Protection Act (TCPA) took effect on November 25. In a further notice, the FCC asks whether to cut the deadline for honoring an opt-out from 10 business days to 7, and reply comments are due December 28.[11][12] independent Two new lawsuits allege that Allstate's agents used AI voices on sales calls, and that calls continued after one plaintiff asked them to stop.[30] independent
+
+The summary has a US focus and is orientation only, not legal advice. The bank-specific rules are in November, section 5, and the health care rules in October, T9.
+
+Four laws start on January 1, and three federal items moved this month.
+RULE	WHAT A VOICE AGENT NEEDS BY THEN	STATUS
+California AB 1609 (customer service chatbots)	At businesses with more than $500M in revenue, a bot may not pose as human, and a caller who asks for a person gets one within 15 minutes or an appointment within one business day.	It takes effect on January 1, 2027.[13]
+California AB 1979 (health care AI)	A licensed provider must use independent judgment when AI output informs care, and health care chatbot operators fall under the state's medical privacy law. Scheduling and routine messages are exempt.	It takes effect on January 1, 2027.[16]
+Colorado SB 26-189 (automated decisions and chatbots)	A consumer gets notice before automated tools materially influence certain decisions, such as lending, and an explanation and human review after an adverse one.	It takes effect on January 1, 2027, and the attorney general must adopt rules by then. A draft was heard on October 26, and I found no final rules as of December 3.[14][31]
+New York RAISE Act (frontier AI developers)	The model makers, not their customers, must register and publish safety frameworks. Their filings are new evidence for a buyer's vendor review. author's view	Registration is due by January 1, 2027.[15]
+TCPA opt-outs, FCC 26-67 NEW	A caller may name exclusive opt-out methods and must disclose them, and must honor an opt-out within 10 business days.	It took effect on November 25, 2026. A further notice asks about 7 business days, and reply comments are due December 28.[11][12]
+FCC AI call disclosure proposal (FCC 24-84)	It would require AI disclosure at consent and on the call.	A search of the Federal Register on November 25, by a compliance publisher, found no final rule.[32]
+Third-party risk guidance for banks (proposal) NEW	The agencies propose a lighter, harm-based approach to overseeing vendors, including a voice-AI vendor.	The comment deadline moved from November 16 to December 16, 2026.[17]
+AI voice sales calls in court (Baus v. Allstate and Fennessy v. Allstate) NEW	One suit alleges an AI voice called "Lisa" and further calls after an opt-out request. Both are TCPA class actions.	They were filed on November 9 in Washington and November 17 in Illinois. These are allegations only, and no class is certified.[30]
+
+For a team with a voice agent live on January 1, the checklist is short. The agent says it is an AI and offers a person on request, and at a large California business a person connects within 15 minutes or the caller gets an appointment within one business day. Outbound programs honor an opt-out however the caller says it, well inside 10 business days. In Colorado, anything that shapes a lending or similar decision needs a notice script. author's view
+
+6 · FRAUD
+
+AI fraud losses are now counted, and a ransomware gang used AI voices to get in
+
+November's correction stands: a voice is a risk signal, not a way to approve a payment. Two pieces of evidence are added.
+
+The FBI's 2025 Internet Crime Report, released in April, counted 22,364 complaints that victims linked to AI, with about $893M in losses across all fraud types. The FBI says AI involvement is likely undercounted, because victims may not know a voice or a video was synthetic.[20] independent November cited Deloitte's projection for 2027; this is a reported count for 2025, and it is the stronger figure to cite.
+
+The second piece is a case NEW. Ukraine's police, working with the FBI, detained four members of a ransomware group that phoned companies posing as IT support. A police official said the group built "their own platform with AI-generated voice messages", and at least 28 companies paid more than $40.5 million.[33] independent
+
+The case turns the usual concern around: the voice agent was the attacker's, and the target was an employee. A contact center's own staff need the same rule as its customers, that no voice on a phone call approves a password reset or a payment by itself. author's view November's revised risk tier stays as it is.
+
+7 · MODELS, PLATFORMS AND ROUTING
+
+Decision models reach the edge, and turn-taking gets faster
+
+The releases that change a recommendation come first. The architecture and routing analysis is in October, T1 and T5, and November's model notes are in November, section 7.
+
+November found that open Laya, a System-1 decision model, needed about 1 GB, beyond the 128 MB a Cloudflare Worker gets, so decision models belonged in containers or on a team's own servers.[34] Cloudflare now lists its own decision model, Clef, on Workers AI, its hosted model service. Clef has 27 billion parameters and a 65,536-token context.[18] vendor-reported A Worker can therefore call a decision model at the edge, though the model still runs outside the Worker's memory. Google also launched gemini-decision-1 on November 11, at $0.10 per million input tokens with no charge for output.[19] independent
+
+With OpenAI's Decisions API, Zoom's and now Google's and Cloudflare's, a team can choose among four hosted decision services. Adoption still turns on the contract: data use, third-party risk and, in health care, a BAA. author's view
+
+The other releases that change a recommendation concern turn-taking, telephony and where data lives. All are new this month, and the figures are the makers' own. vendor-reported
+LiveKit's Turn Detector v1.1 detects the end of a caller's turn 15% to 34% sooner than v1 at the same rate of false interruptions, by LiveKit's account. Its small version has open weights under LiveKit's own license.[35]
+Pipecat 1.17, the open-source framework, adds a native SIP transport, the standard for business telephony, with keypad tones both ways, hold and attended transfer. Its project reports 60 ms less turn latency on every SIP call.[36]
+Deepgram's US endpoint is generally available. Audio, transcripts and speech stay in the US, and requests fail rather than route abroad. Deepgram's own model-improvement processing can happen outside the US unless a customer turns on zero retention.[37]
+Five9 completed its purchase of Level AI on November 24, for $325.0M in cash.[38] Automation Anywhere completed its purchase of Boost.ai the same day.[39] Retell reports $100M in annualized revenue and Sierra more than $400M in annual recurring revenue.[40][41]
+
+The Deepgram terms show why data residency needs a careful read: where inference runs and where a vendor's own training work runs are separate questions. With two more acquisitions closed, any new contract should also settle data-export and exit terms. author's view The next section lists the month's releases by relevance.
+
+8 · NEW RELEASES
+
+Ten releases to know about, in order of relevance
+
+These are the ten releases and launches since November 14 that I judge most relevant to teams building voice agents for regulated contact centers. This is a link list, not an endorsement.
+
+The releases that change a recommendation are analyzed in section 4 and section 7. An entry here says so where a maker has published no tests or compliance terms. Dates are 2026.
+
+The figures in these ten entries are the makers' own claims, except where Artificial Analysis measured them.
+RANK	RELEASE	DATE	WHAT IT IS AND WHY IT MATTERS	SOURCE
+1	Gemini 4 Live from Google NEW	Dec 2	It is a speech-to-speech model in preview in the Gemini Live API. Google reports 0.39 seconds of initial latency and 79.6% on tau-Voice v2, and every audio stream carries a SynthID watermark. Business access and pricing are not yet published. vendor-reported	Google: Gemini 4 Live
+2	GPT-Live-1.1 from OpenAI NEW	Nov 19	It is OpenAI's voice model in the API, at $0.05 a minute while active and $0.02 while idle. OpenAI says it handles letters and numbers better, which matters for member IDs and claim numbers. OpenAI published no benchmarks with it. vendor-reported	OpenAI: API pricing
+3	Scribe v3 Live Medical from ElevenLabs NEW	Nov 17	It is live medical transcription. ElevenLabs reports a 12.8% word error rate on the PriMock57 medical-consultation set in its own tests, and offers it for HIPAA use under a BAA with zero retention. vendor-reported	ElevenLabs: Scribe v3 Live Medical
+4	MAI Realtime 1 from Microsoft NEW	Nov 17	It is a speech-to-speech model from a cent per audio minute, plus reasoning tokens, in a limited preview in Microsoft Foundry. Microsoft's own tests compare it favorably with OpenAI's model. vendor-reported	Microsoft AI: MAI Realtime 1
+5	Phonic 1.1 from Phonic NEW	Nov 23	It is a speech-to-speech model that leads the Artificial Analysis Speech-to-Speech Index at 89.1, with 0.80 seconds to first audio in that test. independent	Artificial Analysis: speech-to-speech
+6	US endpoint from Deepgram NEW	Nov 23	It keeps speech-to-text, text-to-speech and voice-agent processing in the US and fails rather than routing abroad. Zero retention keeps Deepgram's own model work in the US too. vendor-reported	Deepgram: US endpoint
+7	Clef from Cloudflare NEW	Nov	It is a 27-billion-parameter decision model hosted on Workers AI, so an edge application can call a System-1 model without its own servers. Cloudflare's model page gives no accuracy figures. vendor-reported	Cloudflare: Clef
+8	gemini-decision-1 from Google NEW	Nov 11	It is Google's decision model in the Gemini API, at $0.10 per million input tokens with no output charge. Google's release notes give no latency or accuracy figures in the coverage I found. vendor-reported	UsagePricing: gemini-decision-1
+9	Turn Detector v1.1 from LiveKit NEW	Nov 20	It detects the end of a caller's turn 15% to 34% sooner than v1 at the same false-interruption rate, and is free for agents on LiveKit Cloud. vendor-reported	LiveKit: Turn Detector v1.1
+10	Pipecat 1.17, the open-source framework NEW	Nov	It adds a native SIP transport with keypad tones, hold and attended transfer, which lets a team that runs its own pipeline connect to a phone system directly. vendor-reported	GitHub: Pipecat v1.17.0
+
+None of those figures was tested for this report. Each link opens the maker's announcement or the benchmark page in a new tab.
+
+9 · FINANCIAL SERVICES NOTES
+
+For banks, November stands, and two credit union results add volume
+
+November's bank results and readiness map stand. Two results add scale, and both are the vendors' own.
+
+SoundHound reports that American Heritage Credit Union's agent, Gigi, handled 598,000 member conversations in 11 months, from July 2025 to May 2026, and averaged 1,897 phone conversations a day. The release puts containment, the share handled without a person, at 88% for fraud and dispute chats and 78% for account maintenance chats.[42] vendor-reported November missed this release, which was published on November 12.
+
+The containment figures are for chat, not phone, and they describe intake, not resolved fraud claims. They do not move fraud claims out of November's "people" tier. author's view
+
+Automation Anywhere reports that Jack Henry, a core banking provider, routes about 50,000 calls a month for nearly 100 financial institutions on Boost.ai's platform.[39] company-reported I still found no voice-agent metrics from the largest US banks.
+
+10 · CLAIM CHECK
+
+One of November's claims is now wrong, and new price claims run ahead of the evidence
+
+November rated "PolyAI leads Cekura Bench" as partly true. Retell's new run makes it wrong. Of the other 12 claims, all checked for the first time this month, two are verified, five are partly true or vendor-only and five are unverified or wrong.
+
+Several of the newly checked claims fail in the same way: a price or a speed is quoted without its conditions, such as a preview, a starting rate or a separate reasoning charge. The other November verdicts stand, and are in November, section 10. The buttons above the table filter it by verdict.
+
+The verdicts on these 13 claims are mine, and each row cites a source.
+CLAIM	VERDICT	EVIDENCE
+PolyAI leads Cekura Bench at 87.8% pass^3	unverified or wrong	Was partly true in November; now wrong. Cekura's November 13 rerun put Retell first at 90.2% on its own Tell-1 model, and PolyAI is second.[3]
+GPT-Live-1.1 costs $0.05 a minute	verified	OpenAI lists $0.05 a minute while active and $0.02 while idle. The reasoning model and tools are billed on top.[6]
+Google's Gemini 4 Live is in preview	verified	Google lists it in preview in the Gemini Live API and AI Studio, with business access coming soon.[9]
+Live AI voice now costs a cent a minute	partial or vendor	Microsoft's MAI Realtime 1 starts at $0.01 per audio minute, but adds reasoning-token charges and is a limited preview with no billing yet.[5]
+Gemini 4 Live answers in 0.39 seconds	partial or vendor	This is Google's own initial-latency figure for a preview model. Independent tests have not yet timed it.[9]
+Gemini 4 Live costs about 2 cents a minute	unverified or wrong	Google's pricing page lists no Gemini 4 Live price as of December 3. Per-minute figures in circulation come from an older Live preview model's rates.[29]
+Voice agents now resolve most insurer calls	partial or vendor	One billing company's pilot resolved 59% of piloted calls under a strict definition, by its vendor's account, with no control group.[1]
+AI agents can take card payments without hearing the card number	partial or vendor	In Sierra's design with Stripe, the patient types the card on the keypad and the digits go to Stripe. It is the vendor's description, with no independent audit published.[2]
+A credit union's AI contains 88% of fraud and dispute contacts	partial or vendor	The 88% is for chats, not phone calls, and it measures intake handled without a person, not fraud claims resolved.[42]
+The FCC now requires opt-outs to be honored within seven business days	unverified or wrong	The rule in force says 10 business days. Seven days is a question in a further notice, with reply comments due December 28.[12]
+The FCC requires AI calls to announce that they are AI	unverified or wrong	The FCC's AI disclosure proposal (FCC 24-84) had no final rule as of November 25, and FCC 26-67 does not require an AI announcement.[32]
+Decision models cannot run on Cloudflare	unverified or wrong	Cloudflare hosts its own decision model, Clef, on Workers AI. It runs beside a Worker, not inside the Worker's memory.[18]
+Open full-duplex voice models are ready for calls with several speakers	unverified or wrong	In mu-Bench, all eight open-weight models completed fewer than 20% of shared tasks.[7]
+
+These verdicts describe the evidence as of December 3.
+
+UNCHANGED SINCE NOVEMBER
+
+What did not change, and where to read it
+
+No new evidence moved the sections listed here, so this update does not repeat them.
+
+Each link opens a November or October section that this update leaves as it stands.
+SECTION	WHAT IT COVERS
+Bank and credit union results, November	It reviews published bank results and sorts financial calls into readiness tiers.
+A second voice in the room, November	It reports the television test, caller-voice isolation results and four controls.
+Bank regulation map, November	It maps Regulations E, Z and F, UDAAP, GLBA, PCI DSS and bank vendor oversight to a voice agent.
+Voice identity checks, November	It corrects October: a voice is a risk signal, not an authentication factor.
+Executive summary, October	Its nine-point argument is still current, except where the updates say otherwise.
+Published health care results, pace of change, October	These cover health system outcomes and the 2026 timeline to October.
+The thinker-responder model, October	A System-1 model decides silently beside a conversational LLM, and the section has a live demo.
+What separates a good agent, October	It covers the golden test set, hearing the right caller, emotion and persona.
+Governed memory, October	It argues for fact stores now and limited-memory models later, and no new research on limited-memory models appeared this month.
+Options, 90-day pilot, debate, October	These set out the strategic paths, the pilot gates and the seven-seat debate.
+Latency budget, pass^k, LMLM detail, October	These technical appendix sections have no new data.
+Deployment and data posture, tooling, October	They describe private endpoints under contract and what to borrow and what to avoid.
+
+Four sections were updated in part above: October's economics model on prices, November's reliability table, November's routing notes on decision models at the edge, and November's regulation map on status and dates. They still hold wherever this update does not change them.
+
+SOURCES
+
+Sources for this update
+
+Numbered in order of first use. Earlier sources are in the November update and the October baseline.
+
+[1]
+ElevenLabs: Candid Health automates payer calls with ElevenAgents (Nov 19, 2026) vendor
+https://elevenlabs.io/blog/candid-health
+[2]
+Sierra: From conversation to payment, Sierra and Stripe (Oct 20, 2026) vendor
+https://sierra.ai/blog/from-conversation-to-payment-sierra-and-stripe
+[3]
+Cekura Bench: governance and changelog, reruns of Nov 13 and Nov 18, 2026 (read Dec 3, 2026) vendor
+https://benchmarks.cekura.ai/governance
+[4]
+Cekura Bench: voice agent workflow benchmark (updated Nov 18, 2026) vendor
+https://benchmarks.cekura.ai/voice-agent-workflows
+[5]
+Voice AI Space: Microsoft MAI Realtime 1, pricing and availability (Nov 19, 2026) independent
+https://www.voiceaispace.com/articles/microsoft-mai-realtime-1-speech-to-speech-model
+[6]
+OpenAI: API pricing, GPT-Live-1.1 (read Dec 3, 2026) vendor
+https://developers.openai.com/api/docs/pricing
+[7]
+Lin et al. (Shanghai AI Laboratory, Shanghai Jiao Tong University and others): mu-Bench, multi-user task completion in shared-interaction voice agents (arXiv 2611.34920, Nov 26, 2026) independent
+https://arxiv.org/abs/2611.34920
+[8]
+xAI: Grok Voice 3.0 (Oct 14, 2026) vendor
+https://x.ai/news/grok-voice-3
+[9]
+Google: Introducing Gemini 4 Live and Gemini 4 Live Translate (Dec 2, 2026) vendor
+https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/
+[10]
+Artificial Analysis: speech-to-speech models leaderboard (read Dec 3, 2026) independent
+https://artificialanalysis.ai/models/speech-to-speech
+[11]
+Federal Register: FCC 26-67, Enhancing the ability of consumers to control the robocalls (Oct 26, 2026) independent
+https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls
+[12]
+Legis1: FCC proposes a faster deadline for robocall opt-outs, further notice to FCC 26-67 (2026) independent
+https://legis1.com/news/robocall-opt-out-rules-fcc-proposes-faster-for
+[13]
+Regulations.ai: California AB 1609, customer service chatbots, Chapter 733 of 2026 (Oct 20, 2026) independent
+https://regulations.ai/regulations/RAI-US-CA-AB16090-2026
+[14]
+Colorado General Assembly: SB26-189 (signed May 14, 2026) independent
+https://leg.colorado.gov/bills/SB26-189
+[15]
+TechCrunch: OpenAI, Anthropic face new oversight as New York's AI safety law takes effect (Nov 10, 2026) independent
+https://techcrunch.com/2026/11/10/openai-anthropic-face-new-oversight-as-new-yorks-ai-safety-law-takes-effect/
+[16]
+California Health Care Foundation: Newsom approves 3 health care AI bills, vetoes 2 (Oct 8, 2026) independent
+https://www.chcf.org/blog/2026/10/08/newsom-approves-3-health-care-ai-bills-vetoes-2/
+[17]
+OCC: Agencies extend comment period on proposed third-party risk management guidance, NR 2026-100 (Nov 13, 2026) independent
+https://www.occ.gov/news-issuances/news-releases/2026/nr-ia-2026-100.html
+[18]
+Cloudflare: Workers AI model page, Clef (read Dec 3, 2026) vendor
+https://developers.cloudflare.com/workers-ai/models/clef
+[19]
+UsagePricing: Google launches gemini-decision-1, citing the Gemini API release notes (Nov 11, 2026) independent
+https://www.usagepricing.com/blueprint/activity/google-gemini-2026-11-11-decision-1-launch
+[20]
+Malwarebytes: Americans lost nearly $900 million to AI-powered scams, FBI says (Jun 8, 2026) independent
+https://www.malwarebytes.com/blog/news/2026/06/americans-lost-nearly-900-million-to-ai-powered-scams-fbi-says
+[21]
+xAI: Innovaccer customer story, Grok Voice in patient voice agents (announced Nov 23, 2026) vendor
+https://x.ai/stories/innovaccer
+[22]
+PCI SSC: FAQ 1210, sensitive authentication data in call recordings (updated Jun 2025) independent
+https://www.pcisecuritystandards.org/faqs/1210/
+[23]
+ElevenLabs: Scribe v3 Live Medical (Nov 17, 2026) vendor
+https://elevenlabs.io/blog/scribe-v3-live-medical
+[24]
+Michael et al. (Ufonia, King's College London, Newcastle University): Does the voice matter? Evaluating frustration detection on deployed clinical voice-agent calls (arXiv 2611.21001, Nov 2026) independent
+https://arxiv.org/abs/2611.21001
+[25]
+Telnyx: Pay over Voice, PCI-compliant payments for voice AI agents (updated Nov 6, 2026) vendor
+https://telnyx.com/voice-ai-agents/pci-compliant-payments
+[26]
+OrcaRouter: Phonic 1.1 tops the Speech-to-Speech Index at 89.1 (Nov 23, 2026) independent
+https://www.orcarouter.ai/blog/phonic-1-1-tops-speech-to-speech-index
+[27]
+Microsoft AI: Introducing MAI Realtime 1 (Nov 17, 2026) vendor
+https://microsoft.ai/news/introducing-mai-realtime-1/
+[28]
+OpenAI: API changelog, standby for GPT-Live sessions (Nov 19, 2026) vendor
+https://developers.openai.com/api/docs/changelog
+[29]
+Google AI for Developers: Gemini API pricing (read Dec 3, 2026) vendor
+https://ai.google.dev/gemini-api/docs/pricing
+[30]
+Open Class Actions: Allstate AI voice calls TCPA class action, Baus v. Allstate (W.D. Wash., filed Nov 9, 2026) independent
+https://openclassactions.com/lawsuits/tcpa/allstate-ai-voice-calls-tcpa-class-action-lawsuit.php
+[31]
+Akin: Colorado Attorney General releases interim draft rules implementing the ADMT and chatbot safety acts (Oct 2026) independent
+https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/colorado-attorney-general-releases-interim-draft-rules-implementing-admt-and-chatbot-safety-acts
+[32]
+TopCalls: FCC AI call disclosure rule, still only a proposal (Nov 25, 2026) vendor
+https://www.topcalls.ai/blog/fcc-ai-call-disclosure-rule-status
+[33]
+Help Net Security: Ukraine arrests ransomware gang members behind fake IT support calls (Nov 19, 2026) independent
+https://helpnetsecurity.com/2026/11/19/ukraine-ransomware-gang-arrests-fake-it-support-calls
+[34]
+Cloudflare: Workers platform limits (updated Oct 29, 2026) vendor
+https://developers.cloudflare.com/workers/platform/limits
+[35]
+LiveKit: Turn Detector v1.1 (Nov 20, 2026) vendor
+https://livekit.com/blog/turn-detector-v1-1
+[36]
+Pipecat v1.17.0 release notes: SIP transport (Nov 2026) vendor
+https://github.com/pipecat-ai/pipecat/releases/tag/v1.17.0
+[37]
+Deepgram: Deepgram US endpoint now generally available (Nov 23, 2026) vendor
+https://deepgram.com/blog/deepgram-us-endpoint-now-generally-available
+[38]
+Five9: Form 8-K, completion of the Level AI acquisition (Nov 24, 2026) company
+https://www.sec.gov/Archives/edgar/data/0001288847/000119312526475778/d433495d8k.htm
+[39]
+Automation Anywhere: Automation Anywhere completes Boost.ai acquisition (Nov 24, 2026) company
+https://www.automationanywhere.com/company/press-room/automation-anywhere-completes-boostai-acquisition-challenges-saas-giants-race
+[40]
+Retell AI: Retell hits $100M in annualized run rate (Nov 12, 2026) company
+https://www.retellai.com/blog/retell-100m-revenue-run-rate
+[41]
+Sierra: Our customers' ambition is accelerating our growth (Oct 30, 2026) company
+https://sierra.ai/blog/our-customers-ambition-is-accelerating-our-growth
+[42]
+GlobeNewswire (SoundHound AI): American Heritage Credit Union's AI agent surpasses half a million member conversations in under a year (Nov 12, 2026) vendor
+https://www.globenewswire.com/news-release/2026/11/12/3401710/0/en/american-heritage-credit-union-s-ai-agent-surpasses-half-a-million-member-conversations-in-under-a-year-with-soundhound-ai.html
+
+ABOUT
+
+About this report
+THE REPORT
+
+A vendor-neutral view of conversational voice agents for leaders in regulated contact centers, published as a monthly edition. Every figure links to its source, and vendor-reported numbers are labeled as such.
+
+Corrections and source suggestions are welcome as issues on GitHub, which also keeps past editions.
+
+THE AUTHOR
+
+Madhav Srinivasan
+
+Engineering leader who builds AI agents and platforms.
+
+Written in a personal capacity; the views are my own, not any employer's. No commercial relationship with any vendor named, and no sponsorship.
+
+Back to sbmadhav.com
+Connect on LinkedIn
+By Madhav Srinivasan · December 2026 edition · Research cutoff December 3, 2026
+Bracketed numbers in the text link to the numbered sources above. Past editions: github.com/sbmadhav/state-of-voice-agents.
+Outcome figures are customer- or vendor-reported unless marked otherwise. Regulatory summaries are not legal advice.
+
+=== PART 2: NOVEMBER 2026 UPDATE (current where Part 1 does not change it) ===
 
 STATE OF CONVERSATIONAL VOICE AGENTS · MONTHLY UPDATE · FINANCIAL SERVICES FOCUS, WITH HEALTH CARE NOTES
 
@@ -663,7 +1122,7 @@ By Madhav Srinivasan · November 2026 edition · Research cutoff November 14, 20
 Bracketed numbers in the text link to the numbered sources above. Past editions: github.com/sbmadhav/state-of-voice-agents.
 Outcome figures are customer- or vendor-reported unless marked otherwise. Regulatory summaries are not legal advice.
 
-=== PART 2: OCTOBER 2026 BASELINE (still current where Part 1 does not change it) ===
+=== PART 3: OCTOBER 2026 BASELINE (current where Parts 1 and 2 do not change it) ===
 
 Voice Agents at the Front Door, October 2026 edition, by Madhav Srinivasan.
 URL: https://sbmadhav.com/state-of-voice-agents/editions/2026-10/

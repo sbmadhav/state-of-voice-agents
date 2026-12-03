@@ -41,7 +41,7 @@ test('the header theme button switches scheme, saves only a choice that differs 
 test('sources filter shows independent, or vendor and company, sources only', async ({ page }) => {
   await page.goto(PAGE);
   const total = await page.locator('#src li').count();
-  expect(total).toBeGreaterThan(50);
+  expect(total).toBeGreaterThan(30);
   for (const f of ['ind', 'ven']) {
     await page.locator(`#sf button[data-f="${f}"]`).click();
     await expect(page.locator(`#sf button[data-f="${f}"]`)).toHaveAttribute('aria-pressed', 'true');

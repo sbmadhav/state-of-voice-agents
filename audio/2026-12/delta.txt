@@ -1,0 +1,31 @@
+Section 1: At a glance.
+
+Ten findings moved since November.
+
+One is a correction, two are first reviews and seven are updates.
+
+This update covers November 15 to December 3, 2026. The correction is to November's reliability leader, and the first reviews are of health care billing results and of a multi-speaker benchmark. The rest update prices, rules and the tools around a voice agent.
+
+Each row sets what November said beside what this update found, then says what follows. Rows link to the sections that carry the sources and evidence labels.
+
+Repeat reliability. PolyAI led 10 configurations at 87.8 percent, and Retell was second at 75.6 percent. Retell leads at 90.2 percent on its own Tell-1 model, a change Cekura made on November 13, and ElevenLabs rose to third at 81.7 percent. This is a correction, and it shows again that a platform's own model and settings move its score.
+
+Health care billing. November noted one health plan administrator's provider-call agent, with no results. One billing company reports 59 percent of piloted insurer calls resolved, and one patient-billing agent reports 71.3 percent of started payments completed. Billing calls follow the pattern of narrow, checkable work that suits a voice agent first.
+
+Price of live AI speech. November listed xAI's Grok Voice 3.0 at 8 cents a minute. OpenAI's GPT-Live-1.1 costs 5 cents a minute, or 2 cents while idle, and Microsoft's MAI Realtime 1 starts at a cent, in preview. The speech model is becoming a small line in the cost of a call, beside telephony, the reasoning model and the cost of failures.
+
+Speed of live AI speech. Independent tests timed Eleven Realtime Max at 0.57 seconds to first audio. Google reports 0.39 seconds for Gemini 4 Live, in preview, and Phonic 1.1 leads Artificial Analysis's speech-to-speech index. Google's figure is its own until independent tests time it.
+
+Several speakers. A vendor's simulated TV test broke most voice agents. An academic benchmark of shared calls with several speakers puts the best agent at 65.44 percent and every open model below 20 percent. November's controls for a second voice now rest on independent evidence too.
+
+TCPA opt-outs. The FCC's new opt-out rules were due to take effect on November 25. They are in force, and the FCC is asking whether to cut the deadline for honoring an opt-out from 10 business days to 7, with reply comments due December 28. Outbound programs should be able to meet a shorter deadline if the FCC adopts it.
+
+State AI laws. November listed California AB 1609, Colorado SB 26-189 and New York's RAISE Act among many rules. Those three and California's AB 1979 all take effect, or start their duties, on January 1, 2027. A short checklist for that date follows in section 5.
+
+Bank vendor oversight. Comments on the proposed third-party risk guidance were due on November 16. The banking agencies extended the deadline to December 16. The current guidance still applies to a bank's voice-AI vendor.
+
+Decision models. November found open Laya too large for a Cloudflare Worker, so decision models belonged in containers. Cloudflare now hosts its own 27 billion-parameter decision model, Clef, on Workers AI, and Google launched a decision model at 10 cents per million input tokens. A team can now call a decision model from the edge, though not run one inside a Worker's memory.
+
+AI fraud losses. November cited Deloitte's projection of US fraud losses reaching 40 billion dollars by 2027. The FBI counted 22,364 AI-related fraud complaints and about 893 million dollars in losses for 2025. Reported losses are now counted, not only projected, though the FBI says AI is likely undercounted.
+
+The billing results, this update's focus, come next, and the reliability correction follows them.

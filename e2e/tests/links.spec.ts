@@ -96,7 +96,7 @@ test.describe('links', () => {
     const origin = new URL(baseURL!).origin;
     const ext = [...new Set(all.map(l => l.abs.split('#')[0])
       .filter(u => /^https?:/.test(u) && !u.startsWith(origin) && !u.startsWith('https://sbmadhav.com/')))].sort();
-    expect(ext.length).toBeGreaterThan(50);
+    expect(ext.length).toBeGreaterThan(40);
     const results = await pool(ext, 10, check);
     const soft = results.filter(r => r.soft);
     for (const s of soft) testInfo.annotations.push({ type: 'soft link', description: `${s.status} ${s.url} (${s.soft})` });

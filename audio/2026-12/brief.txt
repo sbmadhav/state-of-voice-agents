@@ -1,0 +1,41 @@
+State of conversational voice agents. Monthly update. Health care billing focus, with a January 1 checklist.
+
+Voice agents reach the medical bill.
+
+This month's update reviews the first published results from health care billing calls, corrects November's report of who leads the reliability benchmark and sets out four laws that take effect on January 1. Voice models also got cheaper and faster: the price of a minute of live AI speech now starts at a cent, in preview.
+
+By Madhav Srinivasan. Published December 3, 2026.
+
+This update builds on the November 2026 update and the October 2026 baseline, and covers only what changed since November, or is reviewed for the first time.
+
+Health care's first voice agents answered the phone for scheduling. The newest ones make the calls that billing staff dread: to insurers about denied claims, and to patients who owe a balance. Candid Health, a billing company, reports through its vendor ElevenLabs that its agents resolved 59 percent of the calls in their pilot, across 12,860 calls to insurers. Sierra reports that, for Cedar's patient-billing agent, 71.3 percent of calls in which a patient starts a payment end with the payment made.
+
+Neither vendor gives a control group, and Sierra gives no sample size. Both results come from calls where the job is narrow and the answer can be checked, which is the pattern October and November found in scheduling and in banking.
+
+Ten findings moved in all. The largest is a correction: November reported that PolyAI led Cekura's benchmark of repeat reliability (pass three), the share of test scenarios an agent passes on all three tries. A day before November's research cutoff, Retell retook first place on its own model, and November missed the change.
+
+Four figures summarize the month. Vendors, model makers or a testing vendor reported the first three, and an academic team reported the fourth.
+
+Best repeat reliability: 90.2 percent. November reported PolyAI's 87.8 percent as the best. Cekura reports that Retell passed 90.2 percent of 82 scenarios on all three tries, on Retell's own Tell-1 model.
+
+Insurer calls resolved, one pilot: 59 percent. November reviewed no billing results. ElevenLabs reports that Candid Health's agents resolved 59 percent of piloted calls to insurers about denied claims and eligibility.
+
+Starting price of live AI speech: 1 cents/min. November listed Grok Voice 3.0 at 8 cents. Microsoft lists MAI Realtime 1 from a cent per audio minute, plus reasoning tokens, in a limited preview. OpenAI charges 5 cents a minute for GPT-Live-1.1.
+
+Best task success, several speakers: 65.4 percent. November's TV test left 9 of 14 systems below 5 percent. In the mu-Bench study, the best of 13 voice agents completed 65.44 percent of shared tasks with several simulated speakers, and every open model scored below 20 percent.
+
+Unchanged since November.
+
+October's three theses hold: reliability is the gap, an agent should think silently, then respond, and a team should invest in governed memory. November's bank readiness map, its controls for a second voice and its correction on voice identity checks stand too. Everything else is indexed at the end, with a link to the edition that last stated it.
+
+How to read this update: method, labels and disclosure.
+
+Findings published between November 15 and December 3, 2026 carry a "new" tag. Older material appears where November missed it or did not review it, and the text says so. Where a figure changed, the November value is shown next to it.
+
+Four labels say where a claim comes from: independent, vendor-reported, company-reported and author's view. Every figure links to its source.
+
+The method is a review of public sources up to the research cutoff. I did not run my own tests.
+
+Besides repeat reliability, three terms recur. A payer is the insurer or health plan that pays a claim. Full-duplex models listen and talk at the same time. A System-1 model makes fast typed decisions (route, risk, done talking) without writing prose.
+
+I wrote this update in a personal capacity, with no commercial relationship with any vendor named and no sponsorship. The regulatory summaries are not legal advice.

@@ -4,8 +4,8 @@ A new edition goes out every 30 days. Use this checklist each time.
 
 ## How an edition is built (since November 2026)
 - The October 2026 edition (`editions/2026-10/`) is the full baseline report, with the interactive tools.
-- Each monthly edition is an update that carries only what changed. Use the November 2026 page as the template.
-- Give each edition its own headline and focus (November: financial services, with health care notes). Do not reuse the previous hero.
+- Each monthly edition is an update that carries only what changed. Use the latest update (December 2026) as the template.
+- Give each edition its own headline and focus (November: financial services, with health care notes; December: health care billing, with a January 1 checklist). Do not reuse the previous hero.
 - Every changed figure shows its previous value next to the new one (comparison tiles, the "October versus November" style table, or "Was ... ; now ..." in the claim check).
 - Anything unchanged is not repeated: link to the section where it was last stated (`/state-of-voice-agents/editions/YYYY-MM/#section-id`) and list it in the "Unchanged" index.
 - When a section has changed so much that the update can no longer stand on the baseline, publish a new full baseline and say so in the changelog.

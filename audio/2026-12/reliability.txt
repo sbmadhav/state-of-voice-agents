@@ -1,0 +1,31 @@
+Section 3: Reliability.
+
+Correction: Retell, not PolyAI, leads the reliability benchmark.
+
+November reported that PolyAI took first place from Retell. On November 13, a day before November's research cutoff, a new Retell run put Retell back in first place, and November missed it.
+
+Cekura's benchmark, which a testing vendor runs, puts each platform through 82 appointment and Medicare scenarios three times. Cekura replaced Retell's row with a run on Retell's own language model, Tell-1, collected on November 10. Repeat reliability rose from 75.6 percent to 90.2 percent, the single-run score from 88.2 percent to 95.9 percent and the mean response time fell from 2.21 seconds to 0.95. On November 18 Cekura also replaced ElevenLabs' row with a run on ElevenLabs' own agent platform, which rose from 69.5 percent to 81.7 percent.
+
+Two platforms that re-ran on their own stacks moved up, and Retell now leads. Cekura reports all of the scores.
+
+Retell (Tell-1) passed 90.2 percent of scenarios on all three tries. In November it was listed at 75.6 percent. It re-ran on its own model instead of GPT-5.5 and moved from second place to first.
+
+PolyAI passed 87.8 percent of scenarios on all three tries. In November it was listed at 87.8 percent. Its score is unchanged, but Retell's new run moves it from first place to second.
+
+ElevenLabs (ElevenLabs Agents) passed 81.7 percent of scenarios on all three tries. In November it was listed at 69.5 percent. It re-ran on its own agent platform and moved from fourth place to third.
+
+LiveKit passed 70.7 percent of scenarios on all three tries. In November it was listed at 70.7 percent. Its score is unchanged, and it moves from third place to fourth.
+
+The two leaders were scored the same way: Cekura did not score repetition or call ending for either, and tool accuracy covers 237 of 246 calls. With 82 scenarios, each score carries about plus or minus 7 to 10 points, so Retell's and PolyAI's ranges still overlap. Retell sells both the platform and the Tell-1 model, so its row now tests a vendor's best configuration rather than a common model. That is fair to Retell, and it is also what a buyer would deploy.
+
+An academic benchmark confirms that a second speaker breaks most agents.
+
+November's television test was a vendor's. A new academic benchmark, mu-Bench, from the Shanghai AI Laboratory, Shanghai Jiao Tong University and other universities, tests voice agents that serve several people at once. It ran 13 agents through 800 cases in 20 domains, with simulated users. The best, OpenAI's GPT-Realtime-2 with tools, completed 65.44 percent of joint tasks, and xAI's Grok Voice 3.0 led without tools at 62.24 percent. All eight open-weight models scored below 20 percent.
+
+A contact center call rarely has two customers, but it often has a spouse, a caregiver or an interpreter on the line. The result supports November's controls: isolate the caller's voice, and read back anything the agent will act on.
+
+A new leader on the speech-to-speech index.
+
+Phonic 1.1, released by Phonic on November 23, leads the Artificial Analysis Speech-to-Speech Index at 89.1, ahead of xAI's Grok Voice 3.0 at 86.9. Artificial Analysis measured 99.5 percent on Big Bench Audio reasoning, 82.8 percent on the tau-Voice customer-service benchmark and 0.80 seconds to first audio.
+
+Leaders changed on two benchmarks in a month, so a team's own golden test set, its call scenarios with known right answers, stays the gate.

@@ -1,0 +1,23 @@
+Section 4: Price and speed.
+
+Live AI speech got cheaper and faster, mostly in preview.
+
+OpenAI, Microsoft and Google released or priced speech-to-speech models this month. The prices and speeds are the makers' own, and two of the three models are previews.
+
+A speech-to-speech model hears the caller and speaks the reply itself, instead of passing text between separate transcription, language and voice models. In November the only per-minute price in this report was xAI's, at 8 cents a minute for Grok Voice 3.0. The table sets this month's prices beside it.
+
+Per-minute prices for live AI speech now run from one cent to eight, before the reasoning model and telephony. Each row is the maker's own price or claim.
+
+MAI Realtime 1, Microsoft, new this month. It starts at 1 cents per audio minute, plus 1 dollars and 5 dollars per million input and output reasoning tokens. Microsoft published no speed figure in the coverage I found. It is in a limited preview in Foundry, with no charges until a public preview.
+
+GPT-Live-1.1, OpenAI, new this month. It costs 5 cents a minute while active and 2 cents while idle, and the reasoning model and tools are billed separately. OpenAI published no new speed figure. It is generally available, and idle standby arrived on November 19.
+
+Gemini 4 Live, Google, new this month. Google's pricing page lists no price for it as of December 3. Google reports an initial latency of 0.39 seconds, down from over a second, and 79.6 percent on the tau-Voice v2 benchmark, against 65.1 percent for Gemini 3.8 Live. It is in preview in the Gemini Live API, and business access is "coming soon".
+
+Grok Voice 3.0, xAI. It costs 8 cents a minute. Artificial Analysis lists it at 86.9 on its speech-to-speech index. November listed it, available in xAI's API.
+
+Two cautions apply. A per-minute speech price is not the cost of a call: the reasoning model, telephony, the platform fee and the people who take transferred calls usually cost more. The cheapest prices are also previews, which a regulated team cannot put into production until data terms are published.
+
+The direction still matters for October's economics model. As the speech model's share of the cost shrinks, the cost of a failed call dominates: a wrong action, a complaint or a transfer that starts over. A team should update the model's platform price, and judge vendors on resolved calls rather than on minutes.
+
+Google stamps every Gemini 4 Live audio stream with SynthID, its inaudible watermark, so audio from its model can be traced. The rules a voice agent must follow did not get cheaper, and four of them start on January 1.

@@ -1,0 +1,31 @@
+Section 8: New releases.
+
+Ten releases to know about, in order of relevance.
+
+These are the ten releases and launches since November 14 that I judge most relevant to teams building voice agents for regulated contact centers. This is a link list, not an endorsement.
+
+The releases that change a recommendation are analyzed in section 4 and section 7. An entry here says so where a maker has published no tests or compliance terms. Dates are 2026.
+
+The figures in these ten entries are the makers' own claims, except where Artificial Analysis measured them.
+
+Number 1 is Gemini 4 Live from Google, on December 2. It is a speech-to-speech model in preview in the Gemini Live API. Google reports 0.39 seconds of initial latency and 79.6 percent on tau-Voice v2, and every audio stream carries a SynthID watermark. Business access and pricing are not yet published.
+
+Number 2 is GPT-Live-1.1 from OpenAI, on November 19. It is OpenAI's voice model in the API, at 5 cents a minute while active and 2 cents while idle. OpenAI says it handles letters and numbers better, which matters for member IDs and claim numbers. OpenAI published no benchmarks with it.
+
+Number 3 is Scribe v3 Live Medical from ElevenLabs, on November 17. It is live medical transcription. ElevenLabs reports a 12.8 percent word error rate on the PriMock57 medical-consultation set in its own tests, and offers it for HIPAA use under a BAA with zero retention.
+
+Number 4 is MAI Realtime 1 from Microsoft, on November 17. It is a speech-to-speech model from a cent per audio minute, plus reasoning tokens, in a limited preview in Microsoft Foundry. Microsoft's own tests compare it favorably with OpenAI's model.
+
+Number 5 is Phonic 1.1 from Phonic, on November 23. It is a speech-to-speech model that leads the Artificial Analysis Speech-to-Speech Index at 89.1, with 0.80 seconds to first audio in that test.
+
+Number 6 is US endpoint from Deepgram, on November 23. It keeps speech-to-text, text-to-speech and voice-agent processing in the US and fails rather than routing abroad. Zero retention keeps Deepgram's own model work in the US too.
+
+Number 7 is Clef from Cloudflare, on Nov. It is a 27-billion-parameter decision model hosted on Workers AI, so an edge application can call a System-1 model without its own servers. Cloudflare's model page gives no accuracy figures.
+
+Number 8 is gemini-decision-1 from Google, on November 11. It is Google's decision model in the Gemini API, at 10 cents per million input tokens with no output charge. Google's release notes give no latency or accuracy figures in the coverage I found.
+
+Number 9 is Turn Detector v1.1 from LiveKit, on November 20. It detects the end of a caller's turn 15 percent to 34 percent sooner than v1 at the same false-interruption rate, and is free for agents on LiveKit Cloud.
+
+Number 10 is Pipecat 1.17, the open-source framework, on Nov. It adds a native SIP transport with keypad tones, hold and attended transfer, which lets a team that runs its own pipeline connect to a phone system directly.
+
+None of those figures was tested for this report. Each link opens the maker's announcement or the benchmark page in a new tab.

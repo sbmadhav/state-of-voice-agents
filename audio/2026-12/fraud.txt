@@ -1,0 +1,11 @@
+Section 6: Fraud.
+
+AI fraud losses are now counted, and a ransomware gang used AI voices to get in.
+
+November's correction stands: a voice is a risk signal, not a way to approve a payment. Two pieces of evidence are added.
+
+The FBI's 2025 Internet Crime Report, released in April, counted 22,364 complaints that victims linked to AI, with about 893 million dollars in losses across all fraud types. The FBI says AI involvement is likely undercounted, because victims may not know a voice or a video was synthetic. November cited Deloitte's projection for 2027; this is a reported count for 2025, and it is the stronger figure to cite.
+
+The second piece is a case. Ukraine's police, working with the FBI, detained four members of a ransomware group that phoned companies posing as IT support. A police official said the group built "their own platform with AI-generated voice messages", and at least 28 companies paid more than 40.5 dollars million.
+
+The case turns the usual concern around: the voice agent was the attacker's, and the target was an employee. A contact center's own staff need the same rule as its customers, that no voice on a phone call approves a password reset or a payment by itself. November's revised risk tier stays as it is.

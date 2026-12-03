@@ -1,5 +1,23 @@
 # Changelog
 
+## December 2026 update, research cutoff December 3, 2026
+
+The second monthly update. It covers November 15 to December 3, 2026, plus one benchmark change from November 13 that the November update missed.
+
+- Focus: health care billing calls, with a January 1, 2027 compliance checklist.
+- Headline and four comparison tiles (November value next to the new one): best repeat reliability (PolyAI 87.8% to Retell 90.2%), insurer calls resolved in one pilot (59%), the starting price of live AI speech ($0.08 to $0.01 a minute, in preview) and the best task success with several speakers (65.44%, mu-Bench).
+- Correction: November reported PolyAI as the leader of Cekura's reliability benchmark. Cekura's November 13 rerun put Retell first at 90.2% on its own Tell-1 model; ElevenLabs rose to third (81.7%) on November 18. The claim check marks November's claim as wrong.
+- Health care billing (new section): Candid Health payer calls (ElevenLabs), Cedar patient payments (Sierra and Stripe, first reviewed here), Innovaccer patient calls (xAI), the Ufonia frustration-detection study, and a readiness map for four groups of billing calls.
+- Reliability: mu-Bench (academic, several speakers) and Phonic 1.1 leading the Artificial Analysis Speech-to-Speech Index.
+- Price and speed (new section): GPT-Live-1.1, MAI Realtime 1 and Gemini 4 Live beside Grok Voice 3.0; the economics model's platform price should be updated.
+- Regulation: four state laws starting January 1 (California AB 1609 and AB 1979, Colorado SB 26-189, New York RAISE Act registration), FCC 26-67 in force with a further notice on 7 business days, FCC 24-84 still a proposal, third-party risk comments extended to December 16, two Allstate AI-voice TCPA suits.
+- Fraud: FBI IC3 2025 AI-related complaints and losses, and a ransomware group that used AI voice lures.
+- Models and routing: decision models at the edge (Cloudflare Clef on Workers AI, gemini-decision-1), LiveKit Turn Detector v1.1, Pipecat 1.17 SIP, Deepgram US endpoint, Five9 and Automation Anywhere acquisitions closed.
+- What's new: ten ranked releases since November 14.
+- Financial services notes: American Heritage Credit Union (SoundHound) and Jack Henry (Boost.ai).
+- Claim check: 13 claims. "Unchanged" index links to November and October sections.
+- Edition navigation on every edition lists December, November and October. New Open Graph image, comments thread "Comments: December 2026 edition", narration scripts in `audio/2026-12/` (voice-overs not yet recorded), and Bolt context with December first, then November, then October.
+
 ## November 2026 update, research cutoff November 14, 2026
 
 The first monthly update. From this edition on, the root page carries only what changed since the previous edition and links back for everything else; the October 2026 edition is the full baseline report.

@@ -1,0 +1,39 @@
+Section 2: Health care billing.
+
+Billing calls are the next routine work for health care voice agents.
+
+Three vendors published results from health care billing and patient calls, and every figure is the vendor's own, with no control group.
+
+A hospital's revenue cycle runs on phone calls. Staff call insurers to learn why a claim was denied, and patients call to ask what they owe and to pay it. October's health care results came from scheduling and reminders. The results here are the first I have found from billing. One predates this update's window: Sierra's was published on October 20 and is reviewed here for the first time. I expect these figures to regress at scale, as October's did.
+
+Published billing and patient-call results come from narrow tasks with a checkable answer. Each row is vendor-reported.
+
+Candid Health, new this month. ElevenLabs agents call insurers to find why a claim was denied and to verify patient eligibility. ElevenLabs reports 12,860 calls in the initial deployment, 59 percent of piloted calls resolved and more than 850 staff hours saved a month. A call counts as resolved only if the agent finds the denial reason and the next step.
+
+Cedar. Cedar's patient-billing agent, Kora, built on Sierra, takes card payments during the call through Stripe. Sierra reports that 71.3 percent of calls in which a patient starts a payment end with a successful payment. It gives no sample size or period.
+
+Innovaccer, new this month. Innovaccer's patient voice agents, which now offer xAI's Grok Voice model, handle patient calls in more than 25 languages. The customer story that xAI published says voice interactions grew from about 250,000 to more than five million in six months, referral intake tripled and documentation time per case fell 90 percent. It gives no baseline or method.
+
+The definition of success matters more than the number. Candid counts a call as resolved only when the agent comes back with the reason and the fix, and Sierra counts only payments that went through. Both are stricter than counting calls that ended without a transfer. A health system that pilots billing calls should fix its own definition before the pilot and report the share of all calls, not only the piloted ones.
+
+Card numbers stay out of the voice path, and protected health information stays under contract.
+
+In the Cedar deployment, the patient types the card number on the phone keypad and the digits go to Stripe, not to the agent. That is the design the card industry's security council expects, because card security codes must not survive in recordings or transcripts. Speech models that hear patient details need a business associate agreement (BAA). ElevenLabs' new medical transcription model, Scribe v3 Live Medical, is eligible for HIPAA use only under a BAA with its zero-retention mode on.
+
+Transcripts miss most frustrated patients.
+
+Billing calls carry more anger than scheduling calls, so it matters whether an agent can tell when a patient is upset. A study by Ufonia, a clinical voice-agent company, with King's College London and Newcastle University, tested this on calls from a deployed clinical agent. Models that read only the transcript flagged 3 or 4 of 39 frustrated one-word replies, and about 59 percent of patient turns were one or two words long. Adding the audio helped two models by 3.0 points, within the margin of error.
+
+The samples were enriched with frustrated turns, so the rates do not describe a typical day. The finding still argues against routing on detected frustration alone. An agent on billing calls should offer a person plainly and often.
+
+Four groups of billing calls fall into two readiness tiers. They extend the health care map in October, section 7.
+
+Outbound calls to insurers about claim status, denials and eligibility are ready for a pilot. One vendor pilot reports 59 percent resolved, and the person on the other end is an insurer's representative or phone menu, not a patient. A BAA covers every vendor that hears the call, and a person reviews the next step before a claim is resubmitted.
+
+Patient payment by phone is ready for a pilot. One vendor reports 71.3 percent of started payments completed, but money moves, so errors cost. The card number is entered on the keypad and goes straight to the payment processor, and the agent reads back the amount before charging.
+
+Patient questions about a balance or statement are ready for a pilot. I found no published results, and frustrated callers are hard to detect. The agent verifies the patient before giving account details and offers a person whenever asked.
+
+Financial assistance, disputed bills and collections stay with people. These calls are high-stakes for the patient, and I found no published results. The agent detects these calls and transfers them by rule, never by a confidence threshold.
+
+The readiness tiers rest on reported success rates, and those depend on how a platform is configured. The next section shows how much a configuration can move a benchmark score in a month.

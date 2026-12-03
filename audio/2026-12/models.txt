@@ -1,0 +1,21 @@
+Section 7: Models, platforms and routing.
+
+Decision models reach the edge, and turn-taking gets faster.
+
+The releases that change a recommendation come first. The architecture and routing analysis is in October, T1 and T5, and November's model notes are in November, section 7.
+
+November found that open Laya, a System-1 decision model, needed about 1 gigabyte, beyond the 128 megabytes a Cloudflare Worker gets, so decision models belonged in containers or on a team's own servers. Cloudflare now lists its own decision model, Clef, on Workers AI, its hosted model service. Clef has 27 billion parameters and a 65,536-token context. A Worker can therefore call a decision model at the edge, though the model still runs outside the Worker's memory. Google also launched gemini-decision-1 on November 11, at 10 cents per million input tokens with no charge for output.
+
+With OpenAI's Decisions API, Zoom's and now Google's and Cloudflare's, a team can choose among four hosted decision services. Adoption still turns on the contract: data use, third-party risk and, in health care, a BAA.
+
+The other releases that change a recommendation concern turn-taking, telephony and where data lives. All are new this month, and the figures are the makers' own.
+
+LiveKit's Turn Detector v1.1 detects the end of a caller's turn 15 percent to 34 percent sooner than v1 at the same rate of false interruptions, by LiveKit's account. Its small version has open weights under LiveKit's own license.
+
+Pipecat 1.17, the open-source framework, adds a native SIP transport, the standard for business telephony, with keypad tones both ways, hold and attended transfer. Its project reports 60 milliseconds less turn latency on every SIP call.
+
+Deepgram's US endpoint is generally available. Audio, transcripts and speech stay in the US, and requests fail rather than route abroad. Deepgram's own model-improvement processing can happen outside the US unless a customer turns on zero retention.
+
+Five9 completed its purchase of Level AI on November 24, for 325.0 million dollars in cash. Automation Anywhere completed its purchase of Boost.ai the same day. Retell reports 100 million dollars in annualized revenue and Sierra more than 400 million dollars in annual recurring revenue.
+
+The Deepgram terms show why data residency needs a careful read: where inference runs and where a vendor's own training work runs are separate questions. With two more acquisitions closed, any new contract should also settle data-export and exit terms. The next section lists the month's releases by relevance.
