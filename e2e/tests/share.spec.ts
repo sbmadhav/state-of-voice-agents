@@ -241,8 +241,12 @@ for (const url of PAGES) {
       await expect(page.locator('figure.exhibit button.share')).toHaveCount(list.length);
       await expect(page.locator('figure.exhibit a.share')).toHaveCount(0);
       await expect(page.locator('.share-menu > *')).toHaveCount(0);
-      const external = () => page.locator('a[href]').evaluateAll(as => as.map(a => (a as HTMLAnchorElement).host).filter(h => /(^|\.)(linkedin|x|twitter)\.com$/.test(h)).length);
+      // Links to LinkedIn or X anywhere in the page, each marked with whether it sits in a Share menu
+      const external = () => page.locator('a[href]').evaluateAll(as => (as as HTMLAnchorElement[])
+        .filter(a => /(^|\.)(linkedin|x|twitter)\.com$/.test(a.host))
+        .map(a => `${a.closest('.share-menu') ? 'menu' : 'page'} ${a.href}`));
       const before = await external();
+      expect(before.filter(l => l.startsWith('menu '))).toEqual([]);
       await expect(btn).toHaveText('Share');
       await expect(btn).toHaveAttribute('aria-expanded', 'false');
       await expect(btn).toHaveAttribute('aria-controls', `share-${x.id}`);
@@ -260,7 +264,9 @@ for (const url of PAGES) {
       const names = ['Copy link', 'Share on LinkedIn (opens in a new tab)', 'Share on X (opens in a new tab)', 'Download image', ...(more ? ['More options'] : [])];
       expect(await menu.locator('> *').evaluateAll(els => els.map(e => (e.textContent || '').replace(/\s+/g, ' ').trim()))).toEqual(names);
       await expect(menu.getByRole('button', { name: 'Copy link' })).toBeFocused();
-      expect(await external()).toBe(before + 2);
+      const after = await external();
+      expect(after.filter(l => l.startsWith('page ')), 'links outside the Share menus').toEqual(before);
+      expect(after.filter(l => l.startsWith('menu ')).map(l => new URL(l.slice(5)).host)).toEqual(['www.linkedin.com', 'x.com']);
 
       // The links share the share page, so a preview shows the exhibit; X also gets the claim as its text
       const linkedin = menu.getByRole('link', { name: /^Share on LinkedIn/ });

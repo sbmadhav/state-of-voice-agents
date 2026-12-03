@@ -16,7 +16,7 @@ The second monthly update. It carries only what changed since November and links
 - Data controls (section 7, new): ElevenLabs, Deepgram and Telnyx controls and six contract terms.
 - New releases (section 8): ten releases since November 15.
 - Health care and banking notes (section 9): vendor volume reports, the HIPAA Security Rule timeline and a correction to the signing date of California's AB 1979 (September 30, 2026, not October).
-- Claim check (section 10): two November verdicts changed, one correction and 11 new claims.
+- Claim check (section 10): two November verdicts changed, one correction and 12 new claims, one of them verified.
 - Reviewed by an independent critical pass before publishing.
 - All 78 cited sources link to the page they cite, each opened and checked against its claim on December 2, 2026.
 - Narration scripts in `audio/2026-12/`; read time about 37 minutes. Bolt answers from the December update, then the November update, then the October baseline. New comments thread name.

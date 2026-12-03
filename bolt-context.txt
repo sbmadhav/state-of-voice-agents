@@ -473,11 +473,11 @@ Customers may accept more automation than banks assume. In a PolyAI survey of 1,
 
 A new benchmark leader and Gemini's new score change two November verdicts
 
-Two November verdicts change, and one November statement is corrected. Of the 11 claims checked for the first time, four are partly true or vendor-only and seven are unverified or wrong.
+Two November verdicts change, and one November statement is corrected. Of the 12 claims checked for the first time, one is verified, four are partly true or vendor-only and seven are unverified or wrong.
 
 Most of the new failures share a pattern: a true figure is stretched past what it measured. The other verdicts stand, and are in November, section 10 and October, T10. The buttons above the table filter it by verdict.
 
-The verdicts on these 14 claims are mine, and each row cites a source.
+The verdicts on these 15 claims are mine, and each row cites a source.
 Interactive · filter by verdict
 
 Claim	Verdict	Evidence
@@ -499,6 +499,8 @@ Today's models resist social engineering	unverified or wrong	Hamming reports tha
 Travelers cut claim staff because of its voice agent	unverified or wrong	Travelers said its claim call-center staff fell by a third, and it credited automation in general rather than the voice assistant.[8]
 
 Allstate's AI answers millions of phone calls	partial or vendor	Allstate's filing says its AI system expanded to handle millions of service calls. It does not say the calls are by phone or how many the AI resolves.[9]
+
+The EU requires voice agents to tell callers they are talking to an AI	verified	Article 50 of the AI Act has applied since August 2, 2026, and the Commission's guidelines of November 12 say the caller should be told at the first interaction.[48]
 
 California's chatbot law lets callers sue	unverified or wrong	Public prosecutors enforce AB 1609, with up to $5,000 per first violation and $10,000 after. The law gives callers no right to sue.[5]
 

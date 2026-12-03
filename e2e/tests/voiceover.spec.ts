@@ -5,7 +5,9 @@ import { test, expect } from './fixtures';
 /* Voice-overs and read time. The audio manifest and MP3s are stubbed with page.route (a silent MP3 built here),
    so these tests never depend on generated audio and never call ElevenLabs. */
 
-const PAGE = '/state-of-voice-agents/';
+// The player code is the same on every edition. These tests use the November update, whose sections
+// (fs, tv, hc) and titles they name, so they do not depend on which edition is the latest.
+const PAGE = '/state-of-voice-agents/editions/2026-11/';
 const MANIFEST = /\/state-of-voice-agents\/audio\/2026-11\/manifest\.json/;
 const MP3 = /\/state-of-voice-agents\/audio\/2026-11\/[a-z0-9-]+\.mp3/;
 
