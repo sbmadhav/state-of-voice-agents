@@ -1,0 +1,47 @@
+Unchanged since November.
+
+What did not change, and where to read it.
+
+No new evidence moved the sections listed here, so this update does not repeat them.
+
+Each link opens a November or October section that this update leaves as it stands.
+
+From November.
+
+Banks and credit unions. It covers published bank results and readiness by call type, and no bank published new figures this month.
+
+A second voice in the room. It covers the TV test, caller-voice isolation and four controls.
+
+Fraud and identity. It corrects October's fraud tiers, so a voice can block a payment but never approve one.
+
+Rules for a bank's voice agent. Its table stands except where section 5 updates it.
+
+Models, releases. These cover the releases from October 12 to November 14.
+
+Claim check. Its verdicts stand except the two that section 10 changes.
+
+From October.
+
+Executive summary. Its nine-point argument is still current, except where the two updates say otherwise.
+
+Published health care results, pace of change. These cover health system outcomes and the 2026 timeline to October.
+
+The economics model. It works out cost per resolved call, with break-even near 40 percent resolution under default assumptions.
+
+The thinker-responder model. A System-1 model decides silently beside a conversational LLM, and the section has a live demo.
+
+What separates a good agent. It covers the golden test set, hearing the right caller, emotion and persona.
+
+Readiness by call type, health care. It is the health care version of the readiness maps for banks and insurers.
+
+Governed memory. It argues for fact stores now and limited-memory models later, and no new research appeared this month.
+
+Options, 90-day pilot, debate. These set out the strategic paths, the pilot gates and the seven-seat debate.
+
+Latency budget, pass k, LMLM detail. These technical appendix sections have no new data.
+
+Deployment and data posture. It describes private endpoints under contract, and section 7 adds new vendor controls.
+
+Tooling and implementation. It says what to borrow and what to avoid.
+
+Two technical sections were updated in part above, both in section 6: T1 on architecture and T5 on routing. They still hold wherever this update does not change them.

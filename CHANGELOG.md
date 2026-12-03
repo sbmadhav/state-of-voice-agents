@@ -1,5 +1,26 @@
 # Changelog
 
+## December 2026 update, research cutoff December 1, 2026
+
+The second monthly update. It carries only what changed since November and links back to the November update and the October baseline for everything else.
+
+- Focus: insurance, with reliability, banking and health care notes. Publication date December 10, 2026.
+- Headline and four comparison tiles (November value next to the new one): claim filings finished by Travelers' assistant (not reviewed to 85% to 90%), best repeat reliability (87.8% to 90.2%, Retell on its own Tell-1 model), completion with four requests in one call (19% for PolyAI's agent, against 81% with two) and California's AB 1609 starting January 1.
+- Items published between November 15 and December 1 are tagged "new"; older insurance material is labeled as reviewed for the first time.
+- November versus December table: 17 findings that moved (seven first reviews, one correction, nine updates).
+- Insurance (section 2): published insurer results (Travelers, Hippo, Allstate, Frontline, Württembergische, Swiss Life, Aviva), all reported by the insurer or its vendor; a readiness map for insurance call types; the NAIC bulletin, New York Circular Letter 7, Colorado regulation 10-1-1 and California's AI survey.
+- Reliability (section 3): Cekura's November 18 release (Retell first at 90.2% on Tell-1, PolyAI second, ElevenLabs up to 81.7%), Veris's calls with several requests, Bluejay pass^5, Hume on names and numbers, Hamming on scripted attacks, model retirements and four additions to a golden test set.
+- Agent callers (section 4, new): customers' AI agents calling banks and insurers, bank limits, the UK FCA's good practice on personal AI agents and five questions for a contact center.
+- Regulation (section 5): Colorado's automated-decision rules adopted (duties from January 1, enforcement paused by agreement in a pending suit), AB 1609 detail, New York City's proposed rules, FCC 26-67 in force, CIPA, the EU's Article 50 guidelines and the FCA notes.
+- Models and routing (section 6): GPT-Live-1.1 plain-language hand-off and standby mode, Gemini 4 Neon, four leaderboards, four System-1 preprints, Five9's close of Level AI and Sierra's raise.
+- Data controls (section 7, new): ElevenLabs, Deepgram and Telnyx controls and six contract terms.
+- New releases (section 8): ten releases since November 15.
+- Health care and banking notes (section 9): vendor volume reports, the HIPAA Security Rule timeline and a correction to the signing date of California's AB 1979 (September 30, 2026, not October).
+- Claim check (section 10): two November verdicts changed, one correction and 12 new claims, one of them verified.
+- Reviewed by an independent critical pass before publishing.
+- All 78 cited sources link to the page they cite, each opened and checked against its claim on December 2, 2026.
+- Narration scripts in `audio/2026-12/`; read time about 37 minutes. Bolt answers from the December update, then the November update, then the October baseline. New comments thread name.
+
 ## November 2026 update, research cutoff November 14, 2026
 
 The first monthly update. From this edition on, the root page carries only what changed since the previous edition and links back for everything else; the October 2026 edition is the full baseline report.

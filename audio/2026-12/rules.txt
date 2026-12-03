@@ -1,0 +1,39 @@
+Section 5: Regulation.
+
+California's right to a person starts January 1, and New York City proposes its own.
+
+Laws in California and Colorado start in a month, a New York City proposal is open for comment and the EU has said when to disclose an AI.
+
+November's table of the rules that bear on a bank's voice agent stands, and this section covers only what moved (November, section 5). The largest change is a date. California's AB 1609 and Colorado's automated-decision law both apply from January 1, 2027, after Colorado's attorney general adopted rules on November 19. New York City has proposed its own rules for AI in customer service, and the FCC's opt-out rules took effect. The summary is orientation only, not legal advice, and the author's view label marks my reading of how a rule applies.
+
+The rules that moved fall into three groups: those that start January 1, those still open and those outside the US.
+
+Starts January 1, 2027.
+
+California AB 1609 (customer service chatbots). At businesses with more than 500 million dollars in revenue, a bot may not pose as human. The business must make a good-faith effort to connect a caller who asks for a person within 15 minutes, or offer a specific appointment within one business day. Holds should be kept within 15 minutes each and one hour in total. It was signed on September 28 as Chapter 733. Public prosecutors enforce it, with up to 5,000 dollars per first violation and 10,000 dollars after.
+
+Colorado SB 26-189 (automated decisions), new this month. The law covers decisions in lending and financial services, insurance, health care and four other areas. It requires notice before an automated tool materially influences such a decision, and an explanation and human review after an adverse outcome. The attorney general adopted its rules on November 19, and they become final once they are filed and published. The law's duties start on January 1, and November said that start depended on the rulemaking. An April court order in xAI's suit against the state pauses enforcement until 14 days after a ruling on a preliminary injunction.
+
+Colorado HB 26-1263 (chatbots). The law covers public-facing AI that mainly simulates conversation, with extra duties for minors and an AI disclosure duty for all users. The summary I read names no exclusion for customer service, so a team should check its scope with counsel. It was signed on May 29, and its duties apply from January 1.
+
+California rules on automated decision-making technology. A business that uses such technology for significant decisions, including financial services, must give notice before use and offer an opt-out or appeal. Compliance is due by January 1.
+
+Proposed or still open.
+
+New York City rules on AI in customer service. The city's consumer protection department proposes AI disclosure at the start of a call and a route to a person. Ballard Spahr reads the proposal to require three years of records and penalties of up to 3,500 dollars, and it asks whether banks are preempted. It was proposed on October 20. The city lists the hearing and the comment deadline as December 18. Ballard Spahr gave an earlier hearing date, November 19.
+
+Telephone Consumer Protection Act (TCPA) opt-out rules, FCC 26-67. Businesses that place calls may name approved methods as the exclusive way to opt out, and the 10-business-day deadline stands for now. The rules took effect on November 25, and I found no stay. A further notice asks whether to shorten the window and cites a suggestion of seven business days as an example. Reply comments are due December 28, according to a secondary source.
+
+Third-party risk guidance from US bank and credit union regulators. The proposal would move to a lighter, harm-based approach to vendor oversight, and it does not mention AI. Comments closed on November 16.
+
+California Invasion of Privacy Act (CIPA) suit over Google's contact-center AI. Plaintiffs argue that an AI vendor that listens to calls is an eavesdropping third party. On October 22, a court dismissed three plaintiffs' claims with leave to amend, and a companion order sent the other three to arbitration. The three had until November 12 to amend, and a secondary source reports that they did.
+
+Outside the US.
+
+EU AI Act, Article 50. A system that talks with people must tell them that they are dealing with an AI. Commission guidelines published on November 12 say the disclosure belongs at the first interaction. The article has applied since August 2, 2026.
+
+UK FCA good practice. Two notes cover AI in financial services (October 19) and personal AI agents (November 30). Both are guidance, not rules.
+
+Texas and Utah made no change that bears on a voice agent, and Utah's AI Policy Act still sunsets on July 1, 2027. The FCC's tentative agenda for December 17 has a robocall-blocking item and no AI item, according to a secondary source.
+
+AB 1609 turns a request for a person into a timed duty. The agent should recognize that request in any wording, start a clock and log the outcome, because a prosecutor would ask for that record. A team that serves New York City should design one disclosure that also meets the EU's first-interaction test.

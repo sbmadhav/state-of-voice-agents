@@ -1,0 +1,45 @@
+Section 1: At a glance.
+
+Seventeen findings moved since November.
+
+Seven are first reviews, one is a correction and nine are updates.
+
+This update covers November 15 to December 1, 2026. The seven first reviews cover insurers and their regulators, AI agents that call a contact center for a customer, tests of names, numbers and pressure, model retirements, New York City's proposed rules and the rules outside the US. The correction is to the date November gave for a California health care law, and the updates run from a new leader on the reliability benchmark to the rules that start on January 1. Most of the new evidence is again reported by vendors, and the claim check in section 10 says where it falls short.
+
+Each row sets what November said beside what this update found, then says what follows. Rows link to the sections that carry the sources and evidence labels.
+
+Insurance results. November did not review insurers. By OpenAI's account, 85 percent to 90 percent of Travelers customers who use its claims assistant finish filing through it, and Hippo's agent resolves 5 percent of service calls. The figures come from insurers and their vendors, so a pilot has to measure accuracy and complaints itself.
+
+Insurance rules. November did not review insurance rules. The AI bulletin of the National Association of Insurance Commissioners (NAIC) now covers 30 jurisdictions, and California's insurance regulator wants AI survey answers from large insurers by December 30. An insurer's voice agent belongs in its written AI program, because regulators have started to ask about AI use.
+
+Repeat reliability. PolyAI led ten configurations at 87.8 percent, and Retell was second at 75.6 percent on GPT-5.5. Retell leads at 90.2 percent on its own Tell-1 model, PolyAI is second, and ElevenLabs rose from 69.5 percent to 81.7 percent on a new model. The top two ranges still overlap, so a team's own test set stays the gate.
+
+Calls with several requests. Veris's TV test cut completion from 38.7 percent to 8.6 percent. Veris reports that PolyAI's agent completed 81 percent of calls with two requests and 19 percent with four. A test set needs calls that bundle several tasks.
+
+Names, numbers and pressure. November did not cover these tests. Hume reports 58 percent to 82 percent accuracy on names and numbers among accurate speech systems, and Hamming reports that every model was fooled at least once. A low word error rate and a high completion rate can both hide the errors that cost most.
+
+Model retirements. November did not cover model retirements. Anthropic retired a Claude Sonnet 4.5 snapshot on November 30, and Retell had already replaced it on its platform on October 29. A platform can change the model under a live agent, and each change needs a re-test.
+
+Agent callers. November did not cover AI agents that call for customers. Proof reports consumers' AI agents calling bank contact centers, and two Canadian banks block such agents online. A contact center needs a policy on what an agent caller may do.
+
+Laws that start January 1. Colorado's automated-decision law would start on January 1, 2027, if rulemaking was done. The attorney general adopted the rules on November 19, and its duties start with California's AB 1609. An agreement in a pending lawsuit pauses enforcement for now. Both laws apply in a month, and AB 1609 makes a request for a person a timed duty.
+
+New York City rules. November did not cover them. The city proposed AI disclosure at the start of a call and a route to a person, and it lists comments as due December 18. The proposal is not final, but it would apply to businesses that serve city residents.
+
+FCC opt-out rules. The new opt-out rules would take effect on November 25. They took effect, and the FCC asks whether to shorten the 10-business-day window for honoring an opt-out. A team that honors opt-outs by hand should plan for a shorter window.
+
+Rules outside the US. November did not cover them. EU guidelines say to disclose an AI at the first interaction, and the UK regulator published good practice on personal AI agents. A team that serves EU callers should disclose the AI at the start of every call.
+
+California AB 1979 (correction). November said the law was signed in October 2026. It was signed on September 30, 2026, as Chapter 854. Its start date, January 1, 2027, is unchanged.
+
+GPT-Live. GPT-Live connected to phone lines and could hand turns to the Decisions API. GPT-Live-1.1 lets a team describe in plain language when to hand a turn to a back-end model. A standby mode at 2 cents a minute is documented for WebRTC sessions only. The hand-off rule is now plain language, which a team should test like any prompt.
+
+Leaderboards. Scale's top score was 60.40, and Phonic claimed 83.2 on tau-voice. Gemini 4 Neon leads Scale's board at 72.57, within error of Gemini 4 Carbon, and Phonic 1.1 leads one board and ties on another. A leaderboard rank still says little about a team's own calls.
+
+System-1 research. Zoom and LiveKit shipped fast decision models. Two papers support the router approach, and a third finds that the best System-1 model ranks seventh of 21 on reliability. The router thesis stands, and the router needs its own reliability test.
+
+Data controls. ElevenLabs added transcript redaction on November 2. ElevenLabs says zero retention now holds through transfers, and Deepgram says its US-only endpoint fails a request rather than reroute it. A buyer has to choose each control, and the call flow has to handle a refused request.
+
+Health care and banking. October's health care results and November's bank results stood. Vendors report growth in volume, and no health system, bank or credit union published its own figures. Both earlier analyses stand.
+
+The next section takes the largest of the first reviews, the insurers, in detail.
