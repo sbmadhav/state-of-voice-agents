@@ -15,10 +15,8 @@ on:
       - .github/workflows/share-images.yml
   workflow_dispatch:
 
-# TEMPORARY (December share images): write access so a manual run on this branch can commit what it builds.
-# Removed again on this branch before the pull request is reviewed.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: share-images-${{ github.ref }}
@@ -51,18 +49,6 @@ jobs:
 
       - name: Check every edition's share files
         run: node e2e/share-images.mjs --check --all
-
-      # TEMPORARY: commit the built files to this branch (manual runs on share-images-2026-12 only)
-      - name: Commit the share files to this branch (temporary)
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/share-images-2026-12'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add share/ og.png editions/*/og.png
-          git status --short
-          git diff --cached --quiet && { echo "Nothing to commit"; exit 0; }
-          git commit -q -m "Add the December 2026 share pages and images, and the December link-preview image" -m "Built by e2e/share-images.mjs and e2e/og-image.mjs on GitHub's machines." -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-          git push origin HEAD:share-images-2026-12
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
