@@ -54,5 +54,5 @@ To start sooner, do steps 5 to 7 with the bucket's `r2.dev` URL as `AUDIO_BASE_U
 ## After the move
 
 - The MP3s stay in the repository's git history (137 MB). That does not count against the published site. Leave it, unless clone size becomes a problem.
-- If a Content-Security-Policy is added to the pages (pull request #5 proposes one), it must allow the audio host: `media-src 'self' https://audio.sbmadhav.com`.
+- The pages' Content-Security-Policy allows `media-src 'self' https://audio.sbmadhav.com`. If you start with the bucket's `r2.dev` URL, add that origin to `media-src` in every edition, or the browser blocks the audio.
 - ElevenLabs cost: a monthly update is about 40,000 characters; the first recording of both editions was 108,789.
