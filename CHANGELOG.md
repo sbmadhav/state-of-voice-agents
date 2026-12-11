@@ -15,7 +15,7 @@ The second monthly update. It carries only what changed since November and links
 - Models and routing (section 6): GPT-Live-1.1 plain-language hand-off and standby mode, Gemini 4 Neon, four leaderboards, four System-1 preprints, Five9's close of Level AI and Sierra's raise.
 - Data controls (section 7, new): ElevenLabs, Deepgram and Telnyx controls and six contract terms.
 - New releases (section 8): ten releases since November 15.
-- Health care and banking notes (section 9): vendor volume reports, the HIPAA Security Rule timeline and a correction to the signing date of California's AB 1979 (September 30, 2026, not October).
+- Health care billing and banking notes (section 9): vendor volume reports, the HIPAA Security Rule timeline and a correction to the signing date of California's AB 1979 (September 30, 2026, not October). Added December 8, before publication: the first billing results found (Candid Health's calls to insurers, 59% of piloted calls resolved by ElevenLabs' account; Cedar's phone payments, 71.3% of started payments completed by Sierra's account), card and BAA controls for billing calls, a study on detecting frustrated patients, and a readiness map for four kinds of billing call (`fig-hc-1`, `fig-hc-2`).
 - Claim check (section 10): two November verdicts changed, one correction and 12 new claims, one of them verified.
 - Reviewed by an independent critical pass before publishing.
 - All 78 cited sources link to the page they cite, each opened and checked against its claim on December 2, 2026.

@@ -40,6 +40,6 @@ System-1 research. Zoom and LiveKit shipped fast decision models. Two papers sup
 
 Data controls. ElevenLabs added transcript redaction on November 2. ElevenLabs says zero retention now holds through transfers, and Deepgram says its US-only endpoint fails a request rather than reroute it. A buyer has to choose each control, and the call flow has to handle a refused request.
 
-Health care and banking. October's health care results and November's bank results stood. Vendors report growth in volume, and no health system, bank or credit union published its own figures. Both earlier analyses stand.
+Health care and banking. October's health care results and November's bank results stood, and none came from billing calls. ElevenLabs reports that its agents resolved 59 percent of Candid Health's piloted calls to insurers, and Sierra reports that 71.3 percent of Cedar's phone payments that a patient starts succeed. No health system, bank or credit union published its own figures. Calls to insurers and patient payments are ready for a pilot, and both earlier analyses stand.
 
 The next section takes the largest of the first reviews, the insurers, in detail.

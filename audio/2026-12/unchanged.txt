@@ -32,7 +32,7 @@ The thinker-responder model. A System-1 model decides silently beside a conversa
 
 What separates a good agent. It covers the golden test set, hearing the right caller, emotion and persona.
 
-Readiness by call type, health care. It is the health care version of the readiness maps for banks and insurers.
+Readiness by call type, health care. It is the health care version of the readiness maps for banks and insurers. Section 9 adds billing calls.
 
 Governed memory. It argues for fact stores now and limited-memory models later, and no new research appeared this month.
 
