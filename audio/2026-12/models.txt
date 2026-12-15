@@ -34,7 +34,7 @@ SO-Arena ranks 21 models, and its best System-1 model is seventh on reliability.
 
 A controlled study of small decision heads on a language model reports 81.3 percent to 82.0 percent accuracy on its own test data with a 0.6-billion-parameter model (November 12).
 
-TypeSafe's Jev 1.14 (October 14) is still the newest commercial System-1 model, and the Decisions API still costs 10 cents per million input tokens. I found no new work on limited-memory models. The router thesis stands, and the SO-Arena result says a team should test the router's reliability as closely as the voice model's.
+This is a correction. As published on December 10, this paragraph said that TypeSafe's Jev 1.14 (October 14) was still the newest commercial System-1 model, and it was not. Google released Gemini Decision 1 on November 11, through a new Gemini Decisions API. By Google's account it answers yes/no, choice and scoring questions about text, images, audio, video and PDFs, and it charges 10 cents per million input tokens and nothing for output. OpenAI's Decisions API still charges the same 10 cents per million input tokens. Pipecat, the open-source voice framework, added a classifier backed by Google's Decisions API in version 1.16 (November 12), and the classifier can hear clips of audio. A team testing a router can now compare Google's model, which takes the caller's audio directly, with Jev and OpenAI's Decisions API. I found no new work on limited-memory models. The router thesis stands, and the SO-Arena result says a team should test the router's reliability as closely as the voice model's.
 
 One acquisition closed and one platform is raising money.
 

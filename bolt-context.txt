@@ -24,7 +24,7 @@ Insurers reach the front door, and calls with several requests still trip agents
 
 This update reviews insurers for the first time, starting with Travelers' claims line, where every figure comes from the insurer or its vendor. Veris reports that completion falls as a call's requests add up, to 19% for PolyAI and 53% for Phonic at four requests. On Cekura's benchmark, Retell scores 90.2% repeat reliability on its own model, within error of PolyAI.
 
-By Madhav Srinivasan. Published December 10, 2026.
+By Madhav Srinivasan. Published December 10, 2026. It was corrected on December 15, 2026, to report Google's Gemini Decision 1 in section 6, which the update had missed.
 
 This update builds on the November 2026 update and the October 2026 baseline. It covers only what changed since November, or is reviewed for the first time.
 
@@ -373,11 +373,11 @@ SO-Arena ranks 21 models, and its best System-1 model is seventh on reliability.
 
 A controlled study of small decision heads on a language model reports 81.3% to 82.0% accuracy on its own test data with a 0.6-billion-parameter model (November 12).[62]
 
-TypeSafe's Jev 1.14 (October 14) is still the newest commercial System-1 model, and the Decisions API still costs $0.10 per million input tokens.[63][64] I found no new work on limited-memory models. The router thesis stands, and the SO-Arena result says a team should test the router's reliability as closely as the voice model's. author's view
+This is a correction. As published on December 10, this paragraph said that TypeSafe's Jev 1.14 (October 14) was still the newest commercial System-1 model, and it was not.[63] Google released Gemini Decision 1 on November 11, through a new Gemini Decisions API. By Google's account it answers yes/no, choice and scoring questions about text, images, audio, video and PDFs, and it charges $0.10 per million input tokens and nothing for output.[64] vendor-reported OpenAI's Decisions API still charges the same $0.10 per million input tokens.[65] Pipecat, the open-source voice framework, added a classifier backed by Google's Decisions API in version 1.16 (November 12), and the classifier can hear clips of audio.[66] A team testing a router can now compare Google's model, which takes the caller's audio directly, with Jev and OpenAI's Decisions API. I found no new work on limited-memory models. The router thesis stands, and the SO-Arena result says a team should test the router's reliability as closely as the voice model's. author's view
 
 One acquisition closed and one platform is raising money
 
-Five9 completed its purchase of Level AI on November 24.[65] company-reported November reported the deal, at about $325M, when it was agreed on November 5 (November, section 7). Sierra said on November 23 that it is raising $1.75B at a valuation of $30B. It says its annual recurring revenue exceeds $400M, and it published no customer outcomes.[66] company-reported November's advice holds: any new contract should settle data-export and exit terms.
+Five9 completed its purchase of Level AI on November 24.[67] company-reported November reported the deal, at about $325M, when it was agreed on November 5 (November, section 7). Sierra said on November 23 that it is raising $1.75B at a valuation of $30B. It says its annual recurring revenue exceeds $400M, and it published no customer outcomes.[68] company-reported November's advice holds: any new contract should settle data-export and exit terms.
 
 7 · Data controls
 
@@ -387,11 +387,11 @@ Three vendors shipped controls over where call data goes and what it keeps, and 
 
 November reported ElevenLabs' transcript redaction and Telnyx's card payments that keep the number away from the agent (November, section 2). This month's controls go further, and a buyer can now ask for each of them by name.
 
-ElevenLabs new says its zero-retention mode now holds when a call is transferred (November 23).[67] It also made workspaces set up for card payments reject webhooks that are not on an allowlist, and it added redaction of criminal-record details (November 17).[67] vendor-reported
+ElevenLabs new says its zero-retention mode now holds when a call is transferred (November 23).[69] It also made workspaces set up for card payments reject webhooks that are not on an allowlist, and it added redaction of criminal-record details (November 17).[69] vendor-reported
 
-Deepgram's US-only endpoint is generally available. By Deepgram's account, a request it cannot serve in the US fails rather than moving to another region (November 23). Deepgram asks customers that need US-only processing to move to that endpoint by January 31, 2027, and it says data kept to improve its models can still be processed outside the US unless the customer opts out.[68] vendor-reported
+Deepgram's US-only endpoint is generally available. By Deepgram's account, a request it cannot serve in the US fails rather than moving to another region (November 23). Deepgram asks customers that need US-only processing to move to that endpoint by January 31, 2027, and it says data kept to improve its models can still be processed outside the US unless the customer opts out.[70] vendor-reported
 
-Telnyx added redaction of card, personal and health data from call recordings before they are stored, in English only (November 13).[69] vendor-reported
+Telnyx added redaction of card, personal and health data from call recordings before they are stored, in English only (November 13).[71] vendor-reported
 
 A failed request is the price of keeping data in one region, so the call flow needs a plan for it. Redaction that works only in English leaves a bilingual line exposed. author's view
 
@@ -435,7 +435,7 @@ Rank	Release	Date	What it is and why it matters	Source
 
 6	LiveKit's turn detector 1.1 new	Nov 20	The open model judges when a caller has finished speaking. LiveKit says it now responds 15% to 34% sooner in English and 17% to 19% sooner in 13 other languages. vendor-reported	LiveKit: Turn Detector v1.1
 
-7	Retell Dialer from Retell AI new	Nov 18	The outbound tool screens numbers against do-not-call lists, reassigned numbers and known litigators, and it dials only inside the calling window a team sets. Retell's docs say it does not check consent or enforce legal calling hours, which stay the caller's duty under the TCPA.[70] Batch Calls are deprecated but still work for existing users. vendor-reported	Retell AI: changelog, Introducing Retell Dialer
+7	Retell Dialer from Retell AI new	Nov 18	The outbound tool screens numbers against do-not-call lists, reassigned numbers and known litigators, and it dials only inside the calling window a team sets. Retell's docs say it does not check consent or enforce legal calling hours, which stay the caller's duty under the TCPA.[72] Batch Calls are deprecated but still work for existing users. vendor-reported	Retell AI: changelog, Introducing Retell Dialer
 
 8	Deepgram's US-only endpoint new	Nov 23	The endpoint keeps speech processing in the US and fails rather than reroutes, as section 7 describes. vendor-reported	Deepgram: changelog, US endpoint generally available
 
@@ -453,9 +453,9 @@ October's health care analysis and November's bank results stand. This section a
 
 Between November 15 and December 1, I found no health system, bank or credit union that published its own voice-agent figures. The new evidence comes from vendors. Most of it reports volume, and the billing results below are the first I have found that report outcomes. October's health care results and readiness by call type still apply, as do November's bank and credit union results.
 
-Innovaccer new reports that patient voice interactions on its platform grew from 250,000 to more than 5 million in six months (November 23). It does not define an interaction.[71] vendor-reported AWS expanded Amazon Connect Health on November 17, and its post quotes Temple Health as saying the service handles patient verification on thousands of calls each week.[72] vendor-reported
+Innovaccer new reports that patient voice interactions on its platform grew from 250,000 to more than 5 million in six months (November 23). It does not define an interaction.[73] vendor-reported AWS expanded Amazon Connect Health on November 17, and its post quotes Temple Health as saying the service handles patient verification on thousands of calls each week.[74] vendor-reported
 
-The HIPAA Security Rule update is not final. The federal regulatory agenda targets final action in July 2027.[73] independent A team can plan for the proposed rule's encryption and asset-inventory duties without treating them as law yet. author's view
+The HIPAA Security Rule update is not final. The federal regulatory agenda targets final action in July 2027.[75] independent A team can plan for the proposed rule's encryption and asset-inventory duties without treating them as law yet. author's view
 
 Billing calls are the next routine work for health care voice agents
 
@@ -465,19 +465,19 @@ The billing results published so far come from narrow tasks with a checkable ans
 
 Organization	Agent and calls	Reported result
 
-Candid Health new	ElevenLabs agents call insurers to find why a claim was denied and to verify patient eligibility.	ElevenLabs reports 12,860 calls in the initial deployment, 59% of piloted calls resolved and more than 850 staff hours saved a month. A call counts as resolved only if the agent finds why the claim was denied and the next step to fix it.[74]
+Candid Health new	ElevenLabs agents call insurers to find why a claim was denied and to verify patient eligibility.	ElevenLabs reports 12,860 calls in the initial deployment, 59% of piloted calls resolved and more than 850 staff hours saved a month. A call counts as resolved only if the agent finds why the claim was denied and the next step to fix it.[76]
 
-Cedar	Cedar's agent, Kora, takes card payments by phone through Sierra's integration with Stripe.	Sierra reports that 71.3% of calls in which a patient starts a payment with Kora end in a successful payment. It gives no sample size or period.[75]
+Cedar	Cedar's agent, Kora, takes card payments by phone through Sierra's integration with Stripe.	Sierra reports that 71.3% of calls in which a patient starts a payment with Kora end in a successful payment. It gives no sample size or period.[77]
 
 The definition of success matters more than the number. In the Candid deployment, a call counts only when the agent comes back with the reason and the fix, and Sierra counts only payments that went through. Both are stricter than counting calls that ended without a transfer. A health system that pilots billing calls should fix its own definition before the pilot and report the share of all calls, not only the piloted ones. author's view
 
 Card numbers stay off the voice channel, and patient details stay under contract
 
-In the Cedar deployment, the patient enters the card number on the phone keypad, and Sierra routes the digits to Stripe.[75] vendor-reported Keypad entry keeps the card's security code out of the conversation. author's view The card industry's security council says the code must not be stored in any call recording once the payment is authorized.[76] independent Speech models that hear patient details need a business associate agreement (BAA). ElevenLabs says its new medical transcription model, Scribe v3 Live Medical, is eligible for HIPAA use only for enterprise customers with a BAA and its Zero Retention Mode on.[77] vendor-reported
+In the Cedar deployment, the patient enters the card number on the phone keypad, and Sierra routes the digits to Stripe.[77] vendor-reported Keypad entry keeps the card's security code out of the conversation. author's view The card industry's security council says the code must not be stored in any call recording once the payment is authorized.[78] independent Speech models that hear patient details need a business associate agreement (BAA). ElevenLabs says its new medical transcription model, Scribe v3 Live Medical, is eligible for HIPAA use only for enterprise customers with a BAA and its Zero Retention Mode on.[79] vendor-reported
 
 Transcripts miss most frustrated patients
 
-On billing calls, it matters whether an agent can tell when a patient is upset. Researchers at Ufonia, a firm that develops a clinical voice agent, and at King's College London and Newcastle University tested this new on calls from a deployed clinical voice agent that follows up eye-care patients. Five models that read the transcript flagged 3 or 4 of 39 frustrated one-word replies, and about 59% of patient turns were one or two words long. In the study, adding the audio helped two Gemini models by 3.0 points, within the margin of error.[78] vendor-reported
+On billing calls, it matters whether an agent can tell when a patient is upset. Researchers at Ufonia, a firm that develops a clinical voice agent, and at King's College London and Newcastle University tested this new on calls from a deployed clinical voice agent that follows up eye-care patients. Five models that read the transcript flagged 3 or 4 of 39 frustrated one-word replies, and about 59% of patient turns were one or two words long. In the study, adding the audio helped two Gemini models by 3.0 points, within the margin of error.[80] vendor-reported
 
 The researchers picked calls with low patient satisfaction ratings, so the rates do not describe a typical day. The finding still argues against routing on detected frustration alone, and an agent on billing calls should offer a person plainly and often. author's view The exhibit below sorts billing calls by readiness.
 
@@ -485,25 +485,25 @@ Four groups of billing calls fall into two readiness tiers. They extend the heal
 
 Call type	Readiness	Why	Must-have controls
 
-Outbound calls to insurers about claim status, denials and eligibility	pilot	One vendor pilot reports 59% resolved, and the other party is an insurer's representative or phone menu, not a patient.[74]	A BAA covers every vendor that hears the call, and a person reviews the next step before a claim is resubmitted.
+Outbound calls to insurers about claim status, denials and eligibility	pilot	One vendor pilot reports 59% resolved, and the other party is an insurer's representative or phone menu, not a patient.[76]	A BAA covers every vendor that hears the call, and a person reviews the next step before a claim is resubmitted.
 
-Patient payment by phone	pilot	One vendor reports 71.3% of started payments completed, but money moves, so errors cost.[75]	The card number is entered on the keypad and goes to the payment processor, not to the agent.[79] The agent reads back the amount before charging.
+Patient payment by phone	pilot	One vendor reports 71.3% of started payments completed, but money moves, so errors cost.[77]	The card number is entered on the keypad and goes to the payment processor, not to the agent.[81] The agent reads back the amount before charging.
 
-Patient questions about a balance or statement	pilot	I found no published results, and frustrated callers are hard to detect.[78]	The agent verifies the patient before giving account details and offers a person whenever asked.
+Patient questions about a balance or statement	pilot	I found no published results, and frustrated callers are hard to detect.[80]	The agent verifies the patient before giving account details and offers a person whenever asked.
 
 Financial assistance, disputed bills and collections	people	These calls are high-stakes for the patient, and I found no published results.	The agent detects these calls and transfers them by rule, never by a confidence threshold.
 
 This update corrects the signing date of California's AB 1979
 
-November said the health care AI law was signed in October 2026. It was signed on September 30, 2026, as Chapter 854.[80] Its start date of January 1, 2027, and the duties November described are unchanged.[81] independent
+November said the health care AI law was signed in October 2026. It was signed on September 30, 2026, as Chapter 854.[82] Its start date of January 1, 2027, and the duties November described are unchanged.[83] independent
 
 A vendor reports high opt-in at a bank, and another vendor's failed call shows why read-back matters
 
-Genesys reports that 95% of customers at DNB, Norway's largest bank, opt in to AI-supported conversations, without defining the opt-in. It adds that advisers accept 80% of AI-generated interaction summaries without edits (November 12).[82] vendor-reported
+Genesys reports that 95% of customers at DNB, Norway's largest bank, opt in to AI-supported conversations, without defining the opt-in. It adds that advisers accept 80% of AI-generated interaction summaries without edits (November 12).[84] vendor-reported
 
-In a conference talk recapped on its site, FPT AI, which says it has handled more than 20 million banking calls, described a call in which its agent heard "1284" for "1234". After a timeout, the same call ran a card lock twice (November 2). The recap does not say whether the caller was a real customer or the call was staged.[83] vendor-reported A read-back before any write would catch the first error, and a check that an action has not already run would catch the second, as in November's controls. author's view
+In a conference talk recapped on its site, FPT AI, which says it has handled more than 20 million banking calls, described a call in which its agent heard "1284" for "1234". After a timeout, the same call ran a card lock twice (November 2). The recap does not say whether the caller was a real customer or the call was staged.[85] vendor-reported A read-back before any write would catch the first error, and a check that an action has not already run would catch the second, as in November's controls. author's view
 
-Customers may accept more automation than banks assume. In a PolyAI survey of 1,087 US consumers, 69.4% said they would talk to an AI if it meant no wait, as Tom's Guide reported on November 25.[84] vendor-reported That survey does not change November's finding, also from a vendor survey, that 55% want a person for suspected fraud and debt collection.
+Customers may accept more automation than banks assume. In a PolyAI survey of 1,087 US consumers, 69.4% said they would talk to an AI if it meant no wait, as Tom's Guide reported on November 25.[86] vendor-reported That survey does not change November's finding, also from a vendor survey, that 55% want a person for suspected fraud and debt collection.
 
 10 · Claim check
 
@@ -522,7 +522,7 @@ PolyAI leads Cekura Bench at 87.8% pass^3	unverified or wrong	November rated thi
 
 Salesforce Launa-Omni matches the leading voice models	unverified or wrong	November rated this partly true, because it was second within error. Gemini 4 Neon now leads Scale's board at 72.57, against 59.69 for Launa-Omni.[56]
 
-California's AB 1979 was signed in October 2026	unverified or wrong	This corrects November. The law was signed on September 30, 2026, as Chapter 854, and it still starts on January 1, 2027.[80]
+California's AB 1979 was signed in October 2026	unverified or wrong	This corrects November. The law was signed on September 30, 2026, as Chapter 854, and it still starts on January 1, 2027.[82]
 
 Voice agents now pass 90% repeat reliability	partial or vendor	One platform does, on one vendor's benchmark: Retell scores 90.2% on Cekura's 82 scenarios. On Veris's calls with several requests, the best score is 57.5%.[22][4]
 
@@ -544,7 +544,7 @@ New York City has banned AI doom loops	unverified or wrong	The city has only pro
 
 The FCC proposed a 7-day opt-out window	unverified or wrong	The FCC asks whether to shorten the 10-business-day window and cites a suggestion of seven business days as an example. It does not propose a set number.[42]
 
-The HIPAA Security Rule was delayed to July 2027	unverified or wrong	The rule is not final. July 2027 is the target date for final action in the federal regulatory agenda, not a delay of a final rule.[73]
+The HIPAA Security Rule was delayed to July 2027	unverified or wrong	The rule is not final. July 2027 is the target date for final action in the federal regulatory agenda, not a delay of a final rule.[75]
 
 Meta's Muse can phone businesses for you	partial or vendor	Meta's AI chief announced it for paid US subscribers on November 12, according to a secondary report. Meta has published no newsroom page or developer API for it.[31]
 
@@ -797,67 +797,73 @@ https://arxiv.org/abs/2611.15592
 [63]TypeSafe: Jev 1.14 (Oct 14, 2026) vendor
 https://typesafe.ai/blog/jev-1-14
 
-[64]OpenAI: Decisions API guide, pricing (read Dec 1, 2026) vendor
+[64]Google: Gemini Decisions API, fast, calibrated multimodal decisions (Nov 11, 2026) vendor
+https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/
+
+[65]OpenAI: Decisions API guide, pricing (read Dec 1, 2026) vendor
 https://developers.openai.com/api/docs/guides/decisions
 
-[65]Five9: completion of the Level AI acquisition, SEC Form 8-K (Nov 24, 2026) company
+[66]GitHub: Pipecat v1.16.0 release notes (Nov 12, 2026) vendor
+https://github.com/pipecat-ai/pipecat/releases/tag/v1.16.0
+
+[67]Five9: completion of the Level AI acquisition, SEC Form 8-K (Nov 24, 2026) company
 https://www.sec.gov/Archives/edgar/data/0001288847/000119312526475778/d433495dex991.htm
 
-[66]Sierra: Series F, building the digital front door (Nov 23, 2026) company
+[68]Sierra: Series F, building the digital front door (Nov 23, 2026) company
 https://sierra.ai/blog/series-f-30b
 
-[67]ElevenLabs: changelog, entries of Nov 17 and Nov 23, 2026 vendor
+[69]ElevenLabs: changelog, entries of Nov 17 and Nov 23, 2026 vendor
 https://elevenlabs.io/docs/changelog
 
-[68]Deepgram: changelog, US endpoint generally available (Nov 23, 2026) vendor
+[70]Deepgram: changelog, US endpoint generally available (Nov 23, 2026) vendor
 https://developers.deepgram.com/changelog/2026/11/23
 
-[69]Telnyx: call recording redaction for Voice API and TeXML (Nov 13, 2026) vendor
+[71]Telnyx: call recording redaction for Voice API and TeXML (Nov 13, 2026) vendor
 https://telnyx.com/release-notes/call-recording-redaction
 
-[70]Retell AI: Dialer compliance checks, documentation (read Dec 2, 2026) vendor
+[72]Retell AI: Dialer compliance checks, documentation (read Dec 2, 2026) vendor
 https://docs.retellai.com/dialer/compliance-checks
 
-[71]Innovaccer: Gravity Voice AI expands with Grok Voice (Nov 23, 2026) vendor
+[73]Innovaccer: Gravity Voice AI expands with Grok Voice (Nov 23, 2026) vendor
 https://innovaccer.ai/news/innovaccer-expands-gravity-voice-ai-with-grok-voice-for-autonomous-patient-engagement
 
-[72]AWS for Industries: Amazon Connect Health expands agentic AI for patient access (Nov 17, 2026) vendor
+[74]AWS for Industries: Amazon Connect Health expands agentic AI for patient access (Nov 17, 2026) vendor
 https://aws.amazon.com/blogs/industries/one-call-no-waiting-amazon-connect-health-expands-agentic-ai-for-patient-access/
 
-[73]Reginfo.gov: Unified Agenda entry for the HIPAA Security Rule, RIN 0945-AA22 independent
+[75]Reginfo.gov: Unified Agenda entry for the HIPAA Security Rule, RIN 0945-AA22 independent
 https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=0945-AA22
 
-[74]ElevenLabs: Candid Health automates payer calls with ElevenAgents (Nov 19, 2026) vendor
+[76]ElevenLabs: Candid Health automates payer calls with ElevenAgents (Nov 19, 2026) vendor
 https://elevenlabs.io/blog/candid-health
 
-[75]Sierra: From conversation to payment, Sierra and Stripe (Oct 20, 2026) vendor
+[77]Sierra: From conversation to payment, Sierra and Stripe (Oct 20, 2026) vendor
 https://sierra.ai/blog/from-conversation-to-payment-sierra-and-stripe
 
-[76]PCI SSC: FAQ 1210, sensitive authentication data in call recordings (updated Jun 2025) independent
+[78]PCI SSC: FAQ 1210, sensitive authentication data in call recordings (updated Jun 2025) independent
 https://www.pcisecuritystandards.org/faqs/1210/
 
-[77]ElevenLabs: Scribe v3 Live Medical (Nov 17, 2026) vendor
+[79]ElevenLabs: Scribe v3 Live Medical (Nov 17, 2026) vendor
 https://elevenlabs.io/blog/scribe-v3-live-medical
 
-[78]Michael et al. (Ufonia, King's College London, Newcastle University): Does the voice matter? Evaluating frustration detection on deployed clinical voice-agent calls (arXiv 2611.21001, Nov 2026) vendor
+[80]Michael et al. (Ufonia, King's College London, Newcastle University): Does the voice matter? Evaluating frustration detection on deployed clinical voice-agent calls (arXiv 2611.21001, Nov 2026) vendor
 https://arxiv.org/abs/2611.21001
 
-[79]Telnyx: Pay over Voice, PCI-compliant payments for voice AI agents (Nov 6, 2026) vendor
+[81]Telnyx: Pay over Voice, PCI-compliant payments for voice AI agents (Nov 6, 2026) vendor
 https://telnyx.com/voice-ai-agents/pci-compliant-payments
 
-[80]California Legislative Information: AB 1979, clinical decision support and health care chatbots (Chapter 854, Statutes of 2026) independent
+[82]California Legislative Information: AB 1979, clinical decision support and health care chatbots (Chapter 854, Statutes of 2026) independent
 https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1979
 
-[81]California Health Care Foundation: Newsom approves 3 health care AI bills, vetoes 2 (Oct 8, 2026) independent
+[83]California Health Care Foundation: Newsom approves 3 health care AI bills, vetoes 2 (Oct 8, 2026) independent
 https://www.chcf.org/blog/2026/10/08/newsom-approves-3-health-care-ai-bills-vetoes-2/
 
-[82]Genesys: DNB advances customer journeys with Genesys Cloud AI (Nov 12, 2026) vendor
+[84]Genesys: DNB advances customer journeys with Genesys Cloud AI (Nov 12, 2026) vendor
 https://www.genesys.com/company/newsroom/announcements/dnb-advances-customer-journeys-with-genesys-cloud-ai
 
-[83]FPT AI: What 20 million banking calls reveal about voice AI, a talk recap (Nov 2, 2026) vendor
+[85]FPT AI: What 20 million banking calls reveal about voice AI, a talk recap (Nov 2, 2026) vendor
 https://fpt.ai/news/what-20-million-banking-calls-reveal-about-voice-ai/
 
-[84]Tom's Guide: PolyAI survey on AI customer service (Nov 25, 2026) independent
+[86]Tom's Guide: PolyAI survey on AI customer service (Nov 25, 2026) independent
 https://www.tomsguide.com/ai/nearly-70-percent-of-holiday-shoppers-would-give-ai-a-chance-on-one-condition
 
 About

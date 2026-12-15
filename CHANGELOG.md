@@ -2,6 +2,10 @@
 
 ## December 2026 update, research cutoff December 1, 2026
 
+### Correction, December 15, 2026
+- Models and routing (section 6): the update said TypeSafe's Jev 1.14 (October 14) was still the newest commercial System-1 model. It was not. Google released Gemini Decision 1 on November 11 through its Gemini Decisions API, which takes audio among other inputs at $0.10 per million input tokens and nothing for output, and Pipecat 1.16 (November 12) added a classifier backed by it. The paragraph now says so, with two new sources (86 in all), and the byline notes the correction.
+- Source numbers from [64] on moved up by one or two; source anchors (`#src-<key>`) are unchanged. `bolt-context.txt` and the narration scripts for `models` and `sources` are updated. The published recordings of those two sections now differ from the text until they are re-recorded.
+
 The second monthly update. It carries only what changed since November and links back to the November update and the October baseline for everything else.
 
 - Focus: insurance, with reliability, banking and health care notes. Publication date December 10, 2026.
