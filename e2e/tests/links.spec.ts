@@ -4,8 +4,8 @@ import { test, expect } from './fixtures';
    - #anchors point at an element that exists,
    - same-origin URLs return 200,
    - external URLs answer from the test runner. Sites that block bots (401/403/429/999, or a
-     Cloudflare challenge) and timeouts are soft: annotated, not failed. 404/410, other 4xx,
-     5xx and DNS failures fail.
+     Cloudflare challenge), outages on their side (5xx) and timeouts are soft: annotated, not
+     failed. 404/410, other 4xx and DNS failures fail, because a cited source is then gone.
    Runs once (chromium project); external checks are deduped and run 10 at a time. */
 
 const PAGE = '/state-of-voice-agents/';
@@ -28,6 +28,7 @@ async function check(url: string): Promise<Check> {
       if (method === 'HEAD' && r.status >= 400) continue;
       if (r.headers.get('cf-mitigated') === 'challenge') return { ...last, soft: 'Cloudflare bot challenge' };
       if (SOFT_STATUS.has(r.status)) return { ...last, soft: `blocks automated requests (${r.status})` };
+      if (r.status >= 500) return { ...last, soft: `the site has an outage (${r.status})` };
       return last;
     } catch (e: any) {
       const code = e?.cause?.code || e?.name || String(e);
